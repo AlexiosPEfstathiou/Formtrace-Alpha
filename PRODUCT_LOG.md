@@ -46,6 +46,7 @@ the list below are done, superseded, or parked (bottom).
 **BH** marketplace polish feedback · **CN** remaining test-day findings.
 **After EG (C):** ~~**EK**~~ coach-ends-goal part 1 built 2026-11-02 (credit at checkout = **FC**, before go-live) · ~~**EL**~~ fast-review mark + 7-day release built 2026-11-02.
 **SECURITY (review 2026-11-10) - status 2026-11-11:** ~~GD~~ (lock + backstop) ~~GE~~ (all three webhook functions protected; the old unprotected `push-send` copy `smooth-service` found and deleted) ~~GF~~ ~~GG~~ ~~GH~~ - all built, all SQL run. **Left before live keys (DW): the owner tests GD-T1, GF-T2..T4, GG-T1..T6, GH-T2..T5.** Then GI hardening (~~GI-1 policies~~ run 2026-11-11, GI-2 Stripe events (built 2026-11-11: SQL given, webhook to redeploy, 4 events to add in Stripe), GI-3 library pin (built 2026-11-11) + CSP (next, behind a test switch), GI-4 Edge Function errors / origin), GJ code health.
+**JE (2026-11-30, owner): weight trend chart in Training -> Weight too, trace in gold - BUILT.**
 **JD (2026-11-28, owner): coach New exercise redesign - BUILT.**
 **JC (2026-11-28, owner): coach Payments redesign - next payment run (amount, date, why, by trainee) - BUILT.**
 **JB (2026-11-27, owner): coach Library -> Workouts redesign (compact rows, filters, sort, assigned trainees, unused -> delete) - BUILT.**
@@ -2012,6 +2013,13 @@ updated. No SQL. Process: the anchor counter caught a miscount (7 edits, not 8) 
 duplicates (two wiring copies) and reverted before anything was written.
 
 ---
+## JE. Weight trend in the Training weight card, in gold - BUILT (personal account)
+
+**Owner 2026-11-30 21:33:** "The weight trend chart should be in the training weight UI as well but in golden for trace color."
+**Built:** `weightJourneyEl` (Training -> Weight) shows the same `weightSparkline` as Home (last 30 weigh-ins, kg change, entries / latest) right under its title, when there are 2+ weigh-ins. The weight colour token `--ch-weight` is now gold in every theme (dark #E8B923, light #B8960A, colour-blind #E8B923), so the Home trend is gold too - and so are the measurement mini-charts (`measureMini`), which share the token. Say if measurements should keep their own colour.
+
+---
+
 ## JD. Coach New exercise redesign - BUILT (personal account)
 
 **Owner 2026-11-28 00:42:** redesign the coach's Add new exercise screen. One OpenArt sample; **owner 00:50: approved** ("You already have the SVG for the body with the muscles") - docs/brand/library/new-exercise-concept.png.

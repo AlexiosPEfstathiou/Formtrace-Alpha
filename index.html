@@ -193,7 +193,7 @@ if(!off&&sessionStorage.getItem('ft-lp-off'))off=true;if(off)R.classList.add('lp
        Fat shifted slightly more orange than before, away from the new
        primary accent's own yellow, so the two don't read as the same hue
        in different contexts. */
-    --ch-1:#F0655C; --ch-2:#6FC94A; --ch-3:#F5A03C; --ch-4:#B79CFF; --ch-weight:#B79CFF;
+    --ch-1:#F0655C; --ch-2:#6FC94A; --ch-3:#F5A03C; --ch-4:#B79CFF; --ch-weight:#E8B923;   /* JE: weight trace is gold */
     --ch-1-ink:#2b0505; --ch-2-ink:#0E1206; --ch-3-ink:#241a00; --ch-4-ink:#160a2b;
     /* tinted "accent" surface (lime-highlighted cards) */
     --accent-surface:linear-gradient(120deg,#231C08,#16130A); --accent-border:#4D3D10;
@@ -209,7 +209,7 @@ if(!off&&sessionStorage.getItem('ft-lp-off'))off=true;if(off)R.classList.add('lp
     --red:#D64545; --amber:#B7791F; --blue:#0072B2; --violet:#7A5CC4;
     --shadow:0 12px 36px rgba(20,30,40,.18);
     --frame-outer:#d5dde3; --frame-ring:#c0cad2; --frame-bg:#E4E9ED;
-    --ch-1:#C4453F; --ch-2:#4F8A2C; --ch-3:#A8681A; --ch-4:#7A5CC4; --ch-weight:#7A5CC4;
+    --ch-1:#C4453F; --ch-2:#4F8A2C; --ch-3:#A8681A; --ch-4:#7A5CC4; --ch-weight:#B8960A;
     --ch-1-ink:#FFFFFF; --ch-2-ink:#FFFFFF; --ch-3-ink:#FFFFFF; --ch-4-ink:#FFFFFF;
     --accent-surface:linear-gradient(120deg,#F6F0DC,#F8F3E8); --accent-border:#DEC98F;
     --goal-active:#0072B2; --goal-active-tint:rgba(0,114,178,.08); --goal-inactive:#8C98A3; --goal-inactive-tint:rgba(140,152,163,.12);
@@ -224,7 +224,7 @@ if(!off&&sessionStorage.getItem('ft-lp-off'))off=true;if(off)R.classList.add('lp
      or an unseen-review glow would be invisible against a yellow button. */
   html[data-cb="1"]{
     --blue:#0072B2; --amber:#E69F00; --red:#D55E00; --violet:#CC79A7; --lime:#F0E442; --lime-light:#F7ED7A;
-    --ch-1:#0072B2; --ch-2:#E69F00; --ch-3:#D55E00; --ch-4:#CC79A7; --ch-weight:#CC79A7;
+    --ch-1:#0072B2; --ch-2:#E69F00; --ch-3:#D55E00; --ch-4:#CC79A7; --ch-weight:#E8B923;
     --ch-1-ink:#FFFFFF; --ch-2-ink:#1a1200; --ch-3-ink:#FFFFFF; --ch-4-ink:#FFFFFF;
   }
   html[data-cb="1"][data-theme="light"]{ --lime:#B8960A; --lime-light:#D4AE2A; --lime-ink:#FFFFFF; --lime-dim:#8A6D00; --attn:#0A7A5C; }   /* 2026-11-27: brand gold (light) in colour-blind mode too */
@@ -1016,6 +1016,7 @@ html[data-theme="light"] .wc-d.ok span,html[data-theme="light"] .wc-d.miss span,
   .ht-ex-sets{font-size:12.5px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums;flex-shrink:0;}
   /* trainee weight-trend sparkline */
   .ht-weight{margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px 8px;}
+  .wj-trend{margin:6px 0 14px}
   .htw-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:2px;}
   .htw-lab{font-size:12px;font-weight:700;color:var(--muted);}
   .htw-delta{font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;}
@@ -10477,7 +10478,7 @@ function weightJourneyEl(logs,goalRef){
     const total=wk.length>=2?wk[wk.length-1].avg-wk[0].avg:(nowPt&&startPt?nowPt.w-startPt.w:0);
     const spanW=Math.max(1,Math.round((new Date(today)-new Date(gStart))/604800000));
     const elapsed=gEnd?Math.max(0,Math.min(1,(new Date(today)-new Date(gStart))/(new Date(gEnd)-new Date(gStart)||1))):Math.min(1,spanW/12);
-    html+=`<div class="wj-title">Weight <span>${gEnd?`Week ${Math.min(Math.ceil((weeks.length)),gWeeks||weeks.length)}${gWeeks?` of ${gWeeks}`:""}`:""}</span></div>
+    html+=`<div class="wj-title">Weight <span>${gEnd?`Week ${Math.min(Math.ceil((weeks.length)),gWeeks||weeks.length)}${gWeeks?` of ${gWeeks}`:""}`:""}</span></div>${pts.length>=2?`<div class="wj-trend">${weightSparkline(pts.slice(-30))}</div>`:""}
       <div class="wj-journey"><div class="wj-end"><span>Start</span><b>${startPt?kg(startPt.w)+" kg":"-"}</b><span>${escapeHtml(new Date(gStart+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"}))}</span></div>
         <div class="wj-track"><i style="width:${(elapsed*100).toFixed(0)}%"></i><em style="left:${(elapsed*100).toFixed(0)}%">${typeof TAB_ICONS!=="undefined"?TAB_ICONS.training:"🏃"}</em></div>
         <div class="wj-end r"><span>Now</span><b>${nowPt?kg(nowPt.w)+" kg":"-"}</b><span>${nowPt&&nowPt.d===today?"Today":escapeHtml(nowPt?fmtDay(nowPt.d):"")}</span></div></div>
