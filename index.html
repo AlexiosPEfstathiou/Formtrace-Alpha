@@ -1163,6 +1163,11 @@ html[data-theme="light"] .wc-d.ok span,html[data-theme="light"] .wc-d.miss span,
   html[data-theme="light"] .lb-r,html[data-theme="light"] .lb-out{fill:#B8960A}html[data-theme="light"] .lb-h b,html[data-theme="light"] .lb-rec .lb-th{color:#B8960A}
   /* IZ: coach Home redesign (docs/brand/home/coach-home-concept.png) */
   .home-today.ch-sum{font-size:14.5px;color:var(--muted);line-height:1.45;margin:2px 0 14px}.home-today.ch-sum b{color:#E8B923;font-weight:800}
+  .hm-acts{display:flex;gap:8px;flex-wrap:wrap}.hm-acts .btn{flex:1;min-width:140px;display:inline-flex;align-items:center;justify-content:center;gap:8px}.hm-acts .btn svg{width:22px;height:22px;flex:0 0 22px}
+  /* IY-2 (owner 2026-11-30): the hidden side of the flip card is hidden for real once the turn is half done - the day-bonus
+     "Claim" button (own glow layer) showed through mirrored on Android, under the shorter weekly side */
+  .qf-inner.flipped .qf-front,.qf-inner:not(.flipped) .qf-back{visibility:hidden;transition:visibility 0s linear .38s}
+  .qf-inner.flipped .qf-back,.qf-inner:not(.flipped) .qf-front{visibility:visible;transition:visibility 0s linear .38s}
   .ch-needs .qf-face{border:1.5px solid rgba(232,185,35,.75)!important;border-radius:18px!important}
   .ch-h{font-size:19px;font-weight:900;color:var(--ink);letter-spacing:-.2px}
   .ch-row{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-top:1px solid rgba(232,185,35,.18);padding:11px 0;color:inherit;text-align:left;cursor:pointer;font:inherit}
@@ -6271,7 +6276,7 @@ async function renderHomeMacroGaps(el){
     <div class="mg-sub">Tap a day to fill it in.</div>
     <div class="mg-row">${chips}</div>`;
   el.style.display="";
-  el.querySelectorAll("[data-mg]").forEach(b=>b.addEventListener("click",()=>openMacroLog(b.getAttribute("data-mg"))));
+  el.querySelectorAll("[data-mg]").forEach(b=>b.addEventListener("click",()=>openMacrosSheet(b.getAttribute("data-mg"))));   /* IY-2 */
 }
 /* Trainee homepage: compact quick-log strip for yesterday's macros.
    Hidden entirely once yesterday is logged (until the next day). */
@@ -6296,37 +6301,22 @@ async function renderHomeMacro(el){
   const planLine=plan?`<div style="font-size:13px;margin-bottom:8px"><span style="color:var(--muted)">Coach's diet plan for this week:</span> <b>${plan.kcal?`${Number(plan.kcal).toLocaleString()} kcal`:""}${plan.kcal&&plan.protein_g?", ":""}${plan.protein_g?`${plan.protein_g} g protein`:""}</b></div>`:"";
   let dismissed=false; try{ dismissed=localStorage.getItem("ft-macro-dismiss")===todayISO(); }catch(e){}
   if(macrosLogged(existing)||dismissed){ el.style.display="none"; el.innerHTML=""; return; }   // CQ: it is a notification - gone once logged or dismissed for today
+  /* IY-2 (owner 2026-11-30): no more one form for weight + macros (it also saved the weight on yesterday's date) - two
+     buttons open the focused sheets: today's weight, yesterday's macros. */
+  let wDone=false; try{ const t=(await store.logs.list({trainee_id:ME.id,log_date:todayISO()}))[0]; wDone=!!(t&&t.weight_kg!=null); }catch(e){}
   el.className="home-macro";
   el.innerHTML=planLine+`
-    <div class="hm-title">Please log your current weight and yesterday's macros</div>
-    <div class="hm-row">
-      <input id="hm-p" type="number" inputmode="decimal" min="0" step="any" placeholder="Protein" aria-label="Protein (g)">
-      <input id="hm-c" type="number" inputmode="decimal" min="0" step="any" placeholder="Carbs" aria-label="Carbs (g)">
-      <input id="hm-f2" type="number" inputmode="decimal" min="0" step="any" placeholder="Fat" aria-label="Fat (g)">
-      <input id="hm-w" type="number" inputmode="decimal" min="0" step="any" placeholder="Weight" aria-label="Weight (kg)">
-      <button class="hm-save" id="hm-save">Log</button>
-    </div><button class="btn sm ghost" id="hm-dismiss" style="width:auto;margin-top:8px;color:var(--faint)">Not today</button>`;
+    <div class="hm-title">Log yesterday's macros${wDone?"":" and today's weight"}</div>
+    <div class="hm-acts"><button type="button" class="btn primary sm" id="hm-mac">${PLATE_SVG}<span>Yesterday's macros</span></button>${wDone?"":`<button type="button" class="btn sm" id="hm-wt">${SCALE_SVG}<span>Weigh yourself</span></button>`}</div>
+    <button class="btn sm ghost" id="hm-dismiss" style="width:auto;margin-top:8px;color:var(--faint)">Not today</button>`;
   el.style.display="";
-  $("#hm-save").addEventListener("click",()=>saveHomeMacro(iso));
+  $("#hm-mac").addEventListener("click",()=>openMacrosSheet(iso));
+  { const w=$("#hm-wt"); if(w) w.addEventListener("click",()=>openWeighSheet(todayISO())); }
   $("#hm-dismiss").addEventListener("click",()=>{ try{ localStorage.setItem("ft-macro-dismiss",todayISO()); }catch(e){} el.style.display="none"; el.innerHTML=""; refreshNotifDot(); });
 }
 /* Item DT: body weight must be plausible (the database refuses outside 20-400 kg too) - a typo of 1600 kg earned "Bulk up". */
 function weightOk(w){ if(w==null) return true; if(!isFinite(w)||w<20||w>400){ toast(`${w} kg doesn't look right - check the number (kilograms, 20-400).`,4000); return false; } return true; }
-async function saveHomeMacro(iso){
-  const numOrNull=id=>{const s=($("#"+id)?.value||"").trim();return s===""?null:Number(s);};
-  const p=numOrNull("hm-p"),c=numOrNull("hm-c"),f=numOrNull("hm-f2"),w=numOrNull("hm-w"); if(!weightOk(w)) return;
-  if(p==null&&c==null&&f==null&&w==null){ toast("Enter at least one value"); return; }
-  const kcal=(p==null&&c==null&&f==null)?null:Math.round((p||0)*4+(c||0)*4+(f||0)*9);
-  const patch={weight_kg:w,kcal,protein_g:p,carbs_g:c,fat_g:f};
-  const btn=$("#hm-save");btn.disabled=true;const o=btn.textContent;btn.textContent="…";
-  try{
-    const existing=(await store.logs.list({trainee_id:ME.id,log_date:iso}))[0];
-    if(existing){ await store.logs.update(existing.id,patch); }
-    else{ await store.logs.add({trainee_id:ME.id,log_date:iso,...patch}); }
-    toast("You're all set."); refreshChecklistSoon();   /* Item FE */
-    const el=$("#home-macro"); if(el){ el.style.display="none"; el.innerHTML=""; }
-  }catch(err){console.error(err);toast(err.message||"Couldn't save log",4000);btn.disabled=false;btn.textContent=o;}
-}
+/* IY-2: saveHomeMacro removed - the Home card now opens openWeighSheet / openMacrosSheet. */
 /* Trainee homepage: quick-access icons for each coach-reviewed workout
    the trainee hasn't opened yet. */
 async function renderHomeReviews(engs, el){
@@ -10535,7 +10525,7 @@ function weightJourneyEl(logs,goalRef){
   html+=`<div class="wj-sec">This week <span>${escapeHtml(ml)}</span></div><div class="wj-days">${days.join("")}</div>
     <button type="button" class="pd-older-btn" data-wcal>${TR_ICONS.calendar||""}<span>Log an earlier day</span><i>›</i></button>`;   /* IY: a calendar of logged / missing days */
   el.innerHTML+=html;
-  el.querySelectorAll("[data-wj]").forEach(b=>b.addEventListener("click",()=>{ if(!b.disabled) openMacroLog(b.dataset.wj); }));
+  el.querySelectorAll("[data-wj]").forEach(b=>b.addEventListener("click",()=>{ if(!b.disabled) openWeighSheet(b.dataset.wj); }));   /* IY-2: weight card asks for weight only */
   const wb=el.querySelector("[data-wcal]"); if(wb) wb.addEventListener("click",()=>openWeightCalendar(pts));
   return el;
 }
@@ -10559,7 +10549,7 @@ function openWeightCalendar(pts){
       <div class="wc-k"><span><em class="ok"></em>Weighed in</span><span><em></em>Not logged - tap to add</span></div></div>`;
     ov.querySelector(".tut-x").addEventListener("click",()=>ov.remove());
     ov.querySelectorAll("[data-wcm]").forEach(b=>b.addEventListener("click",()=>{ if(b.disabled) return; m=new Date(m.getFullYear(),m.getMonth()+Number(b.dataset.wcm),1,12); draw(); }));
-    ov.querySelectorAll("[data-wcd]").forEach(b=>b.addEventListener("click",()=>{ if(b.disabled) return; ov.remove(); openMacroLog(b.dataset.wcd); }));
+    ov.querySelectorAll("[data-wcd]").forEach(b=>b.addEventListener("click",()=>{ if(b.disabled) return; ov.remove(); openWeighSheet(b.dataset.wcd); }));
   };
   ov.addEventListener("click",e=>{ if(e.target===ov) ov.remove(); });
   draw(); document.body.appendChild(ov);
@@ -10619,7 +10609,7 @@ function macrosRingsEl(goalRef){
   const rerender=()=>{ const n=macrosRingsEl(goalRef); el.replaceWith(n); };
   el.querySelectorAll("[data-mx-mode]").forEach(b=>b.addEventListener("click",()=>{ mxMode=b.dataset.mxMode; rerender(); }));
   el.querySelectorAll("[data-mx-wk]").forEach(b=>b.addEventListener("click",()=>{ mxWeek=addDaysISO(mxWeek,7*Number(b.dataset.mxWk)); mxDay=null; rerender(); }));
-  el.querySelectorAll("[data-mx-log]").forEach(b=>b.addEventListener("click",()=>openMacroLog(b.dataset.mxLog)));
+  el.querySelectorAll("[data-mx-log]").forEach(b=>b.addEventListener("click",()=>openMacrosSheet(b.dataset.mxLog)));   /* IY-2 */
   el.querySelectorAll("[data-mx-day]").forEach(b=>b.addEventListener("click",()=>{ mxMode="day"; mxDay=b.dataset.mxDay; rerender(); }));
   return el;
 }
@@ -10865,8 +10855,9 @@ function pastDayStrip(kind){
     chips+=`<button type="button" class="pd-chip${ok?" ok":""}" data-pd="${iso}" aria-label="${escapeHtml(fmtDay(iso))}${ok?", logged":", not logged"}"><span>${i===0?"Today":dt.toLocaleDateString("en-GB",{weekday:"short"})}</span><b>${ok?"✓":dt.getDate()}</b></button>`; }
   el.innerHTML=`<div class="pd-h">Log ${kind==="weight"?"weight":"macros"} for a day</div><div class="pd-row">${chips}</div>
     <label class="pd-older">Older day <input type="date" max="${today}" aria-label="Pick an older day"></label>`;
-  el.querySelectorAll("[data-pd]").forEach(b=>b.addEventListener("click",()=>openMacroLog(b.dataset.pd)));
-  el.querySelector("input").addEventListener("change",e=>{ const v=e.target.value; if(v&&v<=today) openMacroLog(v); });
+  const pdOpen=d=>kind==="weight"?openWeighSheet(d):openMacrosSheet(d);   /* IY-2 */
+  el.querySelectorAll("[data-pd]").forEach(b=>b.addEventListener("click",()=>pdOpen(b.dataset.pd)));
+  el.querySelector("input").addEventListener("change",e=>{ const v=e.target.value; if(v&&v<=today) pdOpen(v); });
   return el;
 }
 function monthViewEl(){
