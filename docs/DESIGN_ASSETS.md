@@ -217,3 +217,8 @@ use) or CC0 libraries (e.g. Kenney UI Audio, Freesound CC0). Until then the app 
 | **Coach payments (JC)** | Library -> Payments | Code | built 2026-11-28 | hero run card with segmented bar, session chips (tick / clock / cross / empty), clock icon in code |
 | **New exercise screen (JD)** | Coach exercise editor | Code | built 2026-11-28 | dashed video hero with camera icon, segmented type with dumbbell / stopwatch icons, body map (JA paths) lighting selected groups |
 | **Weight trend (JE)** | Home + Training -> Weight | Code | 2026-11-30 | sparkline trace and fill in brand gold (--ch-weight) |
+| **Day bonus claim animation (JF list)** | Home daily card, all tasks done -> Claim +10 | L1 | to request (OpenArt) | celebratory claim moment for the 10-point day bonus |
+| **Your journey screen (JF list)** | Goal complete -> Your journey | L1 | to request (OpenArt) | redesign of the pre-OpenArt screen (docs/brand/journey/journey-current.png) |
+| **Completed-goal survey (JF list)** | Survey after a goal ends | L1 | to request (OpenArt) | polish the survey UI |
+| **Post a goal (JF list)** | Trainee Post a goal | L1 | to request (OpenArt) | reimagine the form (docs/brand/journey/post-goal-current.png) |
+| **Goal share image (JF)** | Your journey -> Share | Code | built 2026-12-10 | 1080x1920, gold line icons, traced F + formtrace.ie (docs/brand/journey/share-image-preview.png) |

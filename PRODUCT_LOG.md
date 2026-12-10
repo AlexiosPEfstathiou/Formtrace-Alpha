@@ -46,6 +46,7 @@ the list below are done, superseded, or parked (bottom).
 **BH** marketplace polish feedback · **CN** remaining test-day findings.
 **After EG (C):** ~~**EK**~~ coach-ends-goal part 1 built 2026-11-02 (credit at checkout = **FC**, before go-live) · ~~**EL**~~ fast-review mark + 7-day release built 2026-11-02.
 **SECURITY (review 2026-11-10) - status 2026-11-11:** ~~GD~~ (lock + backstop) ~~GE~~ (all three webhook functions protected; the old unprotected `push-send` copy `smooth-service` found and deleted) ~~GF~~ ~~GG~~ ~~GH~~ - all built, all SQL run. **Left before live keys (DW): the owner tests GD-T1, GF-T2..T4, GG-T1..T6, GH-T2..T5.** Then GI hardening (~~GI-1 policies~~ run 2026-11-11, GI-2 Stripe events (built 2026-11-11: SQL given, webhook to redeploy, 4 events to add in Stripe), GI-3 library pin (built 2026-11-11) + CSP (next, behind a test switch), GI-4 Edge Function errors / origin), GJ code health.
+**JF (2026-12-10, owner): check-in replace / delete, goal share image rebuilt + tell friends, measurement age, After-goal card one button - BUILT; OpenArt list +4.**
 **JE (2026-11-30, owner): weight trend chart in Training -> Weight too, trace in gold - BUILT.**
 **JD (2026-11-28, owner): coach New exercise redesign - BUILT.**
 **JC (2026-11-28, owner): coach Payments redesign - next payment run (amount, date, why, by trainee) - BUILT.**
@@ -2013,6 +2014,18 @@ updated. No SQL. Process: the anchor counter caught a miscount (7 edits, not 8) 
 duplicates (two wiring copies) and reverted before anything was written.
 
 ---
+## JF. Owner list 2026-12-10 - BUILT (personal account)
+
+**OpenArt shopping list (logged in docs/DESIGN_ASSETS.md, not generated yet - one sample each when the owner says go):** (1) "Claim +10" day-bonus animation when all daily tasks are done; (2) the goal-complete "Your journey" screen, still pre-OpenArt (docs/brand/journey/journey-current.png); (3) the survey on completed goals, to polish; (4) the trainee "Post a goal" screen, to reimagine (docs/brand/journey/post-goal-current.png).
+**Built (code; not tested on a phone):**
+- **Check-ins:** tapping a week's photo in Training -> Check-ins shows a bar "Week n · date" with View / Replace photo / Delete. Replace opens the camera for that date (the save updates the same check-in); Delete is the existing confirm (long-press still works). Before, the first photo opened the viewer and others only switched the comparison.
+- **Goal share image** (`drawJourneyStory`) rebuilt: "GOAL COMPLETE", title up to 3 lines with an ellipsis (was cut at 2 and could overlap), weeks, three stat cards with gold line icons instead of emoji (scale drawn in code, flame and camera from the coach-home set), traced-line F + FORMTRACE + **formtrace.ie** (was formtrace.app, old text logo). Preview: docs/brand/journey/share-image-preview.png. The streak share image (`sbState`) also loses its emoji and gets the same logo / formtrace.ie footer.
+- **Share -> tell friends:** the journey Share button now asks "Share as an image" or "Tell my friends on Formtrace": pick friends (all ticked) -> `share_goal_with_friends(p_eng, p_to[])` (new, security definer, applied via MCP, journaled) pushes "<name> completed a goal / \"<title>\" - send your congratulations" to each confirmed friend (kind achievement, opens Social), once per friend per goal; only the goal's trainee, only completed goals. Friends already see the goal in their In touch feed with Congratulate.
+- **Measurements:** "Last measurement: n days ago" under the card title; red with "- time to update" once a new quarter has started without one (the card's quarterly cadence).
+- **After "<goal>" card:** the "See offers" button is gone; only "Post your next goal".
+
+---
+
 ## JE. Weight trend in the Training weight card, in gold - BUILT (personal account)
 
 **Owner 2026-11-30 21:33:** "The weight trend chart should be in the training weight UI as well but in golden for trace color."

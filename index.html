@@ -2239,6 +2239,11 @@ html[data-theme="light"] .wc-d.ok span,html[data-theme="light"] .wc-d.miss span,
   .tl-play:active{transform:scale(.96);}
   /* body-measurement small multiples on the dashboard */
   .ms-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .jsh-opts{display:flex;flex-direction:column;gap:10px;margin-top:6px}.jsh-o{display:flex;flex-direction:column;gap:3px;text-align:left;padding:14px;border-radius:16px;border:1.5px solid rgba(232,185,35,.6);background:rgba(232,185,35,.06);color:var(--ink);font:inherit;cursor:pointer}.jsh-o b{font-size:15px}.jsh-o span{font-size:12.5px;color:var(--muted)}
+  .jsh-all{font-size:13.5px;margin-bottom:6px}.jsh-list{max-height:46vh;overflow:auto;display:flex;flex-direction:column}.jsh-f{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px;cursor:pointer}.jsh-f input,.jsh-all input{accent-color:#E8B923;width:18px;height:18px}.jsh-f .py-av{flex:0 0 34px;width:34px;height:34px;font-size:12px}
+  .ci2-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:12.5px;color:var(--muted)}.ci2-acts[hidden]{display:none}.ci2-acts span{flex:1;min-width:110px}
+  .ci2-acts button{border:1.5px solid rgba(232,185,35,.6);background:none;color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}.ci2-acts button.del{border-color:rgba(255,90,78,.6);color:#FF5A4E}
+  .msm-last{font-size:12.5px;color:var(--muted);margin:2px 0 6px}.msm-last.due{color:#FF5A4E;font-weight:700}
   .ms-mini{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:11px 12px 9px;}
   .ms-lab{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;}
   .ms-val{font-size:22px;font-weight:800;color:var(--ink);line-height:1.1;margin-top:3px;font-variant-numeric:tabular-nums;}
@@ -4035,8 +4040,7 @@ function drawStreakStory(){
   x.fillText("FORMTRACE",W/2,150);
   x.letterSpacing="0px";
   // flame + count
-  x.font="200px system-ui, sans-serif";
-  x.fillText("🔥",W/2,H*0.34);
+  drawCanvasIcon(x,"flame",W/2,H*0.34-80,200);   /* JF: line icon, not emoji */
   x.fillStyle="#F5C542";
   x.font="800 250px system-ui, sans-serif";
   x.fillText(String(sbState.count),W/2,H*0.34+250);
@@ -4054,9 +4058,7 @@ function drawStreakStory(){
   x.fillStyle="#fff";
   x.font="700 64px system-ui, sans-serif";
   lines.forEach((ln,i)=>x.fillText(ln,W/2,H*0.70+i*84));
-  x.fillStyle="rgba(255,255,255,.4)";
-  x.font="400 36px system-ui, sans-serif";
-  x.fillText("formtrace.app",W/2,H-110);
+  drawBrandMark(x,W,H);   /* JF: logo + formtrace.ie */
   return c;
 }
 async function shareStreakStory(){
@@ -7233,10 +7235,9 @@ async function renderHomeNextGoal(el, engs){
     <div class="eyebrow" style="margin-bottom:6px">After "${escapeHtml(last.goal_title||"your goal")}"</div>
     <div style="font-size:13.5px;line-height:1.45">${lead}</div>
     ${gc?`<div class="ms-row" style="padding:8px 0 2px"><span class="ms-ic">${gc.amber?"⚠️":"🛡"}</span><div><b style="${gc.amber?"color:var(--amber)":""}">${escapeHtml(gc.text)}</b><div class="ms-sub">${escapeHtml(gc.sub)}</div></div></div>`:(streak?`<div class="ms-row" style="padding:8px 0 2px"><span class="ms-ic">🛡</span><div><b>Your ${streak}-week streak is protected while you choose your next goal.</b><div class="ms-sub">Weeks without a goal don't count against it.</div></div></div>`:"")}
-    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn primary sm" id="ng-post" style="width:auto">Post your next goal →</button><button class="btn sm ghost" id="ng-browse" style="width:auto">See offers</button></div></div>`;
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn primary sm" id="ng-post" style="width:auto">Post your next goal →</button></div></div>`;   /* JF (owner 2026-12-10): no "See offers" - with no goal posted there are none to see */
   el.style.display="";
   $("#ng-post").addEventListener("click",()=>{ listingPrefill={title:last.goal_title?`${last.goal_title} - next block`:"",focus:null}; go("listing-new"); });
-  $("#ng-browse").addEventListener("click",()=>go("listings"));
 }
 /* Trainee homepage: a direct offer from your coach stays here until accepted or
    declined - no expiry, no dismiss. The nudge that keeps someone who planned to
@@ -10706,12 +10707,21 @@ function checkinsInspireEl(cis){
   /* week strip */
   const strip=el.querySelector(".ci2-strip");
   ok.forEach((c,i)=>{ const b=document.createElement("button"); b.type="button"; b.className="ci2-th"+(i===after?" on":""); b.innerHTML=`<span class="ci2-im"><i class="ci2-pic"></i></span><b>W${wkOf(c)}</b>`; b.title="Press and hold to delete";
-    b.addEventListener("click",ev=>{ if(ev.target.classList.contains("ci2-x")) return; if(i===0&&ok.length>1){ getPhoto(c).then(p=>openPhotoLightbox(p.url)); return; } after=i; strip.querySelectorAll(".ci2-th").forEach((x,j)=>x.classList.toggle("on",j===i)); paint(); });
+    b.addEventListener("click",ev=>{ if(ev.target.classList.contains("ci2-x")) return; if(!(i===0&&ok.length>1)){ after=i; strip.querySelectorAll(".ci2-th").forEach((x,j)=>x.classList.toggle("on",j===i)); paint(); } showActs(c,b,i); });
     let holdT=null, held=false; b.addEventListener("pointerdown",()=>{ held=false; holdT=setTimeout(()=>{ held=true; b.dispatchEvent(new CustomEvent("ci-del")); },650); }); ["pointerup","pointerleave","pointercancel"].forEach(n=>b.addEventListener(n,()=>clearTimeout(holdT))); b.addEventListener("contextmenu",e=>e.preventDefault());
     b.addEventListener("click",ev=>{ if(held){ ev.stopImmediatePropagation(); held=false; } },true);
     b.addEventListener("ci-del",async ev=>{ const okd=await openConfirm({title:"Delete this check-in photo?",body:`The photo from ${fmtDay(c.checkin_date)} will be removed for you and your coach.`,confirmLabel:"Delete",cancelLabel:"Keep",danger:true}); if(!okd) return; try{ await store.checkins.update(c.id,{photo_path:null}); toast("Photo deleted",1500); renderEngagement(); }catch(e){ console.error("delete checkin",e); toast(e.message||"Could not delete",3000); } });
     strip.appendChild(b);
     getPhoto(c).then(p=>{ b.querySelector(".ci2-pic").style.backgroundImage=`url("${p.url}")`; }).catch(()=>{}); });
+  /* JF (owner 2026-12-10): tapping a week's photo offers View / Replace / Delete (long-press delete still works) */
+  const acts=document.createElement("div"); acts.className="ci2-acts"; acts.hidden=true; strip.after(acts);
+  function showActs(c,b,i){
+    acts.hidden=false;
+    acts.innerHTML=`<span>Week ${wkOf(c)} · ${escapeHtml(short(c.checkin_date))}</span><button type="button" data-a="view">View</button><button type="button" data-a="rep">Replace photo</button><button type="button" data-a="del" class="del">Delete</button>`;
+    acts.querySelector('[data-a="view"]').onclick=()=>getPhoto(c).then(p=>openPhotoLightbox(p.url));
+    acts.querySelector('[data-a="rep"]').onclick=()=>startCheckin(c.checkin_date);
+    acts.querySelector('[data-a="del"]').onclick=()=>b.dispatchEvent(new CustomEvent("ci-del"));
+  }
   if(!doneThisWeek){ const add=document.createElement("button"); add.type="button"; add.className="ci2-th add"; add.innerHTML=`<span class="ci2-im">+</span><b>This week</b>`; add.addEventListener("click",()=>startCheckin(today)); strip.appendChild(add); }
   return el;
 }
@@ -10807,7 +10817,11 @@ function measuresMapEl(rows,goalTitle){
   const curQ=quarterStartISO(), loggedThisQ=!!byQ[curQ];
   if(msQi==null||msQi>=qs.length) msQi=qs.length-1;
   const el=document.createElement("div"); el.className="msm";
-  const head=`<div class="msm-top"><span class="eyebrow" style="margin:0">Body measurements</span>${tutorialBtn("measure","How to measure")}</div>`;
+  /* JF (owner 2026-12-10): "Last measurement: n days ago" - red once a new quarter has started without one */
+  const lastD=(rows||[]).map(r=>r.measured_on).filter(Boolean).sort().pop();
+  const ago=lastD?Math.max(0,Math.round((new Date(todayISO()+"T12:00:00")-new Date(lastD+"T12:00:00"))/864e5)):null;
+  const lastLine=lastD?`<div class="msm-last${loggedThisQ?"":" due"}">Last measurement: ${ago===0?"today":ago===1?"1 day ago":`${ago} days ago`}${loggedThisQ?"":" - time to update"}</div>`:"";
+  const head=`<div class="msm-top"><span class="eyebrow" style="margin:0">Body measurements</span>${tutorialBtn("measure","How to measure")}</div>${lastLine}`;
   if(!qs.length){ el.innerHTML=head+`<div class="msm-cmt">Log your first measurements - next quarter you'll see exactly how your body has changed.</div><button type="button" class="msm-log">Log this quarter</button>`; el.querySelector(".msm-log").addEventListener("click",()=>openMeasureSheet()); wireTutorials(el); return el; }
   const cur=byQ[qs[msQi]], prev=msQi>0?byQ[qs[msQi-1]]:null;
   const parts=MEASURES.map(m=>{ const v=cur[m.k]!=null?Number(cur[m.k]):null, pv=prev&&prev[m.k]!=null?Number(prev[m.k]):null;
@@ -15589,40 +15603,51 @@ function drawJourneyWeightChart(sum){
 /* Journey share image: goal title, duration, weight change, peak streak,
    check-in count. Same canvas + native-share-sheet mechanism as
    shareStreakStory/drawStreakStory — proven pattern, new content. */
+/* JF (owner 2026-12-10): the goal-complete share image, rebuilt - brand gold, the traced-line F, line icons (no emoji),
+   rows spaced so nothing overlaps, formtrace.ie. */
+function drawBrandMark(x,W,H){
+  try{ x.save(); const s=110/780; x.translate(W/2-490*s-150,H-170); x.scale(s,s); x.translate(-540,-630); x.fillStyle="#E8B923"; x.fill(new Path2D(TL_F_D),"evenodd"); x.restore(); }catch(e){}
+  x.textAlign="left"; x.fillStyle="#E8B923"; x.font="800 54px system-ui, sans-serif"; try{ x.letterSpacing="4px"; }catch(e){}
+  x.fillText("FORMTRACE",W/2-70,H-95); try{ x.letterSpacing="0px"; }catch(e){}
+  x.textAlign="center"; x.fillStyle="rgba(255,255,255,.55)"; x.font="500 32px system-ui, sans-serif"; x.fillText("formtrace.ie",W/2,H-40);
+}
+function drawCanvasIcon(x,key,cx,cy,size){
+  try{ const d=CH_IC_D[key]; if(!d) return; x.save(); x.translate(cx-size/2,cy-size/2); x.scale(size/100,size/100); x.fillStyle="#E8B923"; x.fill(new Path2D(d),"evenodd"); x.restore(); }catch(e){}
+}
 function drawJourneyStory(sum,goalTitle){
   const W=1080,H=1920;
   const c=document.createElement("canvas");c.width=W;c.height=H;
   const x=c.getContext("2d");
   x.fillStyle="#0B0E11";x.fillRect(0,0,W,H);
-  const g=x.createRadialGradient(W/2,H*0.28,60,W/2,H*0.28,W*0.95);
-  g.addColorStop(0,"rgba(180,150,255,.26)");g.addColorStop(1,"rgba(0,0,0,0)");
+  const g=x.createRadialGradient(W/2,H*0.22,60,W/2,H*0.22,W*0.95);
+  g.addColorStop(0,"rgba(232,185,35,.22)");g.addColorStop(1,"rgba(0,0,0,0)");
   x.fillStyle=g;x.fillRect(0,0,W,H);
   x.textAlign="center";
-  x.fillStyle="rgba(255,255,255,.55)";x.font="600 32px system-ui, sans-serif";x.letterSpacing="8px";
-  x.fillText("FORMTRACE",W/2,140);x.letterSpacing="0px";
-  x.fillStyle="#fff";x.font="700 58px system-ui, sans-serif";
-  wrapCanvasText(x,goalTitle||"My goal",W/2,H*0.24,W-160,64);
-  x.font="600 40px system-ui, sans-serif";x.fillStyle="rgba(255,255,255,.65)";
-  x.fillText(`${sum.weeks} week${sum.weeks===1?"":"s"}`,W/2,H*0.24+120);
+  x.fillStyle="#E8B923";x.font="700 34px system-ui, sans-serif";try{ x.letterSpacing="10px"; }catch(e){}
+  x.fillText("GOAL COMPLETE",W/2,200);try{ x.letterSpacing="0px"; }catch(e){}
+  x.fillStyle="#fff";x.font="800 64px system-ui, sans-serif";
+  const nl=wrapCanvasText(x,goalTitle||"My goal",W/2,310,W-180,78,3);
+  x.font="600 42px system-ui, sans-serif";x.fillStyle="rgba(255,255,255,.65)";
+  x.fillText(`${sum.weeks} week${sum.weeks===1?"":"s"}`,W/2,310+nl*78+30);
   const stats=[];
-  if(sum.weight_start!=null&&sum.weight_end!=null){
-    const d=Number(sum.weight_end)-Number(sum.weight_start);
-    stats.push(["⚖", (d>0?"+":"")+d.toFixed(1)+" kg","weight change"]);
-  }
-  stats.push(["🔥", String(sum.peak_streak||0),"day best streak"]);
-  stats.push(["📷", String(sum.checkin_count||0),"check-ins logged"]);
-  const rowY=H*0.46, gap=(H*0.62-rowY)/Math.max(1,stats.length-1);
-  stats.forEach((s,i)=>{
-    const yy=stats.length>1?rowY+i*gap:H*0.52;
-    x.font="80px system-ui, sans-serif";x.fillText(s[0],W/2,yy);
-    x.font="700 64px system-ui, sans-serif";x.fillStyle="#fff";x.fillText(s[1],W/2,yy+80);
-    x.font="500 30px system-ui, sans-serif";x.fillStyle="rgba(255,255,255,.55)";x.fillText(s[2],W/2,yy+124);
+  if(sum.weight_start!=null&&sum.weight_end!=null){ const d=Number(sum.weight_end)-Number(sum.weight_start); stats.push(["weight",(d>0?"+":"")+d.toFixed(1)+" kg","weight change"]); }
+  stats.push(["flame",String(sum.peak_streak||0),"day best streak"]);
+  stats.push(["camera",String(sum.checkin_count||0),"check-ins logged"]);
+  const top=700, rowH=290;
+  stats.forEach((st,i)=>{
+    const y=top+i*rowH;
+    x.fillStyle="rgba(255,255,255,.04)"; x.strokeStyle="rgba(232,185,35,.45)"; x.lineWidth=3;
+    x.beginPath(); if(x.roundRect) x.roundRect(110,y,W-220,250,40); else x.rect(110,y,W-220,250); x.fill(); x.stroke();
+    if(st[0]==="weight"){ x.save(); x.strokeStyle="#E8B923"; x.lineWidth=7; x.lineJoin="round"; x.beginPath(); if(x.roundRect) x.roundRect(195,y+70,110,110,20); else x.rect(195,y+70,110,110); x.stroke(); x.beginPath(); x.arc(250,y+112,26,Math.PI*1.1,Math.PI*1.9); x.stroke(); x.beginPath(); x.moveTo(250,y+112); x.lineTo(262,y+94); x.stroke(); x.restore(); }
+    else drawCanvasIcon(x,st[0],250,y+125,120);
+    x.textAlign="left"; x.fillStyle="#fff"; x.font="800 88px system-ui, sans-serif"; x.fillText(st[1],360,y+130);
+    x.fillStyle="rgba(255,255,255,.6)"; x.font="500 36px system-ui, sans-serif"; x.fillText(st[2],360,y+188);
+    x.textAlign="center";
   });
-  x.fillStyle="rgba(255,255,255,.4)";x.font="400 34px system-ui, sans-serif";
-  x.fillText("formtrace.app",W/2,H-100);
+  drawBrandMark(x,W,H);
   return c;
 }
-function wrapCanvasText(ctx,text,cx,y,maxW,lineH){
+function wrapCanvasText(ctx,text,cx,y,maxW,lineH,maxLines){
   const words=String(text).split(" ");
   let line="",lines=[];
   for(const w of words){
@@ -15631,8 +15656,9 @@ function wrapCanvasText(ctx,text,cx,y,maxW,lineH){
     else line=test;
   }
   if(line)lines.push(line);
-  lines=lines.slice(0,2);
+  const ml=maxLines||2; if(lines.length>ml){ lines=lines.slice(0,ml); let l=lines[ml-1]; while(l.length>1&&ctx.measureText(l+"…").width>maxW) l=l.slice(0,-1); lines[ml-1]=l.replace(/\s+$/,"")+"…"; }
   lines.forEach((l,i)=>ctx.fillText(l,cx,y+i*lineH));
+  return lines.length;
 }
 async function shareJourneyStory(){
   if(!journeyCtx||!journeyCtx.summary){ toast("Still loading your journey",2000); return; }
@@ -15655,7 +15681,35 @@ async function shareJourneyStory(){
     else { console.error("share journey",err); toast("Couldn't prepare the image",4000); }
   }finally{ if(btn){ btn.disabled=false; btn.textContent=orig||"Share"; } }
 }
-$("#jr-share")?.addEventListener("click",shareJourneyStory);
+/* JF (owner 2026-12-10): Share offers the image AND telling friends in the app, so they can congratulate. */
+function openJourneyShare(){
+  if(!journeyCtx||!journeyCtx.summary){ toast("Still loading your journey",2000); return; }
+  const ov=document.createElement("div"); ov.className="tut-ov";
+  ov.innerHTML=`<div class="tut-box" role="dialog" aria-modal="true" aria-label="Share your goal"><div class="tut-h"><b>Share your goal</b><button type="button" class="tut-x" aria-label="Close">×</button></div>
+    <div class="jsh-opts"><button type="button" class="jsh-o" data-o="img"><b>Share as an image</b><span>A story-sized picture for Instagram, WhatsApp and more</span></button>
+    <button type="button" class="jsh-o" data-o="fr"><b>Tell my friends on Formtrace</b><span>They get a notification and can congratulate you</span></button></div></div>`;
+  const close=()=>ov.remove(); ov.addEventListener("click",e=>{ if(e.target===ov) close(); }); ov.querySelector(".tut-x").onclick=close;
+  ov.querySelector('[data-o="img"]').onclick=()=>{ close(); shareJourneyStory(); };
+  ov.querySelector('[data-o="fr"]').onclick=async()=>{
+    const box=ov.querySelector(".jsh-opts"); box.innerHTML=`<div class="empty" style="padding:24px"><div class="spin" style="margin:0 auto"></div></div>`;
+    let friends=[];
+    try{ const { data:cs }=await store._sb.from("connections").select("a,b,status").eq("status","confirmed").or(`a.eq.${ME.id},b.eq.${ME.id}`);
+      const ids=(cs||[]).map(c=>c.a===ME.id?c.b:c.a);
+      if(ids.length){ const { data:ps }=await store._sb.from("profiles").select("id,display_name,avatar_initials,avatar_path").in("id",ids); friends=ps||[]; } }catch(e){ console.warn("friends (JF)",e&&e.message); }
+    if(!friends.length){ box.innerHTML=`<div class="tut-i">You have no friends on Formtrace yet - add some in Social, then share your next win with them.</div>`; return; }
+    box.innerHTML=`<div class="jsh-all"><label><input type="checkbox" data-all checked> Everyone (${friends.length})</label></div><div class="jsh-list">${friends.map(f=>`<label class="jsh-f"><input type="checkbox" value="${escapeHtml(f.id)}" checked><span class="py-av" data-avatar="${escapeHtml(f.avatar_path||"")}">${escapeHtml(f.avatar_initials||initials(f.display_name||"F"))}</span><b>${escapeHtml(f.display_name||"Friend")}</b></label>`).join("")}</div><button type="button" class="tut-ok" data-send>Send</button>`;
+    try{ hydrateAvatars(box); }catch(e){}
+    const all=box.querySelector("[data-all]"), cbs=[...box.querySelectorAll('.jsh-f input')];
+    all.onchange=()=>cbs.forEach(c=>{ c.checked=all.checked; });
+    box.querySelector("[data-send]").onclick=async ev=>{ const to=cbs.filter(c=>c.checked).map(c=>c.value); if(!to.length){ toast("Pick at least one friend",2000); return; }
+      ev.target.disabled=true;
+      try{ const { data:n, error }=await store._sb.rpc("share_goal_with_friends",{p_eng:journeyCtx.eng.id,p_to:to}); if(error) throw error;
+        close(); toast(n?`Sent to ${n} friend${n===1?"":"s"}`:"Your friends already know - they can congratulate you in Social",3200); }
+      catch(e){ console.error("share goal (JF)",e); ev.target.disabled=false; toast("Couldn't send - try again",3000); } };
+  };
+  document.body.appendChild(ov);
+}
+$("#jr-share")?.addEventListener("click",openJourneyShare);
 
 let rateStars=0;
 let rateSubScores={};   // {professionalism:5, communication:4, ...} — coach-only, optional
