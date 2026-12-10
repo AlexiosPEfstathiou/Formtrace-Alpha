@@ -42,6 +42,11 @@ service worker. No build step. Hosted on GitHub Pages from `main`; backend Supab
    node tools/render-check.mjs index.html /tmp/ft_render.mjs   # runs every render* for trainee and coach → RENDER CHECK OK
    node tools/store-check.mjs index.html store.supabase.js     # every store.x() the app calls exists → STORE CHECK OK
    ```
+   **Plus a fifth check (2026-12-10):** `node tools/boot-check.cjs` (run where `@supabase/supabase-js@2` and `playwright`
+   resolve - e.g. `npm i --no-save @supabase/supabase-js@2` in a scratch folder and run it from there) loads the app in real
+   Chromium and must print `BOOT CHECK OK`. The stub gate passed while a top-level line read a `const` before its definition
+   (TDZ) and the whole app hung on "Starting Formtrace" - **top-level code must not call anything that reads a const declared
+   further down; do such work inside a function that runs later.**
    (`tools/gate.ps1` runs all three on the original Windows machine; its paths are
    hard-coded there.) Push only when **anchors all landed AND the gate passed**.
 4. **No `//` comments inserted mid-line** in a one-line JS statement — it comments out
@@ -65,7 +70,7 @@ service worker. No build step. Hosted on GitHub Pages from `main`; backend Supab
     done, and any mistake made on the way.
 
 ## Conventions
-- New product items take the next two-letter code (last used: **JI**; next **JJ**) - **always check the log for the highest code before allocating: both accounts write items**,
+- New product items take the next two-letter code (last used: **JJ**; next **JK**) - **always check the log for the highest code before allocating: both accounts write items**,
   with an entry under its own `## XX.` heading and a row in the index table.
 - Copy: British English, sentence case, no exclamation-mark spam; buttons say what
   happens ("I've paid", "Received ✓").

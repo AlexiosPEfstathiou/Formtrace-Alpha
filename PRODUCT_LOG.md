@@ -46,6 +46,7 @@ the list below are done, superseded, or parked (bottom).
 **BH** marketplace polish feedback · **CN** remaining test-day findings.
 **After EG (C):** ~~**EK**~~ coach-ends-goal part 1 built 2026-11-02 (credit at checkout = **FC**, before go-live) · ~~**EL**~~ fast-review mark + 7-day release built 2026-11-02.
 **SECURITY (review 2026-11-10) - status 2026-11-11:** ~~GD~~ (lock + backstop) ~~GE~~ (all three webhook functions protected; the old unprotected `push-send` copy `smooth-service` found and deleted) ~~GF~~ ~~GG~~ ~~GH~~ - all built, all SQL run. **Left before live keys (DW): the owner tests GD-T1, GF-T2..T4, GG-T1..T6, GH-T2..T5.** Then GI hardening (~~GI-1 policies~~ run 2026-11-11, GI-2 Stripe events (built 2026-11-11: SQL given, webhook to redeploy, 4 events to add in Stripe), GI-3 library pin (built 2026-11-11) + CSP (next, behind a test switch), GI-4 Edge Function errors / origin), GJ code health.
+**JJ (2026-12-10): OUTAGE ~11:18-11:35 - the app hung on "Starting Formtrace" for everyone; fixed; boot check added to the gate.**
 **JH (2026-12-10, owner): goal-complete "Your journey" rebuilt from the OpenArt concept - BUILT.**
 **JI (2026-12-10, owner): trainee "Post a goal" rebuilt from the OpenArt concept - BUILT.**
 **JG (2026-12-10, owner): bottom-bar glisten teal -> gold in colour-blind mode, check-in delete fixed, Measurements tile position (screenshot asked), OpenArt Your journey + Post a goal samples - IN PROGRESS.**
@@ -2017,6 +2018,11 @@ updated. No SQL. Process: the anchor counter caught a miscount (7 edits, not 8) 
 duplicates (two wiring copies) and reverted before anything was written.
 
 ---
+## JJ. Outage: app stuck on "Starting Formtrace" - FIXED (personal account)
+
+**Owner 11:25 / 11:27:** formtrace.ie (with or without ?survey=) stayed on "Starting Formtrace". **My mistake (JI, pushed ~11:18):** a new top-level line filled the Post a goal focus icons with `packSvg(...)`, which reads `PACK_SVG` - a `const` declared ~900 lines further down. In a real browser that threw "Cannot access 'PACK_SVG' before initialization" while the module loaded, so nothing after it ran and the loading screen never cleared. The gate missed it: its stub DOM returns no elements, so the callback never ran. I first blamed a second open tab (wrong guess, stated as unconfirmed). Reproduced in real Chromium (Supabase and MediaPipe stubbed), fixed by filling the icons inside `openListingNew`, verified the app now leaves the loading screen.
+**Prevention:** `tools/boot-check.cjs` - loads the app in real Chromium and fails on any load error or a loading screen that never clears; added to the CLAUDE.md gate as the fifth check, with the rule: top-level code must not read a const declared further down.
+
 ## JI. Post a goal redesign - BUILT (personal account)
 
 **Owner 2026-12-10 11:18:** OpenArt sample adopted (docs/brand/journey/post-goal-concept.png) - "take all SVGs from OpenArt and build it". No new sheet was needed: the focus icons are the goal-category set already traced from OpenArt (IX `icons-goal-shop`), the camera is the coach-home camera.
