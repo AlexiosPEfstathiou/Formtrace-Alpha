@@ -7319,7 +7319,13 @@ async function renderHomeRenewalOffer(el){
 /* Admin: responses, newest first, with NPS. */
 async function renderAdminFeedback(body){
   const wrap=document.createElement("div"); wrap.className="card"; wrap.style.marginBottom="12px";
-  wrap.innerHTML=`<div class="eyebrow" style="margin-bottom:8px">Goal feedback</div><div id="adm-fb">Loading…</div>`; body.appendChild(wrap);
+  wrap.innerHTML=`<div class="eyebrow" style="margin-bottom:8px">Goal feedback</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><button type="button" class="btn sm" style="width:auto" data-fbprev="completion">Open completion survey</button><button type="button" class="btn sm" style="width:auto" data-fbprev="exit">Open exit survey</button></div><div id="adm-fb">Loading…</div>`; body.appendChild(wrap);
+  /* JG (owner 2026-12-10): open the survey on your own latest completed / ended goal, answered or not - for screenshots.
+     (The ?survey= link stayed on "Starting Formtrace" for the owner.) A new answer replaces the old one. */
+  wrap.querySelectorAll("[data-fbprev]").forEach(b=>b.addEventListener("click",async()=>{ const kind=b.dataset.fbprev, role=roleOf()==="coach"?"coach":"trainee";
+    try{ const col=role==="coach"?"coach_id":"trainee_id"; const { data:engs }=await store._sb.from("engagements").select("id,goal_title,status,trainee_id,coach_id").eq(col,ME.id).eq("status",kind==="exit"?"ended":"completed").order("completed_at",{ascending:false,nullsFirst:false}).limit(1);
+      const e=(engs||[])[0]; if(!e){ toast(`You have no ${kind==="exit"?"ended":"completed"} goal as a ${role}`,3500); return; }
+      openFeedbackSheet(e,role,null,kind); }catch(err){ console.error("survey preview",err); toast("Couldn't open it",2500); } }));
   try{
     const { data, error }=await store._sb.from("goal_feedback").select("*,engagements(goal_title)").not("answers","is",null).order("submitted_at",{ascending:false}).limit(50); if(error) throw error;
     const el=$("#adm-fb"); if(!(data||[]).length){ el.innerHTML=`<div style="font-size:12.5px;color:var(--faint)">No responses yet.</div>`; return; }
