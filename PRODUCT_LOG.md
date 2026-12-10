@@ -46,6 +46,8 @@ the list below are done, superseded, or parked (bottom).
 **BH** marketplace polish feedback · **CN** remaining test-day findings.
 **After EG (C):** ~~**EK**~~ coach-ends-goal part 1 built 2026-11-02 (credit at checkout = **FC**, before go-live) · ~~**EL**~~ fast-review mark + 7-day release built 2026-11-02.
 **SECURITY (review 2026-11-10) - status 2026-11-11:** ~~GD~~ (lock + backstop) ~~GE~~ (all three webhook functions protected; the old unprotected `push-send` copy `smooth-service` found and deleted) ~~GF~~ ~~GG~~ ~~GH~~ - all built, all SQL run. **Left before live keys (DW): the owner tests GD-T1, GF-T2..T4, GG-T1..T6, GH-T2..T5.** Then GI hardening (~~GI-1 policies~~ run 2026-11-11, GI-2 Stripe events (built 2026-11-11: SQL given, webhook to redeploy, 4 events to add in Stripe), GI-3 library pin (built 2026-11-11) + CSP (next, behind a test switch), GI-4 Edge Function errors / origin), GJ code health.
+**JH (2026-12-10, owner): goal-complete "Your journey" rebuilt from the OpenArt concept - BUILT.**
+**JI (2026-12-10, owner): trainee "Post a goal" rebuilt from the OpenArt concept - BUILT.**
 **JG (2026-12-10, owner): bottom-bar glisten teal -> gold in colour-blind mode, check-in delete fixed, Measurements tile position (screenshot asked), OpenArt Your journey + Post a goal samples - IN PROGRESS.**
 **JF (2026-12-10, owner): check-in replace / delete, goal share image rebuilt + tell friends, measurement age, After-goal card one button - BUILT; OpenArt list +4.**
 **JE (2026-11-30, owner): weight trend chart in Training -> Weight too, trace in gold - BUILT.**
@@ -2015,6 +2017,17 @@ updated. No SQL. Process: the anchor counter caught a miscount (7 edits, not 8) 
 duplicates (two wiring copies) and reverted before anything was written.
 
 ---
+## JI. Post a goal redesign - BUILT (personal account)
+
+**Owner 2026-12-10 11:18:** OpenArt sample adopted (docs/brand/journey/post-goal-concept.png) - "take all SVGs from OpenArt and build it". No new sheet was needed: the focus icons are the goal-category set already traced from OpenArt (IX `icons-goal-shop`), the camera is the coach-home camera.
+**Built:** Goal / Plan / Video strip at the top (each fills gold with a tick once its part is done: title + focus, weeks + sessions, a recorded video); "What do you want to achieve?" large gold title field; Focus as a 3-column grid of icon tiles - Fat loss, Strength, **Muscle gain (new option)**, Mobility, Technique, Rehab; "How long and how often" as two -/+ steppers around the existing inputs (1-52 weeks, 1-14 sessions); "Details for coaches"; Goal video as a dashed gold frame with a camera and the hint under it. Ids, saving and the recorder are unchanged. **Not built:** the concept's "Coaches usually reply within 24 hours" line - I put it in the brief myself and it is not a measured fact.
+
+## JH. Your journey (goal complete) redesign - BUILT (personal account)
+
+**Owner 2026-12-10 11:18:** OpenArt sample adopted (docs/brand/journey/journey-concept.png). **Built:** hero "GOAL COMPLETE" / "Your journey" / goal - n weeks with the gold seal (the quest-complete seal SVG); transformation card with a gold border, the first and last check-in photos of the goal labelled with their week, "Play your timelapse" (the existing player); weight change with "x kg now", "Started at", a gold pill with the change and a gold curve of the goal's weigh-ins; three stat tiles (best streak, check-ins, personal bests) with gold line icons; the PB list with gold values; Continue (gold outline) / Share. Same data sources as before (journeySummary, personal_bests_in_range) plus check-ins and logs for the photos and curve.
+
+**Also 2026-12-10 (JF list):** the **Claim +10 animation**, built in code as the owner asked (`claimBurst`): the pill flashes, a gold ring expands, twelve F-coins burst and fall, "+10" rises, then the Day complete celebration plays; reduced motion skips it. **Survey for screenshots:** open the app with `?survey=completion` (or `?survey=exit`) and the feedback card shows on Home again for the latest completed (ended) goal, answered or not.
+
 ## JG. Owner report 2026-12-10 11:08 - IN PROGRESS (personal account)
 
 - **"Bottom bar icons became light blue":** not a change from this week - the attention glisten on tabs (Training, Goal) uses `--attn`, which colour-blind mode still set to teal (#2BD4A0 dark, #0A7A5C light) on purpose (an old note: it had to differ from the accent). Owner: the whole app is one colour. Now gold in colour-blind mode too (#FFE08A dark, #8A6D00 light), as in normal mode.

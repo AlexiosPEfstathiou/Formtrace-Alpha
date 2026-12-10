@@ -1098,6 +1098,38 @@ html[data-theme="light"] .wc-d.ok span,html[data-theme="light"] .wc-d.miss span,
   #s-ex-edit .mg-chip.on{background:#E8B923;color:#0B0E11;border-color:#E8B923}.xe-main{font-style:normal;font-size:10.5px;background:rgba(0,0,0,.25);border-radius:999px;padding:1px 6px;margin-left:3px}
   .xe-note{font-size:13px!important;color:#C9A227!important}
   html[data-theme="light"] #s-ex-edit .field>label,html[data-theme="light"] #s-ex-edit .top h1,html[data-theme="light"] .xe-empty,html[data-theme="light"] .xe-link{color:#B8960A}html[data-theme="light"] .xe-seg .pill.on,html[data-theme="light"] #s-ex-edit .mg-chip.on{background:#B8960A!important}
+  /* JI: Post a goal */
+  .pg-steps{display:flex;margin:10px 16px 0;border:1.5px solid rgba(232,185,35,.75);border-radius:999px;overflow:hidden}.pg-steps span{flex:1;text-align:center;padding:6px 0;font-size:14px;color:#E8B923}.pg-steps span+span{border-left:1.5px solid rgba(232,185,35,.5)}
+  .pg-steps span.on{background:#E8B923;color:#0B0E11;font-weight:700}.pg-steps span.on::after{content:" ✓"}
+  #s-listing-new .top h1{text-align:center}
+  .pg .field>label{font-size:17px;font-weight:800;color:var(--ink);text-transform:none;letter-spacing:0;margin-bottom:9px}.pg-opt{color:#C9A227;font-weight:500}
+  .pg #lst-title{height:58px;border-radius:16px;font-size:20px;font-weight:700;color:#E8B923;background:var(--panel2);border:1px solid var(--line)}
+  .pg-focus{display:grid!important;grid-template-columns:repeat(3,1fr);gap:9px}.pg-focus .pill{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:auto;min-height:84px;margin:0;padding:10px 4px;border-radius:16px;border:1.5px solid rgba(232,185,35,.8)!important;background:none!important;color:var(--ink);font-size:13.5px;font-weight:500;text-align:center}
+  .pg-fi{display:inline-flex;width:30px;height:30px;color:#E8B923}.pg-fi svg{width:30px;height:30px}.pg-focus .pill.on{background:#E8B923!important;color:#0B0E11}.pg-focus .pill.on .pg-fi{color:#0B0E11}
+  .pg-steppers{display:flex;gap:10px}.pg-st{flex:1;display:flex;align-items:center;background:var(--panel2);border-radius:16px;padding:8px 6px}.pg-b{flex:0 0 40px;height:40px;border:0;background:none;color:#E8B923;font-size:28px;font-weight:300;cursor:pointer;border-radius:12px}.pg-b:active{background:rgba(232,185,35,.12)}
+  .pg-v{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0}.pg .pg-v input{width:100%;background:none!important;border:0!important;text-align:center;font-size:34px!important;font-weight:900;color:#E8B923;padding:0!important;height:44px!important;-moz-appearance:textfield}.pg-v input::-webkit-outer-spin-button,.pg-v input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.pg .pg-v input::placeholder{color:rgba(232,185,35,.45)}.pg-v span{font-size:12.5px;color:var(--ink);white-space:nowrap}
+  .pg #lst-details{border-radius:16px;min-height:110px}
+  .pg-vid{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:130px;text-align:center;border:2px dashed rgba(232,185,35,.8)!important;border-radius:18px!important;background:none!important;color:#E8B923}.pg-vid .vic{width:40px;height:34px;color:#E8B923;font-size:26px;display:flex;align-items:center;justify-content:center}.pg-vid .vic svg{width:100%;height:100%}.pg-vid .vt{color:#E8B923;font-weight:600}.pg-vid .vs:empty{display:none}
+  .pg-hint{font-size:12.5px;color:var(--muted);line-height:1.45;margin-top:8px}
+  html[data-theme="light"] .pg-steps span,html[data-theme="light"] .pg-fi,html[data-theme="light"] .pg-b,html[data-theme="light"] .pg-v input,html[data-theme="light"] .pg #lst-title,html[data-theme="light"] .pg-vid,html[data-theme="light"] .pg-vid .vt{color:#B8960A}html[data-theme="light"] .pg-steps span.on,html[data-theme="light"] .pg-focus .pill.on{background:#B8960A!important;color:#fff}
+  /* JH: Your journey (goal complete) */
+  #s-journey .top h1:empty+.sub:empty{display:none}
+  .jr2-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:4px 0 18px}.jr2-eb{font-size:13px;font-weight:800;letter-spacing:.32em;color:#E8B923;text-transform:uppercase}
+  .jr2-hero h2{font-size:32px;font-weight:900;margin:4px 0 2px;letter-spacing:-.5px}.jr2-g{font-size:15px;color:var(--muted)}.jr2-seal{flex:0 0 52px;width:52px}.jr2-sealsvg{width:52px;height:auto}
+  .jr2-h{font-size:17px;font-weight:800;margin-bottom:10px}.jr2-mut{font-size:13px;color:var(--muted)}
+  .jr2-tl{border:2px solid #E8B923;border-radius:20px;padding:16px;margin-bottom:12px;background:var(--panel)}
+  .jr2-pics{display:flex;gap:8px}.jr2-pic{flex:1;aspect-ratio:16/10;border-radius:12px;background:var(--panel2) center/cover no-repeat;position:relative}.jr2-pic em{position:absolute;right:6px;bottom:6px;font-style:normal;font-size:11.5px;background:rgba(0,0,0,.7);color:#fff;border-radius:6px;padding:2px 7px}.jr2-pic em:empty{display:none}
+  .jr2-play{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:12px;background:none;border:0;color:#E8B923;font:inherit;font-size:16px;font-weight:700;cursor:pointer}.jr2-play i{font-style:normal;width:28px;height:28px;border-radius:50%;background:#E8B923;color:#0B0E11;display:inline-flex;align-items:center;justify-content:center;font-size:11px;padding-left:2px}
+  .jr2-none{font-size:13px;color:var(--muted)}
+  .jr2-card{border-radius:20px;background:var(--panel);padding:16px;margin-bottom:12px}
+  .jr2-w{display:flex;gap:12px;align-items:stretch}.jr2-wl{flex:1}.jr2-now{font-size:26px;font-weight:900;margin-bottom:4px}.jr2-wr{flex:1;display:flex;flex-direction:column;min-width:0}
+  .jr2-wtop{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted)}.jr2-wtop b{background:#E8B923;color:#0B0E11;border-radius:999px;padding:3px 10px;font-size:13px}
+  .jr2-chart{position:relative;flex:1;min-height:80px;margin-top:4px}.jr2-chart svg{width:100%;height:80px;display:block}.jr2-end{position:absolute;right:0;bottom:-2px;font-size:12.5px;font-weight:700}
+  .jr2-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}.jr2-stats>div{background:var(--panel);border-radius:16px;padding:12px;display:grid;grid-template-columns:auto 1fr;column-gap:6px;align-items:center}
+  .jr2-si{display:inline-flex;width:24px;height:24px;color:#E8B923}.jr2-si svg{width:24px;height:24px}.jr2-stats b{font-size:20px;font-weight:900}.jr2-stats span:last-child{grid-column:1/-1;font-size:12px;color:var(--muted);margin-top:2px}
+  .jr2-pbs{margin-bottom:10px}.jr2-pb{display:flex;justify-content:space-between;gap:10px;padding:7px 0;font-size:15px}.jr2-pb span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.jr2-pb b{color:#E8B923;font-weight:500;white-space:nowrap}
+  #s-journey #jr-later{border:1.5px solid #E8B923;color:#E8B923;background:none}
+  html[data-theme="light"] .jr2-eb,html[data-theme="light"] .jr2-play,html[data-theme="light"] .jr2-si,html[data-theme="light"] .jr2-pb b{color:#B8960A}html[data-theme="light"] .jr2-tl{border-color:#B8960A}
   /* JC: coach Payments (docs/brand/library/payments-concept.png) */
   .py-hero{border:2px solid #E8B923;border-radius:22px;background:var(--panel);box-shadow:0 0 28px rgba(232,185,35,.22);overflow:hidden;margin-bottom:22px}
   .py-top{display:flex;justify-content:space-between;gap:10px;padding:18px 18px 0}.py-eb{font-size:14px;color:#C9A227}.py-amt{font-size:40px;font-weight:900;color:#E8B923;letter-spacing:-.8px;line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums}
@@ -2867,29 +2899,35 @@ T(fade,9000);
 
   <!-- ============ TRAINEE: post a goal listing ============ -->
   <section class="screen" id="s-listing-new">
+    <!-- JI (owner 2026-12-10, OpenArt concept adopted - docs/brand/journey/post-goal-concept.png) -->
+    <div class="pg-steps" id="pg-steps" aria-hidden="true"><span data-st="goal">Goal</span><span data-st="plan">Plan</span><span data-st="video">Video</span></div>
     <div class="top"><div class="back" data-go="listings">←</div><div style="flex:1"><h1>Post a goal</h1></div></div>
-    <div class="body">
-      <div class="field"><label>Goal title</label><input id="lst-title" placeholder="e.g. First unassisted pull-up" autocomplete="off"></div>
-      <div class="field"><label>Focus area</label>
-        <div class="pill-row" id="lst-focus-pills">
-          <span class="pill" data-focus="Strength">Strength</span>
-          <span class="pill" data-focus="Mobility">Mobility</span>
-          <span class="pill" data-focus="Fat loss">Fat loss</span>
-          <span class="pill" data-focus="Technique">Technique</span>
-          <span class="pill" data-focus="Rehab">Rehab</span>
+    <div class="body pg">
+      <div class="field"><label for="lst-title">What do you want to achieve?</label><input id="lst-title" placeholder="e.g. First unassisted pull-up" autocomplete="off"></div>
+      <div class="field"><label>Focus</label>
+        <div class="pill-row pg-focus" id="lst-focus-pills">
+          <span class="pill" data-focus="Fat loss" role="button" tabindex="0"><i class="pg-fi" data-pk="fat_loss"></i>Fat loss</span>
+          <span class="pill" data-focus="Strength" role="button" tabindex="0"><i class="pg-fi" data-pk="strength"></i>Strength</span>
+          <span class="pill" data-focus="Muscle gain" role="button" tabindex="0"><i class="pg-fi" data-pk="muscle_gain"></i>Muscle gain</span>
+          <span class="pill" data-focus="Mobility" role="button" tabindex="0"><i class="pg-fi" data-pk="mobility"></i>Mobility</span>
+          <span class="pill" data-focus="Technique" role="button" tabindex="0"><i class="pg-fi" data-pk="technique"></i>Technique</span>
+          <span class="pill" data-focus="Rehab" role="button" tabindex="0"><i class="pg-fi" data-pk="rehab"></i>Rehab</span>
         </div>
       </div>
-      <div style="display:flex;gap:10px">   <!-- HX: how long and how often - shown to coaches on the Open goals list -->
-        <div class="field" style="flex:1"><label for="lst-weeks">Weeks</label><input id="lst-weeks" type="number" inputmode="numeric" min="1" max="52" placeholder="e.g. 12"></div>
-        <div class="field" style="flex:1"><label for="lst-spw">Sessions per week</label><input id="lst-spw" type="number" inputmode="numeric" min="1" max="14" placeholder="e.g. 3"></div>
+      <div class="field"><label>How long and how often</label>
+        <div class="pg-steppers">   <!-- HX: shown to coaches on the Open goals list -->
+          <div class="pg-st"><button type="button" class="pg-b" data-stp="lst-weeks" data-d="-1" aria-label="One week less">−</button><div class="pg-v"><input id="lst-weeks" type="number" inputmode="numeric" min="1" max="52" placeholder="12" aria-label="Weeks"><span>weeks</span></div><button type="button" class="pg-b" data-stp="lst-weeks" data-d="1" aria-label="One week more">+</button></div>
+          <div class="pg-st"><button type="button" class="pg-b" data-stp="lst-spw" data-d="-1" aria-label="One session less">−</button><div class="pg-v"><input id="lst-spw" type="number" inputmode="numeric" min="1" max="14" placeholder="3" aria-label="Sessions per week"><span>sessions / week</span></div><button type="button" class="pg-b" data-stp="lst-spw" data-d="1" aria-label="One session more">+</button></div>
+        </div>
       </div>
-      <div class="field"><label>Details</label><textarea id="lst-details" placeholder="Where you're starting from, what you've tried, any constraints."></textarea></div>
+      <div class="field"><label for="lst-details">Details for coaches</label><textarea id="lst-details" placeholder="Tell the coaches more about your history, preferences and any specific constraints..."></textarea></div>
       <div class="field">
-        <label>Goal video · optional</label><div style="font-size:12px;color:var(--muted);line-height:1.45;margin:-2px 0 8px">Coaches pitch more precisely when they can see where you're starting - even 15 seconds helps. No face needed: film the movement you want to improve.</div>
-        <div class="video-slot" id="lst-video-slot">
-          <div class="vic">●</div><div class="vt">Record your goal</div>
-          <div class="vs">Show coaches where you are and what you want. No attachments.</div>
+        <label>Goal video <span class="pg-opt">- optional</span></label>
+        <div class="video-slot pg-vid" id="lst-video-slot">
+          <div class="vic"><svg viewBox="0 0 24 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M2 5.5h5l1.6-2.5h6.8L17 5.5h5v12.5H2z"/><circle cx="12" cy="11.5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><div class="vt">Record your goal</div>
+          <div class="vs"></div>
         </div>
+        <div class="pg-hint">Coaches pitch more precisely when they can see where you start - 15 seconds is enough, no face needed.</div>
       </div>
     </div>
     <div class="fab-row"><button class="btn primary" id="lst-post">Post to marketplace</button></div>
@@ -5770,7 +5808,7 @@ async function renderHomeChecklist(engs, el){
        Day complete celebration plays on the claim. The server pays once per local day. */
     if(!seen){ const hdr=(el.querySelector(".qf-front")||el).firstElementChild; /* IY-3: after mountQuestFlip el's first child is the rotating inner, not the header - the button landed outside both faces, mirrored under the card */ const b=document.createElement("span"); b.className="dc-pts dc-claim"; b.setAttribute("role","button"); b.tabIndex=0; b.style.marginLeft="8px"; b.textContent="Claim +10";
       const claim=async ev=>{ ev.stopPropagation(); ev.preventDefault(); if(b.dataset.busy) return; b.dataset.busy="1"; b.classList.add("dc-busy");
-        let bonus=null; try{ const { data, error }=await store._sb.rpc("claim_daily_bonus",{p_day:iso}); if(error) throw error; bonus=data; try{ localStorage.setItem(ck,"1"); }catch(e){} b.remove(); playDayComplete(bonus&&bonus.paid?bonus:null); }
+        let bonus=null; try{ const { data, error }=await store._sb.rpc("claim_daily_bonus",{p_day:iso}); if(error) throw error; bonus=data; try{ localStorage.setItem(ck,"1"); }catch(e){} const done=()=>{ b.remove(); playDayComplete(bonus&&bonus.paid?bonus:null); }; claimBurst(b,10,done); }
         catch(e){ console.warn("daily bonus (HH)",e&&e.message); b.classList.remove("dc-busy"); delete b.dataset.busy; toast("Couldn't claim - try again",2200); } };
       b.addEventListener("click",claim); b.addEventListener("keydown",ev=>{ if(ev.key==="Enter"||ev.key===" ") claim(ev); });
       if(hdr) hdr.appendChild(b); } }
@@ -6107,6 +6145,29 @@ function openBudgetCard(plan,onGotIt){
     <div style="font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px">Log what you eat tomorrow morning under "Log yesterday's macros" to see how close you came.</div>
     <button class="btn primary" id="bud-ok" style="margin-top:14px">Got it</button>`);
   $("#bud-ok").onclick=()=>{ pwHide(); try{ onGotIt&&onGotIt(); }catch(e){} };
+}
+/* JF (owner 2026-12-10): the Claim +10 moment - the pill flashes, a ring of gold F-coins bursts from it, "+10" rises,
+   then the Day complete celebration plays. Web Animations only; reduced motion skips straight to the callback. */
+function claimBurst(btn,n,then){
+  try{
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches||!btn.animate){ then&&then(); return; }
+    const r=btn.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
+    const lay=document.createElement("div"); lay.style.cssText="position:fixed;inset:0;pointer-events:none;z-index:2147483000";
+    document.body.appendChild(lay);
+    btn.animate([{transform:"scale(1)",filter:"brightness(1)"},{transform:"scale(1.18)",filter:"brightness(1.5)"},{transform:"scale(.92)",filter:"brightness(1)"}],{duration:380,easing:"cubic-bezier(.2,1.4,.4,1)"});
+    const ring=document.createElement("div"); ring.style.cssText=`position:absolute;left:${cx-20}px;top:${cy-20}px;width:40px;height:40px;border-radius:50%;border:3px solid #E8B923`;
+    lay.appendChild(ring); ring.animate([{transform:"scale(.4)",opacity:1},{transform:"scale(3.2)",opacity:0}],{duration:650,easing:"ease-out",fill:"forwards"});
+    const N=12;
+    for(let i=0;i<N;i++){ const c=document.createElement("div");
+      c.style.cssText=`position:absolute;left:${cx-11}px;top:${cy-11}px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F8DD84,#E8B923 55%,#B8901A);border:1.5px solid #8A6512;color:#6E5010;font:900 12px/19px system-ui,sans-serif;text-align:center;font-style:italic;box-shadow:0 0 10px rgba(232,185,35,.6)`;
+      c.textContent="F"; lay.appendChild(c);
+      const a=(i/N)*Math.PI*2+Math.random()*.4, d=70+Math.random()*60, dx=Math.cos(a)*d, dy=Math.sin(a)*d-30;
+      c.animate([{transform:"translate(0,0) scale(.3) rotate(0deg)",opacity:0},{transform:`translate(${dx*.6}px,${dy*.6}px) scale(1.1) rotate(${180*(i%2?1:-1)}deg)`,opacity:1,offset:.35},{transform:`translate(${dx}px,${dy+70}px) scale(.7) rotate(${360*(i%2?1:-1)}deg)`,opacity:0}],{duration:950+Math.random()*250,easing:"cubic-bezier(.2,.7,.4,1)",fill:"forwards"}); }
+    const t=document.createElement("div"); t.textContent=`+${n}`; t.style.cssText=`position:absolute;left:${cx-60}px;top:${cy-30}px;width:120px;text-align:center;font:900 34px system-ui,sans-serif;color:#E8B923;text-shadow:0 0 14px rgba(232,185,35,.7),0 2px 0 #0B0E11`;
+    lay.appendChild(t); t.animate([{transform:"translateY(0) scale(.6)",opacity:0},{transform:"translateY(-30px) scale(1.15)",opacity:1,offset:.3},{transform:"translateY(-90px) scale(1)",opacity:0}],{duration:1150,easing:"ease-out",fill:"forwards"});
+    
+    setTimeout(()=>{ lay.remove(); then&&then(); },1050);
+  }catch(e){ then&&then(); }
 }
 function playDayComplete(bonus){
   try{
@@ -6477,7 +6538,10 @@ async function renderHomeGoalFeedback(el){
     if(error) throw error; if(!(engs||[]).length) return;
     const { data:done }=await store._sb.from("goal_feedback").select("engagement_id,kind").eq("user_id",ME.id).eq("role",role).in("engagement_id",engs.map(e=>e.id));
     const seen=new Set((done||[]).map(d=>d.engagement_id+":"+(d.kind||"completion")));
-    pending=engs.map(e=>({...e,_kind:e.status==="ended"?"exit":"completion"})).filter(e=>!seen.has(e.id+":"+e._kind)).slice(0,1);   // one at a time
+    /* JG (owner 2026-12-10): ?survey=completion (or ?survey=exit) shows the card again for the latest such goal, answered
+       or not - for screenshots and testing; a new answer simply replaces the old one (upsert). */
+    const force=(new URLSearchParams(location.search).get("survey")||"").toLowerCase();
+    pending=engs.map(e=>({...e,_kind:e.status==="ended"?"exit":"completion"})).filter(e=>force?(force==="exit"?e._kind==="exit":e._kind==="completion"):!seen.has(e.id+":"+e._kind)).slice(0,1);   // one at a time
   }catch(e){ return; }   // migration not run, or nothing to ask
   if(!pending.length) return;
   const eng=pending[0]; const kind=eng._kind||"completion"; const qset=kind==="exit"?FEEDBACK_Q.exit:FEEDBACK_Q[role];
@@ -9402,14 +9466,22 @@ function openListingNew(){
   listingPrefill=null;
   window.__lstNoVideoOk=false;
   const slot=$("#lst-video-slot"); slot.classList.remove("filled");
-  slot.innerHTML=`<div class="vic">●</div><div class="vt">Record your goal</div><div class="vs">Show coaches where you are and what you want. No attachments.</div>`;
+  slot.innerHTML=`<div class="vic"><svg viewBox="0 0 24 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M2 5.5h5l1.6-2.5h6.8L17 5.5h5v12.5H2z"/><circle cx="12" cy="11.5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><div class="vt">Record your goal</div><div class="vs"></div>`;   /* JI */
+  pgSteps();
 }
-$$("#lst-focus-pills .pill").forEach(p=>p.addEventListener("click",()=>{$$("#lst-focus-pills .pill").forEach(x=>x.classList.remove("on"));p.classList.add("on");listingFocus=p.getAttribute("data-focus");}));
+$$("#lst-focus-pills .pill").forEach(p=>p.addEventListener("click",()=>{$$("#lst-focus-pills .pill").forEach(x=>x.classList.remove("on"));p.classList.add("on");listingFocus=p.getAttribute("data-focus");pgSteps();}));
+/* JI: focus icons from the goal-category set, steppers, and the Goal / Plan / Video progress strip */
+$$("#lst-focus-pills .pg-fi").forEach(i=>{ i.innerHTML=packSvg("icons-goal-shop",i.dataset.pk,30,""); });
+$$("#s-listing-new [data-stp]").forEach(b=>b.addEventListener("click",()=>{ const inp=$("#"+b.dataset.stp); const mn=Number(inp.min)||1, mx=Number(inp.max)||99; const cur=Number(inp.value)||Number(inp.placeholder)||mn; inp.value=Math.max(mn,Math.min(mx,cur+Number(b.dataset.d))); pgSteps(); }));
+["lst-title","lst-weeks","lst-spw"].forEach(id=>$("#"+id)?.addEventListener("input",()=>pgSteps()));
+function pgSteps(){ try{ const on=(k,v)=>{ const e=$(`#pg-steps [data-st="${k}"]`); if(e) e.classList.toggle("on",!!v); };
+  on("goal",($("#lst-title").value||"").trim()&&listingFocus); on("plan",$("#lst-weeks").value&&$("#lst-spw").value);
+  on("video",$("#lst-video-slot").classList.contains("filled")); }catch(e){} }
 $("#lst-video-slot").addEventListener("click",()=>{
   openRecorder({title:"Your goal",subtitle:"describe where you are",review:true,audio:true,onComplete:cap=>{
     pendingListingVideo=cap;
     const slot=$("#lst-video-slot"); slot.classList.add("filled");
-    slot.innerHTML=`<div class="vic">✓</div><div class="vt">Goal video recorded</div><div class="vs">Tap to re-record</div>`;
+    slot.innerHTML=`<div class="vic">✓</div><div class="vt">Goal video recorded</div><div class="vs">Tap to re-record</div>`; pgSteps();
   }});
 });
 $("#lst-post").addEventListener("click",async()=>{
@@ -15462,6 +15534,7 @@ async function openTimelapse(traineeId,{intro,onDone,fromDate,toDate}={}){
    a timelapse plus a chart doesn't fit a bottom sheet.
    --------------------------------------------------------------------- */
 let journeyCtx=null;   // {engagement, summary} — kept for the Share button
+const JR_SEAL='<svg class="jr2-sealsvg" viewBox="0 0 120 130" aria-hidden="true"><defs><linearGradient id="jrsg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8DD84"/><stop offset=".55" stop-color="#E8B923"/><stop offset="1" stop-color="#C9961A"/></linearGradient></defs><path d="M40 86 L28 124 L42 117 L50 128 L58 92Z M80 86 L92 124 L78 117 L70 128 L62 92Z" fill="url(#jrsg)" opacity=".92"/><path d="M60.0 12.0 67.6 17.7 76.8 15.3 81.7 23.6 91.1 24.9 92.4 34.3 100.7 39.2 98.3 48.4 104.0 56.0 98.3 63.6 100.7 72.8 92.4 77.7 91.1 87.1 81.7 88.4 76.8 96.7 67.6 94.3 60.0 100.0 52.4 94.3 43.2 96.7 38.3 88.4 28.9 87.1 27.6 77.7 19.3 72.8 21.7 63.6 16.0 56.0 21.7 48.4 19.3 39.2 27.6 34.3 28.9 24.9 38.3 23.6 43.2 15.3 52.4 17.7Z" fill="url(#jrsg)" stroke-linejoin="round"/><circle cx="60" cy="56" r="29" fill="none" stroke="#8A6512" stroke-width="3" opacity=".55"/><circle cx="60" cy="56" r="25" fill="#F2CC55" opacity=".35"/><path d="M47 57l9 9 18-20" fill="none" stroke="#7A5810" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 async function openJourney(eng,onExit){
   journeyCtx={eng,summary:null,onExit};
   $("#jr-title").textContent="Your journey";
@@ -15485,78 +15558,53 @@ async function openJourney(eng,onExit){
   const wEnd=sum.weight_end!=null?Number(sum.weight_end):null;
   const wDelta=(wStart!=null&&wEnd!=null)?(wEnd-wStart):null;
 
+  /* JH (owner 2026-12-10, OpenArt concept adopted - docs/brand/journey/journey-concept.png): hero with "GOAL COMPLETE" and a
+     seal, a gold-bordered transformation card (first / last check-in photo + Play your timelapse), weight change with a gold
+     curve, three stat tiles (best streak, check-ins, PBs), the PB list. Same data as before. */
   body.innerHTML="";
-  // ---- timelapse launcher ----
+  $("#jr-title").textContent=""; $("#jr-sub").textContent="";
+  const from=sum.started_at?isoOf(new Date(sum.started_at)):"2000-01-01", to=sum.completed_at?isoOf(new Date(sum.completed_at)):todayISO();
+  const wks=sum.weeks||0;
+  const hero=document.createElement("div"); hero.className="jr2-hero";
+  hero.innerHTML=`<div><div class="jr2-eb">Goal complete</div><h2>Your journey</h2><div class="jr2-g">${escapeHtml(eng.goal_title||"Your goal")}${wks?` - ${wks} week${wks===1?"":"s"}`:""}</div></div><span class="jr2-seal">${JR_SEAL}</span>`;
+  body.appendChild(hero);
+  /* transformation */
   const hasPhotos=sum.checkin_count>0;
-  const tlCard=document.createElement("div");tlCard.className="card jr-card";
-  tlCard.innerHTML=`<div class="eyebrow">Your transformation</div>
-    <div style="display:flex;align-items:center;gap:12px;margin-top:8px">
-      <div class="jr-ic">📷</div>
-      <div style="flex:1"><div style="font-size:14px;font-weight:700">${sum.checkin_count} check-in photo${sum.checkin_count===1?"":"s"}</div>
-        <div style="font-size:12px;color:var(--muted)">${hasPhotos?"Watch them play back":"No progress photos logged this goal"}</div></div>
-      ${hasPhotos?'<div class="jr-arw">›</div>':""}
-    </div>`;
+  const tl=document.createElement("div"); tl.className="jr2-tl";
+  tl.innerHTML=`<div class="jr2-h">Your transformation</div>${hasPhotos?`<div class="jr2-pics"><div class="jr2-pic" data-p="a"><em></em></div><div class="jr2-pic" data-p="b"><em></em></div></div><button type="button" class="jr2-play"><i>▶</i>Play your timelapse</button>`:`<div class="jr2-none">No progress photos logged this goal</div>`}`;
+  body.appendChild(tl);
   if(hasPhotos){
-    tlCard.style.cursor="pointer";
-    tlCard.addEventListener("click",()=>{
-      openTimelapse(sum.trainee_id,{
-        intro:"Your transformation over this goal.",
-        fromDate:sum.started_at?isoOf(new Date(sum.started_at)):null,
-        toDate:sum.completed_at?isoOf(new Date(sum.completed_at)):todayISO(),
-        onDone:()=>openJourney(eng,onExit)
-      });
-    });
+    tl.querySelector(".jr2-play").addEventListener("click",()=>openTimelapse(sum.trainee_id,{intro:"Your transformation over this goal.",fromDate:from,toDate:to,onDone:()=>openJourney(eng,onExit)}));
+    (async()=>{ try{ const cs=(await store.checkins.list({trainee_id:sum.trainee_id})).filter(c=>c.photo_path&&c.checkin_date>=from&&c.checkin_date<=to).sort((a,b)=>a.checkin_date<b.checkin_date?-1:1);
+      if(!cs.length) return; const a=cs[0], b=cs[cs.length-1];
+      const wk=c=>Math.floor((new Date(c.checkin_date+"T12:00:00")-new Date(from+"T12:00:00"))/(7*864e5))+1;
+      const set=async(k,c)=>{ const el=tl.querySelector(`[data-p="${k}"]`); const u=await playable(c.photo_path); el.style.backgroundImage=`url("${u}")`; el.querySelector("em").textContent=`Week ${wk(c)}`; };
+      await set("a",a); if(cs.length>1) await set("b",b); else tl.querySelector('[data-p="b"]').remove();
+    }catch(e){ console.warn("journey photos (JH)",e&&e.message); } })();
   }
-  body.appendChild(tlCard);
-
-  // ---- weight change ----
-  const wCard=document.createElement("div");wCard.className="card jr-card";
-  wCard.innerHTML=`<div class="eyebrow">Weight change · ${sum.weeks} week${sum.weeks===1?"":"s"}</div>`;
+  /* weight */
+  const wCard=document.createElement("div"); wCard.className="jr2-card jr2-w";
   if(wStart!=null&&wEnd!=null){
     const dTxt=(wDelta>0?"+":"")+wDelta.toFixed(1)+" kg";
-    const dColor=wDelta<0?"var(--lime)":wDelta>0?"var(--amber)":"var(--faint)";
-    wCard.insertAdjacentHTML("beforeend",`
-      <div style="display:flex;align-items:baseline;gap:10px;margin-top:8px">
-        <span style="font-size:26px;font-weight:800;color:var(--ink)">${wEnd.toFixed(1)}<span style="font-size:13px;color:var(--faint);font-weight:600"> kg now</span></span>
-        <span style="font-size:14px;font-weight:800;color:${dColor}">${dTxt}</span>
-      </div>
-      <div style="font-size:11.5px;color:var(--faint);margin-top:2px">Started at ${wStart.toFixed(1)} kg</div>`);
-    wCard.appendChild(drawJourneyWeightChart(sum));
-  }else{
-    wCard.insertAdjacentHTML("beforeend",`<div style="font-size:12.5px;color:var(--faint);margin-top:6px">Not enough weigh-ins logged this goal to chart.</div>`);
-  }
+    wCard.innerHTML=`<div class="jr2-wl"><div class="jr2-h">Weight change</div><div class="jr2-now">${wEnd.toFixed(1)} kg now</div><div class="jr2-mut">Started at ${wStart.toFixed(1)} kg</div></div><div class="jr2-wr"><div class="jr2-wtop"><span>${wStart.toFixed(1)} kg</span><b>${dTxt}</b></div><div class="jr2-chart"></div></div>`;
+    (async()=>{ let pts=[]; try{ pts=(await store.logs.list({trainee_id:sum.trainee_id})).filter(l=>l.weight_kg!=null&&l.log_date>=from&&l.log_date<=to).sort((a,b)=>a.log_date<b.log_date?-1:1).map(l=>Number(l.weight_kg)); }catch(e){}
+      if(pts.length<2) pts=[wStart,wEnd];
+      const W=200,H=90,pd=8, lo=Math.min(...pts), hi=Math.max(...pts), sp=(hi-lo)||1;
+      const P=pts.map((v,i)=>({x:pd+i/(pts.length-1)*(W-pd*2),y:pd+(1-(v-lo)/sp)*(H-pd*2-14)}));
+      const line=catmullRomPath(P), L=P[P.length-1];
+      wCard.querySelector(".jr2-chart").innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="jr2g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8B923" stop-opacity=".55"/><stop offset="1" stop-color="#E8B923" stop-opacity="0"/></linearGradient></defs><path d="${line} L${L.x} ${H} L${P[0].x} ${H} Z" fill="url(#jr2g)"/><path d="${line}" fill="none" stroke="#E8B923" stroke-width="2.6" stroke-linecap="round"/><circle cx="${P[0].x}" cy="${P[0].y}" r="4" fill="#E8B923"/><circle cx="${L.x}" cy="${L.y}" r="4" fill="#E8B923"/></svg><span class="jr2-end">${wEnd.toFixed(1)} kg</span>`;
+    })();
+  }else wCard.innerHTML=`<div class="jr2-h">Weight change</div><div class="jr2-mut">Not enough weigh-ins logged this goal to chart.</div>`;
   body.appendChild(wCard);
-
-  // ---- peak streak ----
-  const sCard=document.createElement("div");sCard.className="card jr-card";
+  /* stats + PBs */
+  let pbs=[]; try{ const { data, error }=await store._sb.rpc("personal_bests_in_range",{p_trainee:sum.trainee_id,p_from:from,p_to:to}); if(error) throw error; pbs=data||[]; }catch(e){ console.error("journey PBs (run migrations_personal_bests.sql)",e); }
   const ps=sum.peak_streak||0;
-  sCard.innerHTML=`<div class="eyebrow">Streak overview</div>
-    <div style="display:flex;align-items:center;gap:10px;margin-top:8px">
-      <div style="font-size:30px">🔥</div>
-      <div><div style="font-size:24px;font-weight:800;color:var(--ink)">${ps} day${ps===1?"":"s"}</div>
-        <div style="font-size:12px;color:var(--muted)">your best run during this goal</div></div>
-    </div>`;
-  body.appendChild(sCard);
-
-  // ---- personal bests reached this goal (item R) ----
-  try{
-    const { data: pbs, error } = await store._sb.rpc("personal_bests_in_range",{
-      p_trainee:sum.trainee_id,
-      p_from:sum.started_at?isoOf(new Date(sum.started_at)):"2000-01-01",
-      p_to:sum.completed_at?isoOf(new Date(sum.completed_at)):todayISO()
-    });
-    if(error) throw error;
-    if(pbs && pbs.length){
-      const pbCard=document.createElement("div");pbCard.className="card jr-card";
-      pbCard.innerHTML=`<div class="eyebrow">🏆 Personal bests this goal</div>`;
-      for(const pb of pbs){
-        const txt=pb.weight_kg!=null?`${pb.reps} reps @ ${pb.weight_kg} kg`:`${pb.reps} reps`;
-        pbCard.insertAdjacentHTML("beforeend",
-          `<div class="pb-row"><span class="pb-ex">${escapeHtml(pb.exercise_name)}</span><span class="pb-v">${escapeHtml(txt)}</span></div>`);
-      }
-      body.appendChild(pbCard);
-    }
-  }catch(e){ console.error("journey PBs (run migrations_personal_bests.sql)",e); }
+  const st=document.createElement("div"); st.className="jr2-stats";
+  st.innerHTML=`<div><span class="jr2-si">${chIc("streak")}</span><b>${ps} day${ps===1?"":"s"}</b><span>best streak</span></div><div><span class="jr2-si">${chIc("camera")}</span><b>${sum.checkin_count||0}</b><span>check-ins</span></div><div><span class="jr2-si">${packSvg("achievements","first_pb",26,"")}</span><b>${pbs.length}</b><span>personal bests</span></div>`;
+  body.appendChild(st);
+  if(pbs.length){ const pb=document.createElement("div"); pb.className="jr2-pbs";
+    pb.innerHTML=`<div class="jr2-h">Personal bests this goal</div>`+pbs.map(x=>`<div class="jr2-pb"><span>${escapeHtml(x.exercise_name)}</span><b>${escapeHtml(x.weight_kg!=null?`${x.reps} reps @ ${x.weight_kg} kg`:`${x.reps} reps`)}</b></div>`).join("");
+    body.appendChild(pb); }
 
   // ---- Share is trainee-only, per spec — a coach viewing the same
   // completed goal only ever reaches this screen if they ARE the trainee
