@@ -5766,7 +5766,7 @@ async function renderHomeChecklist(engs, el){
   if(all){ const ck=`ft-dcdone-${ME.id}-${iso}`; let seen=false; try{ seen=localStorage.getItem(ck)==="1"; }catch(e){}
     /* HH -> IB-2 (owner rule 2026-11-23): the 10-point day bonus is CLAIMED - a gold "Claim +10" in the card header; the
        Day complete celebration plays on the claim. The server pays once per local day. */
-    if(!seen){ const hdr=el.firstElementChild; const b=document.createElement("span"); b.className="dc-pts dc-claim"; b.setAttribute("role","button"); b.tabIndex=0; b.style.marginLeft="8px"; b.textContent="Claim +10";
+    if(!seen){ const hdr=(el.querySelector(".qf-front")||el).firstElementChild; /* IY-3: after mountQuestFlip el's first child is the rotating inner, not the header - the button landed outside both faces, mirrored under the card */ const b=document.createElement("span"); b.className="dc-pts dc-claim"; b.setAttribute("role","button"); b.tabIndex=0; b.style.marginLeft="8px"; b.textContent="Claim +10";
       const claim=async ev=>{ ev.stopPropagation(); ev.preventDefault(); if(b.dataset.busy) return; b.dataset.busy="1"; b.classList.add("dc-busy");
         let bonus=null; try{ const { data, error }=await store._sb.rpc("claim_daily_bonus",{p_day:iso}); if(error) throw error; bonus=data; try{ localStorage.setItem(ck,"1"); }catch(e){} b.remove(); playDayComplete(bonus&&bonus.paid?bonus:null); }
         catch(e){ console.warn("daily bonus (HH)",e&&e.message); b.classList.remove("dc-busy"); delete b.dataset.busy; toast("Couldn't claim - try again",2200); } };
