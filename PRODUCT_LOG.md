@@ -46,6 +46,7 @@ the list below are done, superseded, or parked (bottom).
 **BH** marketplace polish feedback · **CN** remaining test-day findings.
 **After EG (C):** ~~**EK**~~ coach-ends-goal part 1 built 2026-11-02 (credit at checkout = **FC**, before go-live) · ~~**EL**~~ fast-review mark + 7-day release built 2026-11-02.
 **SECURITY (review 2026-11-10) - status 2026-11-11:** ~~GD~~ (lock + backstop) ~~GE~~ (all three webhook functions protected; the old unprotected `push-send` copy `smooth-service` found and deleted) ~~GF~~ ~~GG~~ ~~GH~~ - all built, all SQL run. **Left before live keys (DW): the owner tests GD-T1, GF-T2..T4, GG-T1..T6, GH-T2..T5.** Then GI hardening (~~GI-1 policies~~ run 2026-11-11, GI-2 Stripe events (built 2026-11-11: SQL given, webhook to redeploy, 4 events to add in Stripe), GI-3 library pin (built 2026-11-11) + CSP (next, behind a test switch), GI-4 Edge Function errors / origin), GJ code health.
+**JG (2026-12-10, owner): bottom-bar glisten teal -> gold in colour-blind mode, check-in delete fixed, Measurements tile position (screenshot asked), OpenArt Your journey + Post a goal samples - IN PROGRESS.**
 **JF (2026-12-10, owner): check-in replace / delete, goal share image rebuilt + tell friends, measurement age, After-goal card one button - BUILT; OpenArt list +4.**
 **JE (2026-11-30, owner): weight trend chart in Training -> Weight too, trace in gold - BUILT.**
 **JD (2026-11-28, owner): coach New exercise redesign - BUILT.**
@@ -2014,6 +2015,15 @@ updated. No SQL. Process: the anchor counter caught a miscount (7 edits, not 8) 
 duplicates (two wiring copies) and reverted before anything was written.
 
 ---
+## JG. Owner report 2026-12-10 11:08 - IN PROGRESS (personal account)
+
+- **"Bottom bar icons became light blue":** not a change from this week - the attention glisten on tabs (Training, Goal) uses `--attn`, which colour-blind mode still set to teal (#2BD4A0 dark, #0A7A5C light) on purpose (an old note: it had to differ from the accent). Owner: the whole app is one colour. Now gold in colour-blind mode too (#FFE08A dark, #8A6D00 light), as in normal mode.
+- **Deleting a check-in photo failed** ("null value in column photo_path violates not-null", docs/brand/journey/bug-checkin-delete-2026-12-10.png): every delete path set `photo_path` to null, which the table refuses. All three (Training check-ins, the engagement page, the day sheet) now delete the check-in row (RLS "checkins own" allows it). The stored file is left in storage, as before.
+- **Measurements tile "now below Personal bests":** the tile order (TR_TILES) has not changed since 2026-11-25 and the grid is 2 columns (Calendar Weight / Macros Check-ins / PBs Measurements / ...). Asked the owner for a screenshot to see what moved.
+- **OpenArt:** one sample each for the goal-complete "Your journey" screen and the trainee "Post a goal" screen (described from the owner's screenshots; style refs = coach home / library concepts). The survey and the Claim +10 animation were not requested (no screenshot / an animation, which is better built in code).
+
+---
+
 ## JF. Owner list 2026-12-10 - BUILT (personal account)
 
 **OpenArt shopping list (logged in docs/DESIGN_ASSETS.md, not generated yet - one sample each when the owner says go):** (1) "Claim +10" day-bonus animation when all daily tasks are done; (2) the goal-complete "Your journey" screen, still pre-OpenArt (docs/brand/journey/journey-current.png); (3) the survey on completed goals, to polish; (4) the trainee "Post a goal" screen, to reimagine (docs/brand/journey/post-goal-current.png).
