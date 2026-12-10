@@ -1098,6 +1098,18 @@ html[data-theme="light"] .wc-d.ok span,html[data-theme="light"] .wc-d.miss span,
   #s-ex-edit .mg-chip.on{background:#E8B923;color:#0B0E11;border-color:#E8B923}.xe-main{font-style:normal;font-size:10.5px;background:rgba(0,0,0,.25);border-radius:999px;padding:1px 6px;margin-left:3px}
   .xe-note{font-size:13px!important;color:#C9A227!important}
   html[data-theme="light"] #s-ex-edit .field>label,html[data-theme="light"] #s-ex-edit .top h1,html[data-theme="light"] .xe-empty,html[data-theme="light"] .xe-link{color:#B8960A}html[data-theme="light"] .xe-seg .pill.on,html[data-theme="light"] #s-ex-edit .mg-chip.on{background:#B8960A!important}
+  /* JK: survey, one question per screen */
+  .fbq{display:flex;flex-direction:column;min-height:52vh}.fbq-bar{height:4px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;margin:2px 0 22px}.fbq-bar i{display:block;height:100%;background:#E8B923;border-radius:4px;transition:width .3s}
+  .fbq-q{font-size:21px;font-weight:800;line-height:1.3;margin-bottom:18px}
+  .fbq-opts{display:flex;flex-direction:column;gap:8px}.fbq-o{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:0 16px;border-radius:14px;border:1.5px solid var(--line2);background:var(--panel);color:var(--ink);font:inherit;font-size:15.5px;text-align:left;cursor:pointer;transition:background .15s,border-color .15s}
+  .fbq-o b{width:22px;color:#E8B923;font-weight:900}.fbq-o span{flex:1}.fbq-o em{font-style:normal;font-weight:900}.fbq-o:active{transform:scale(.98)}
+  .fbq-o.on{background:#E8B923;border-color:#E8B923;color:#0B0E11}.fbq-o.on b{color:#0B0E11}
+  .fbq-ten{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.fbq-n{height:48px;border-radius:14px;border:1.5px solid var(--line2);background:var(--panel);color:var(--ink);font:inherit;font-size:17px;font-weight:800;cursor:pointer}.fbq-n.on{background:#E8B923;border-color:#E8B923;color:#0B0E11}
+  .fbq-ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px}
+  .fbq-add{align-self:center;margin-top:16px;background:none;border:0;color:#E8B923;font:inherit;font-size:14px;cursor:pointer}
+  .fbq-note{margin-top:14px;width:100%;background:var(--panel);border:1px solid var(--line2);border-radius:12px;color:var(--ink);padding:10px 12px;font:inherit;font-size:14px;resize:vertical}
+  .fbq-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:22px}.fbq-back,.fbq-skip{background:none;border:0;color:var(--muted);font:inherit;font-size:14.5px;cursor:pointer;padding:8px 4px}.fbq-back[disabled]{visibility:hidden}.fbq-nav .fbq-send{width:auto;flex:1;max-width:240px;margin:0}
+  html[data-theme="light"] .fbq-bar i,html[data-theme="light"] .fbq-o.on,html[data-theme="light"] .fbq-n.on{background:#B8960A;border-color:#B8960A}html[data-theme="light"] .fbq-o b,html[data-theme="light"] .fbq-add{color:#B8960A}
   /* JI: Post a goal */
   .pg-steps{display:flex;margin:10px 16px 0;border:1.5px solid rgba(232,185,35,.75);border-radius:999px;overflow:hidden}.pg-steps span{flex:1;text-align:center;padding:6px 0;font-size:14px;color:#E8B923}.pg-steps span+span{border-left:1.5px solid rgba(232,185,35,.5)}
   .pg-steps span.on{background:#E8B923;color:#0B0E11;font-weight:700}.pg-steps span.on::after{content:" ✓"}
@@ -6552,30 +6564,47 @@ async function renderHomeGoalFeedback(el){
   $("#fb-open").addEventListener("click",()=>openFeedbackSheet(eng,role,el,kind));
   $("#fb-skip").addEventListener("click",async()=>{ try{ await store._sb.from("goal_feedback").insert({engagement_id:eng.id,user_id:ME.id,role,kind,version:FEEDBACK_VERSION,answers:null,dismissed_at:new Date().toISOString()}); }catch(e){} el.style.display="none"; afterFeedbackHandoff(eng,role,kind); });
 }
+/* JK (owner 2026-12-10): the survey, one question per screen - a thin progress bar with no numbers (owner chose no count,
+   so the total never discourages), big tap targets, one tap answers and moves on, "Add a note" instead of a text box under
+   every question, Back / Skip question, and Send on the last screen. Built from FEEDBACK_Q, so any number of questions works.
+   Closing part-way keeps what was answered (saved, not marked submitted). */
 function openFeedbackSheet(eng,role,homeEl,kind="completion"){
   const qs=kind==="exit"?FEEDBACK_Q.exit:FEEDBACK_Q[role]; const body=$("#sheet-body"); body.innerHTML="";
   $("#sheet-lib").querySelector("h3").textContent=`Feedback · ${eng.goal_title||"your goal"}`; $("#sheet-add").style.display="none";
-  const w=document.createElement("div"); const answers={};
-  w.innerHTML=`<div style="font-size:12.5px;color:var(--muted);line-height:1.5;margin-bottom:14px">Honest answers help more than kind ones. Every question has space for what you'd change.</div>`+
-    qs.map((q,i)=>`<div class="field" data-q="${q.id}" style="padding-bottom:12px;border-bottom:1px solid var(--line2);margin-bottom:12px">
-      <label style="font-size:13.5px;line-height:1.4">${i+1}. ${escapeHtml(q.t)}</label>
-      ${q.type==="scale5"?`<div class="fb-scale" style="display:flex;gap:6px;margin-top:8px">${q.labels.map((l,k)=>`<button type="button" class="btn sm ghost fb-opt" data-v="${k+1}" title="${escapeHtml(l)}" style="flex:1;margin:0;padding:0 4px;min-width:0"><div style="font-weight:800">${k+1}</div><div style="font-size:9.5px;color:var(--faint);line-height:1.1;white-space:normal">${escapeHtml(l)}</div></button>`).join("")}</div>`:""}
-      ${q.type==="scale10"?`<div class="fb-scale" style="display:flex;gap:4px;margin-top:8px;flex-wrap:wrap">${Array.from({length:11},(_,k)=>`<button type="button" class="btn sm ghost fb-opt" data-v="${k}" style="flex:1 0 8%;margin:0;padding:0;min-width:28px;height:34px">${k}</button>`).join("")}</div><div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--faint);margin-top:2px"><span>Not at all</span><span>Definitely</span></div>`:""}
-      ${q.type==="choice"?`<div class="fb-scale" style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">${q.options.map(o=>`<button type="button" class="btn sm ghost fb-opt" data-v="${escapeHtml(o)}" style="width:auto;margin:0;padding:0 10px">${escapeHtml(o)}</button>`).join("")}</div>`:""}
-      <textarea class="fb-note" rows="2" placeholder="${q.type==="text"?"Your thoughts…":"What would you change or recommend? (optional)"}" style="margin-top:8px;width:100%;background:var(--panel);border:1px solid var(--line2);border-radius:11px;color:var(--ink);padding:9px 12px;font-size:13px;resize:vertical"></textarea>
-    </div>`).join("")+
-    `<button class="btn primary" id="fb-send">Send feedback</button>`;
-  body.appendChild(w); $("#sheet-scrim").classList.add("on");$("#sheet-lib").classList.add("on");
-  w.querySelectorAll(".fb-scale").forEach(sc=>sc.addEventListener("click",e=>{ const b=e.target.closest(".fb-opt"); if(!b) return; sc.querySelectorAll(".fb-opt").forEach(x=>x.classList.remove("on")); b.classList.add("on"); sc.closest("[data-q]").dataset.v=b.getAttribute("data-v"); }));
-  $("#fb-send").addEventListener("click",async()=>{
-    for(const q of qs){ const blk=w.querySelector(`[data-q="${q.id}"]`); const v=blk.dataset.v; const note=blk.querySelector(".fb-note").value.trim(); if(q.type!=="text"&&v==null&&!note) continue; answers[q.id]={v:v==null?null:(isNaN(Number(v))?v:Number(v)),note:note||null}; }
-    if(!Object.keys(answers).length){ toast("Answer at least one question - or tap Not now on the card",3000); return; }
-    const btn=$("#fb-send"); btn.disabled=true; btn.textContent="Sending…";
-    try{
-      const { error }=await store._sb.from("goal_feedback").upsert({engagement_id:eng.id,user_id:ME.id,role,kind,version:FEEDBACK_VERSION,answers,dismissed_at:null,submitted_at:new Date().toISOString()},{onConflict:"engagement_id,role,kind"}); if(error) throw error;
-      toast("Thank you - that genuinely helps 🙏",3000); closeSheet(); if(homeEl) homeEl.style.display="none"; afterFeedbackHandoff(eng,role,kind);
-    }catch(err){ console.error("feedback (run migrations_goal_feedback.sql)",err); toast(err.message||"Couldn't send",4000); btn.disabled=false; btn.textContent="Send feedback"; }
-  });
+  const answers={}; let idx=0, sent=false;
+  const w=document.createElement("div"); w.className="fbq"; body.appendChild(w);
+  const save=async(final)=>{ if(!Object.keys(answers).length) return false;
+    const { error }=await store._sb.from("goal_feedback").upsert({engagement_id:eng.id,user_id:ME.id,role,kind,version:FEEDBACK_VERSION,answers,dismissed_at:null,submitted_at:final?new Date().toISOString():null},{onConflict:"engagement_id,role,kind"}); if(error) throw error; return true; };
+  const optsOf=q=>q.type==="scale5"?q.labels.map((l,k)=>({v:k+1,n:String(k+1),l})):q.type==="scale10"?Array.from({length:11},(_,k)=>({v:k,n:String(k),l:""})):q.type==="choice"?q.options.map(o=>({v:o,n:"",l:o})):[];
+  const draw=()=>{
+    const q=qs[idx], a=answers[q.id]||{}, last=idx===qs.length-1, opts=optsOf(q);
+    const pct=Math.round((idx/qs.length)*100);
+    w.innerHTML=`<div class="fbq-bar"><i style="width:${pct}%"></i></div>
+      <div class="fbq-q">${escapeHtml(q.t)}</div>
+      ${q.type==="scale10"?`<div class="fbq-ten">${opts.map(o=>`<button type="button" class="fbq-n${a.v===o.v?" on":""}" data-v="${o.v}">${o.n}</button>`).join("")}</div><div class="fbq-ends"><span>Not at all</span><span>Definitely</span></div>`
+        :q.type==="text"?`<textarea class="fbq-note" rows="4" placeholder="Your thoughts...">${escapeHtml(a.note||"")}</textarea>`
+        :`<div class="fbq-opts">${opts.map(o=>`<button type="button" class="fbq-o${String(a.v)===String(o.v)?" on":""}" data-v="${escapeHtml(String(o.v))}">${o.n?`<b>${o.n}</b>`:""}<span>${escapeHtml(o.l)}</span>${String(a.v)===String(o.v)?"<em>✓</em>":""}</button>`).join("")}</div>`}
+      ${q.type!=="text"?(a.note!=null||a.noteOpen?`<textarea class="fbq-note" rows="2" placeholder="What would you change or recommend?">${escapeHtml(a.note||"")}</textarea>`:`<button type="button" class="fbq-add">✎ Add a note (optional)</button>`):""}
+      <div class="fbq-nav"><button type="button" class="fbq-back"${idx?"":" disabled"}>Back</button>${last?`<button type="button" class="btn primary fbq-send">Send feedback</button>`:`<button type="button" class="fbq-skip">${a.v!=null?"Next":"Skip question"}</button>`}</div>`;
+    const note=w.querySelector(".fbq-note"); if(note) note.addEventListener("input",()=>{ const t=note.value.trim(); answers[q.id]={...(answers[q.id]||{v:null}),note:t||null}; if(!answers[q.id].note&&answers[q.id].v==null) delete answers[q.id]; });
+    w.querySelectorAll("[data-v]").forEach(b=>b.addEventListener("click",()=>{ const raw=b.dataset.v; const v=isNaN(Number(raw))?raw:Number(raw);
+      answers[q.id]={...(answers[q.id]||{note:null}),v}; if(last){ draw(); return; }
+      b.classList.add("on"); setTimeout(()=>{ idx++; draw(); },220); }));
+    const add=w.querySelector(".fbq-add"); if(add) add.onclick=()=>{ answers[q.id]={...(answers[q.id]||{v:null,note:null}),noteOpen:true}; draw(); setTimeout(()=>w.querySelector(".fbq-note")?.focus(),30); };
+    w.querySelector(".fbq-back").onclick=()=>{ if(idx){ idx--; draw(); } };
+    const sk=w.querySelector(".fbq-skip"); if(sk) sk.onclick=()=>{ idx++; draw(); };
+    const sd=w.querySelector(".fbq-send"); if(sd) sd.onclick=async()=>{
+      Object.values(answers).forEach(x=>delete x.noteOpen);
+      if(!Object.keys(answers).length){ toast("Answer at least one question - or tap Not now on the card",3000); return; }
+      sd.disabled=true; sd.textContent="Sending…";
+      try{ await save(true); sent=true; toast("Thank you - that genuinely helps",3000); closeSheet(); if(homeEl) homeEl.style.display="none"; afterFeedbackHandoff(eng,role,kind); }
+      catch(err){ console.error("feedback (run migrations_goal_feedback.sql)",err); toast(err.message||"Couldn't send",4000); sd.disabled=false; sd.textContent="Send feedback"; } };
+  };
+  draw();
+  $("#sheet-scrim").classList.add("on");$("#sheet-lib").classList.add("on");
+  /* closing part-way: keep the answers given so far */
+  const keep=()=>{ if(sent||!w.isConnected) return; Object.values(answers).forEach(x=>delete x.noteOpen); save(false).then(ok=>{ if(ok&&homeEl) homeEl.style.display="none"; }).catch(e=>console.warn("feedback partial (JK)",e&&e.message)); };
+  const obs=new MutationObserver(()=>{ if(!$("#sheet-lib").classList.contains("on")){ obs.disconnect(); keep(); } }); obs.observe($("#sheet-lib"),{attributes:true,attributeFilter:["class"]});
 }
 /* Item CD (owner direction 2026-09-16): the ONLY way a coach offers a next goal
    is right here - the moment they submit or skip the completion survey. No

@@ -46,6 +46,7 @@ the list below are done, superseded, or parked (bottom).
 **BH** marketplace polish feedback · **CN** remaining test-day findings.
 **After EG (C):** ~~**EK**~~ coach-ends-goal part 1 built 2026-11-02 (credit at checkout = **FC**, before go-live) · ~~**EL**~~ fast-review mark + 7-day release built 2026-11-02.
 **SECURITY (review 2026-11-10) - status 2026-11-11:** ~~GD~~ (lock + backstop) ~~GE~~ (all three webhook functions protected; the old unprotected `push-send` copy `smooth-service` found and deleted) ~~GF~~ ~~GG~~ ~~GH~~ - all built, all SQL run. **Left before live keys (DW): the owner tests GD-T1, GF-T2..T4, GG-T1..T6, GH-T2..T5.** Then GI hardening (~~GI-1 policies~~ run 2026-11-11, GI-2 Stripe events (built 2026-11-11: SQL given, webhook to redeploy, 4 events to add in Stripe), GI-3 library pin (built 2026-11-11) + CSP (next, behind a test switch), GI-4 Edge Function errors / origin), GJ code health.
+**JK (2026-12-10, owner): goal survey one question per screen, no step count - BUILT.**
 **JJ (2026-12-10): OUTAGE ~11:18-11:35 - the app hung on "Starting Formtrace" for everyone; fixed; boot check added to the gate.**
 **JH (2026-12-10, owner): goal-complete "Your journey" rebuilt from the OpenArt concept - BUILT.**
 **JI (2026-12-10, owner): trainee "Post a goal" rebuilt from the OpenArt concept - BUILT.**
@@ -2018,6 +2019,11 @@ updated. No SQL. Process: the anchor counter caught a miscount (7 edits, not 8) 
 duplicates (two wiring copies) and reverted before anything was written.
 
 ---
+## JK. Goal feedback survey redesign - BUILT (personal account)
+
+**Owner 11:42:** completion survey (screenshots docs/brand/survey/old-1..6.png: 15 questions in one long scroll, a text box under each): optimise space, make it easier to complete than skip. One OpenArt sample requested (one question per screen, big tap targets, "Add a note" link, Back / Skip; progress "Question 5 of 15 · about 1 minute left"). **Owner 11:45:** showing the number of steps may lead people to skip everything - will it survive a change in the number of questions? Answer: yes, it is built from the question list. Options offered: bar without numbers / front-loaded bar / no indicator. **Owner 11:52: option 1 - a thin bar, no numbers or time.**
+**Built (code, all survey kinds - trainee, coach, exit):** `openFeedbackSheet` rewritten - thin gold bar (share of questions passed, no numbers), the question large, answers as full-width rows (1-5 scales show number + word; choices the text; 0-10 as a 6-column grid with "Not at all / Definitely"); one tap answers and moves on after 0.2 s; "Add a note (optional)" opens a small text box for that question; Back / Skip question (Next once answered); the last question shows Send feedback. Closing part-way saves what was answered (submitted_at left empty) so it is not lost. Same table, same upsert, same coach hand-off after sending.
+
 ## JJ. Outage: app stuck on "Starting Formtrace" - FIXED (personal account)
 
 **Owner 11:25 / 11:27:** formtrace.ie (with or without ?survey=) stayed on "Starting Formtrace". **My mistake (JI, pushed ~11:18):** a new top-level line filled the Post a goal focus icons with `packSvg(...)`, which reads `PACK_SVG` - a `const` declared ~900 lines further down. In a real browser that threw "Cannot access 'PACK_SVG' before initialization" while the module loaded, so nothing after it ran and the loading screen never cleared. The gate missed it: its stub DOM returns no elements, so the callback never ran. I first blamed a second open tab (wrong guess, stated as unconfirmed). Reproduced in real Chromium (Supabase and MediaPipe stubbed), fixed by filling the icons inside `openListingNew`, verified the app now leaves the loading screen.
