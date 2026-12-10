@@ -9471,13 +9471,15 @@ function openListingNew(){
   if(listingPrefill&&listingPrefill.focus){ const pill=$$("#lst-focus-pills .pill").find(p=>p.textContent.trim()===listingPrefill.focus); if(pill){ pill.classList.add("on"); listingFocus=listingPrefill.focus; } }
   listingPrefill=null;
   window.__lstNoVideoOk=false;
+  $$("#lst-focus-pills .pg-fi").forEach(i=>{ if(!i.firstChild) i.innerHTML=packSvg("icons-goal-shop",i.dataset.pk,30,""); });   /* JI */
   const slot=$("#lst-video-slot"); slot.classList.remove("filled");
   slot.innerHTML=`<div class="vic"><svg viewBox="0 0 24 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M2 5.5h5l1.6-2.5h6.8L17 5.5h5v12.5H2z"/><circle cx="12" cy="11.5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div><div class="vt">Record your goal</div><div class="vs"></div>`;   /* JI */
   pgSteps();
 }
 $$("#lst-focus-pills .pill").forEach(p=>p.addEventListener("click",()=>{$$("#lst-focus-pills .pill").forEach(x=>x.classList.remove("on"));p.classList.add("on");listingFocus=p.getAttribute("data-focus");pgSteps();}));
 /* JI: focus icons from the goal-category set, steppers, and the Goal / Plan / Video progress strip */
-$$("#lst-focus-pills .pg-fi").forEach(i=>{ i.innerHTML=packSvg("icons-goal-shop",i.dataset.pk,30,""); });
+/* (the icons are filled in openListingNew: PACK_SVG is a const defined further down, so reading it here at load time threw
+   "before initialization" and stopped the whole module - the app hung on "Starting Formtrace", 2026-12-10) */
 $$("#s-listing-new [data-stp]").forEach(b=>b.addEventListener("click",()=>{ const inp=$("#"+b.dataset.stp); const mn=Number(inp.min)||1, mx=Number(inp.max)||99; const cur=Number(inp.value)||Number(inp.placeholder)||mn; inp.value=Math.max(mn,Math.min(mx,cur+Number(b.dataset.d))); pgSteps(); }));
 ["lst-title","lst-weeks","lst-spw"].forEach(id=>$("#"+id)?.addEventListener("input",()=>pgSteps()));
 function pgSteps(){ try{ const on=(k,v)=>{ const e=$(`#pg-steps [data-st="${k}"]`); if(e) e.classList.toggle("on",!!v); };
