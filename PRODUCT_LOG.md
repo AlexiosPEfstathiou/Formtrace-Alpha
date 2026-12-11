@@ -46,6 +46,7 @@ the list below are done, superseded, or parked (bottom).
 **BH** marketplace polish feedback · **CN** remaining test-day findings.
 **After EG (C):** ~~**EK**~~ coach-ends-goal part 1 built 2026-11-02 (credit at checkout = **FC**, before go-live) · ~~**EL**~~ fast-review mark + 7-day release built 2026-11-02.
 **SECURITY (review 2026-11-10) - status 2026-11-11:** ~~GD~~ (lock + backstop) ~~GE~~ (all three webhook functions protected; the old unprotected `push-send` copy `smooth-service` found and deleted) ~~GF~~ ~~GG~~ ~~GH~~ - all built, all SQL run. **Left before live keys (DW): the owner tests GD-T1, GF-T2..T4, GG-T1..T6, GH-T2..T5.** Then GI hardening (~~GI-1 policies~~ run 2026-11-11, GI-2 Stripe events (built 2026-11-11: SQL given, webhook to redeploy, 4 events to add in Stripe), GI-3 library pin (built 2026-11-11) + CSP (next, behind a test switch), GI-4 Edge Function errors / origin), GJ code health.
+**JQ (2026-12-11, owner): counter offer (Propose a change) redesigned - price first, nudges a fair counter - BUILT.**
 **JP (2026-12-11, owner): on-theme confirm dialog (all confirms) + Accept-offer facts - BUILT.**
 **JO (2026-12-11, owner): coach Library tab icon = outline open book matching the bar - BUILT.**
 **JN (2026-12-11, owner): trainee offer view - fact icons, Payment details toggle row, sticky Accept / Propose a change / Decline bar - BUILT.**
@@ -2024,6 +2025,12 @@ updated. No SQL. Process: the anchor counter caught a miscount (7 edits, not 8) 
 duplicates (two wiring copies) and reverted before anything was written.
 
 ---
+## JQ. Counter offer redesign - BUILT (personal account)
+
+**Owner 14:55** (screenshot of the old sheet): reimagine it to encourage negotiating on price for better terms without losing the coach's interest; on theme, like the Accept dialog. One sample; **owner 14:57: approved, iterate** (docs/brand/journey/counter-offer-concept.png).
+**Built:** `openCounterSheet` - the sheet becomes a floating gold-bordered card (`#sheet-lib.co-mode`, removed in `closeSheet`): balance-scale line icon, "Propose a change", lead line; **price as the hero** (big value with − / + steps of €0.50 / €1 / €5 by price size, a gold slider from 50 % to 120 % of the coach's price, "Coach asked X / week · You propose Y / week"); a hint that turns red-orange past a 25 % cut ("may lose the coach's interest"); Weeks and Sessions / week steppers (1-104, 1-14); optional note plus Budget / Schedule / Longer commitment chips (sent as "Budget · Schedule - note"); live summary "N sessions over W weeks" and "You would pay at most X - Y less / more" (incl. service fee vs the original offer); gold Send proposal, grey Cancel. Same `counter_offer` rpc and validation. Static render checked; not tested on a phone.
+**Note:** the "10-20 % off" advice was my placeholder in the brief (flagged to the owner at 14:55), not data; change the copy if real acceptance data says otherwise.
+
 ## JP. Confirm dialog on theme - BUILT (personal account)
 
 **Owner 14:48** (screenshot of "Accept this offer?"): redesign on theme, 1 sample. **Owner 14:52: approved** (docs/brand/journey/confirm-dialog-concept.png).

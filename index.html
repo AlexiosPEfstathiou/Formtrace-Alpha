@@ -2225,6 +2225,24 @@ html[data-theme="light"] .wc-d.ok span,html[data-theme="light"] .wc-d.miss span,
   #confirm-box.danger .cf-ic{color:var(--red);}
   #confirm-box h3{font-family:Montserrat,Inter,sans-serif;font-size:20px;font-weight:800;margin:0 0 10px;}
   #confirm-box p{font-size:14px;color:var(--ink);opacity:.86;line-height:1.5;margin:0 0 18px;}
+  /* JQ: counter offer sheet */
+  #sheet-lib.co-mode{left:10px;right:10px;bottom:10px;max-height:calc(100% - 20px - env(safe-area-inset-top));border:1.5px solid #E8B923;border-radius:24px;box-shadow:0 0 28px rgba(232,185,35,.22),0 20px 60px rgba(0,0,0,.55);background:var(--panel)}
+  #sheet-lib.co-mode .sh-h{position:absolute;right:6px;top:6px;border:0;padding:0;background:none;z-index:2}#sheet-lib.co-mode .sh-h h3{display:none}#sheet-lib.co-mode .sh-foot{display:none}
+  .co2{text-align:center;padding:4px 4px 0}.co2-ic{color:#E8B923;display:flex;justify-content:center;margin-bottom:4px}
+  .co2-t{font-family:Montserrat,Inter,sans-serif;font-size:21px;font-weight:800;margin:0 0 6px}.co2-lead{font-size:13px;line-height:1.4;color:var(--ink);opacity:.86;margin:0 0 10px}
+  .co2-lbl{font-size:13px;color:var(--ink);opacity:.9;margin-bottom:6px}.co2-lbl.l{display:block;text-align:left;margin-top:12px}
+  .co2-price,.co2-st{display:flex;align-items:center;justify-content:space-between;gap:8px}.co2-price b{font-family:Montserrat,Inter,sans-serif;font-size:40px;font-weight:800;line-height:1}
+  .co2-st{border:1px solid var(--line2);border-radius:14px}.co2-st b{font-size:20px;font-weight:700}
+  .co2-pm{width:42px;height:42px;border-radius:12px;border:1.5px solid #E8B923;background:none;color:#E8B923;font-size:24px;line-height:1;cursor:pointer;flex:0 0 44px}.co2-pm:active{transform:scale(.94)}
+  .co2-cmp{font-size:13px;color:var(--ink);margin:8px 0 4px}
+  .co2-range{width:100%;accent-color:#E8B923;margin:6px 0 2px}
+  .co2-hint{font-size:12px;color:#E8B923;line-height:1.35;margin-bottom:10px}.co2-hint.warn{color:#FF6B3D}
+  .co2-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .co2-note{width:100%;box-sizing:border-box;background:transparent;border:1px solid var(--line2);border-radius:14px;color:var(--ink);padding:10px 12px;font:inherit;font-size:13.5px;resize:none}
+  .co2-chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 10px}.co2-chip{border:1.3px solid #E8B923;border-radius:999px;background:none;color:#E8B923;font:inherit;font-size:13px;padding:5px 12px;cursor:pointer}.co2-chip.on{background:#E8B923;color:#0B0E11}
+  .co2-sum{margin-bottom:12px}#sheet-lib .co2-sum{padding:10px 14px}
+  #sheet-lib .co2-send{border-radius:999px;background:#E8B923!important;color:#0B0E11;box-shadow:0 0 20px rgba(232,185,35,.4)}
+  html[data-theme="light"] #sheet-lib.co-mode{border-color:#B8960A}html[data-theme="light"] .co2-ic,html[data-theme="light"] .co2-pm,html[data-theme="light"] .co2-hint:not(.warn),html[data-theme="light"] .co2-chip{color:#B8960A;border-color:#B8960A}html[data-theme="light"] .co2-send,html[data-theme="light"] .co2-chip.on{background:#B8960A;color:#fff}
   /* JP: on-theme confirm */
   #confirm-box{border:1.5px solid #E8B923;border-radius:24px;padding:24px 20px 14px;max-width:340px;box-shadow:0 0 28px rgba(232,185,35,.22),0 20px 60px rgba(0,0,0,.55);}
   #confirm-box.danger{border-color:rgba(255,107,61,.8);box-shadow:0 0 24px rgba(255,107,61,.18),0 20px 60px rgba(0,0,0,.55);}
@@ -8921,6 +8939,7 @@ let measureDate=null;
    button. Reset it here so a hidden footer can never outlive its own sheet. */
 function closeSheet(){
   mlMode="all";   /* IY */
+  const _sl=$("#sheet-lib"); if(_sl) _sl.classList.remove("co-mode");   /* JQ */
   $("#sheet-scrim").classList.remove("on");$("#sheet-lib").classList.remove("on");
   macroLogDate=null; measureDate=null; ivEdIdx=null; macroGoalWeek=null; mlGoal=null;
   // Item V: if a voice-over recording is in progress when the sheet closes
@@ -9332,26 +9351,60 @@ function listingHold(offers,listingId){
   return null;
 }
 /* Item CJ: the trainee proposes a change to weeks / sessions / weekly price. */
+/* JQ (owner 2026-12-11): counter offer redesigned - price is the hero (stepper + slider vs the coach's price), weeks / sessions steppers,
+   quick-reason chips, live summary with the saving; same rpc counter_offer. Concept docs/brand/journey/counter-offer-concept.png */
 function openCounterSheet(o){
   const body=$("#sheet-body"); body.innerHTML="";
-  $("#sheet-lib").querySelector("h3").textContent="Propose a change"; $("#sheet-add").style.display="none";
-  const cur=((o.price_text||"").match(/^[^\d\s]+/)||["$"])[0];
-  const w=document.createElement("div");
-  w.innerHTML=`<div style="font-size:12.5px;color:var(--muted);line-height:1.5;margin-bottom:14px">Not quite right? Suggest different terms instead of declining. Your coach can accept the change or keep the original - either way you decide last.</div>
-    <div style="display:flex;gap:10px">
-      <div class="field" style="flex:1"><label for="co-weeks">Weeks</label><input id="co-weeks" type="number" inputmode="numeric" min="1" max="104" value="${o.length_weeks||""}"></div>
-      <div class="field" style="flex:1"><label for="co-sess">Sessions / week</label><input id="co-sess" type="number" inputmode="numeric" min="1" max="14" value="${o.workouts_per_week_cap||""}"></div>
+  const sh=$("#sheet-lib"); sh.classList.add("co-mode"); sh.querySelector("h3").textContent=""; $("#sheet-add").style.display="none";
+  const cur=((o.price_text||"").match(/^[^\d\s]+/)||["€"])[0];
+  const orig=o.rate_per_workout_cents!=null?o.rate_per_workout_cents/100:0;
+  const step=orig<=10?0.5:(orig<=50?1:5);
+  const st={wk:o.length_weeks||4, s:o.workouts_per_week_cap||3, p:orig};
+  const money=v=>cur+(Math.round(v*100)/100).toLocaleString("en-GB",{minimumFractionDigits:(Math.round(v*100)%100)?2:0,maximumFractionDigits:2});
+  const w=document.createElement("div"); w.className="co2";
+  w.innerHTML=`<div class="co2-ic"><svg viewBox="0 0 64 64" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 6v44M18 54h28M24 54c0-3 3.5-4 8-4s8 1 8 4M12 16l40-5"/><circle cx="32" cy="13.5" r="2.6"/><path d="M14 16L6 34M14 16l8 18M6 34c0 5 16 5 16 0zM50 11l-8 18M50 11l8 18M42 29c0 5 16 5 16 0z"/></svg></div>
+    <h2 class="co2-t">Propose a change</h2>
+    <p class="co2-lead">Coaches often say yes to a fair counter. Your coach can accept it or keep the original - you decide last.</p>
+    <div class="co2-lbl">Price per week</div>
+    <div class="co2-price"><button class="co2-pm" data-co="p" data-d="-1" aria-label="Lower the price">−</button><b id="co-pv"></b><button class="co2-pm" data-co="p" data-d="1" aria-label="Raise the price">+</button></div>
+    <div class="co2-cmp" id="co-cmp"></div>
+    ${orig>0?`<input type="range" id="co-range" class="co2-range" min="${Math.max(0,Math.floor(orig*0.5/step)*step)}" max="${Math.ceil(orig*1.2/step)*step}" step="${step}" value="${orig}" aria-label="Price per week">`:""}
+    <div class="co2-hint" id="co-hint"></div>
+    <div class="co2-two">
+      <div><div class="co2-lbl">Weeks</div><div class="co2-st"><button class="co2-pm" data-co="wk" data-d="-1" aria-label="Fewer weeks">−</button><b id="co-wkv"></b><button class="co2-pm" data-co="wk" data-d="1" aria-label="More weeks">+</button></div></div>
+      <div><div class="co2-lbl">Sessions / week</div><div class="co2-st"><button class="co2-pm" data-co="s" data-d="-1" aria-label="Fewer sessions">−</button><b id="co-sv"></b><button class="co2-pm" data-co="s" data-d="1" aria-label="More sessions">+</button></div></div>
     </div>
-    <div class="field"><label for="co-price">Price per week (${escapeHtml(cur)})</label><input id="co-price" type="number" inputmode="decimal" min="0" step="1" value="${o.rate_per_workout_cents!=null?(o.rate_per_workout_cents/100):""}"></div>
-    <div class="field"><label for="co-note">Why / what would work for you</label><textarea id="co-note" rows="3" placeholder="e.g. Two sessions a week is all I can fit around work…" style="width:100%;background:var(--panel);border:1px solid var(--line2);border-radius:11px;color:var(--ink);padding:9px 12px;font-size:13px"></textarea></div>
-    <div id="co-preview" style="font-size:12.5px;color:var(--muted);margin-bottom:12px"></div>
-    <button class="btn primary" id="co-send">Send proposal</button>`;
-  body.appendChild(w); $("#sheet-scrim").classList.add("on");$("#sheet-lib").classList.add("on");
-  const prev=()=>{ const wk=Number($("#co-weeks").value)||0, s=Number($("#co-sess").value)||0, p=Number($("#co-price").value)||0; if(!wk||!s){ $("#co-preview").textContent=""; return; }
-    const total=p*wk, fee=serviceFeeFor(p,wk); $("#co-preview").innerHTML=`You would pay <b style="color:var(--ink)">${escapeHtml(cur)}${(total+fee).toLocaleString("en-GB",{maximumFractionDigits:2})}</b> for ${wk*s} sessions over ${wk} week${wk===1?"":"s"} (${escapeHtml(cur)}${total.toLocaleString()} + ${TRAINEE_FEE_PCT}% service fee).`; };
-  ["co-weeks","co-sess","co-price"].forEach(id=>$("#"+id).addEventListener("input",prev)); prev();
+    <label class="co2-lbl l" for="co-note">Why this works for you (optional)</label>
+    <textarea id="co-note" rows="2" class="co2-note" placeholder="e.g. Two sessions a week is all I can fit around work…"></textarea>
+    <div class="co2-chips">${["Budget","Schedule","Longer commitment"].map(t=>`<button type="button" class="co2-chip" data-chip="${t}">${t}</button>`).join("")}</div>
+    <div class="cf-facts co2-sum"><div class="cf-fact">${CF_IC.clock}<span id="co-s1"></span></div><div class="cf-fact">${CF_IC.euro}<span id="co-s2"></span></div></div>
+    <button class="btn primary co2-send" id="co-send">Send proposal</button>
+    <button type="button" class="cf-cancel" id="co-cancel">Cancel</button>`;
+  body.appendChild(w); $("#sheet-scrim").classList.add("on"); sh.classList.add("on");
+  const gross=(p,wk)=>p*wk+serviceFeeFor(p,wk);
+  const prev=()=>{
+    $("#co-pv").textContent=money(st.p); $("#co-wkv").textContent=st.wk; $("#co-sv").textContent=st.s;
+    const r=$("#co-range"); if(r && Number(r.value)!==st.p) r.value=st.p;
+    $("#co-cmp").textContent= st.p===orig ? `Coach asked ${money(orig)} / week` : `Coach asked ${money(orig)} / week · You propose ${money(st.p)} / week`;
+    const off=orig>0?(orig-st.p)/orig:0, h=$("#co-hint");
+    h.className="co2-hint"+(off>0.25?" warn":"");
+    h.textContent = off>0.25 ? "A cut this big may lose the coach's interest - a modest counter (10-20 % off) keeps them keen."
+      : off>0 ? "A fair counter keeps the coach keen - around 10-20 % off is a good place to start."
+      : "Tip: a modest counter on price (10-20 % off) keeps the coach keen.";
+    const now=gross(st.p,st.wk), was=(o.length_weeks&&o.rate_per_workout_cents!=null)?gross(orig,o.length_weeks):null, d=was!=null?Math.round((was-now)*100)/100:0;
+    $("#co-s1").textContent=`${st.wk*st.s} sessions over ${st.wk} week${st.wk===1?"":"s"}`;
+    $("#co-s2").textContent=`You would pay at most ${money(now)}`+(d>0?` - ${money(d)} less`:d<0?` - ${money(-d)} more`:"");
+  };
+  const clamp=(k,v)=>k==="wk"?Math.min(104,Math.max(1,v)):k==="s"?Math.min(14,Math.max(1,v)):Math.max(0,Math.round(v*100)/100);
+  w.querySelectorAll("[data-co]").forEach(b=>b.addEventListener("click",()=>{ const k=b.dataset.co, d=Number(b.dataset.d); st[k]=clamp(k,st[k]+d*(k==="p"?step:1)); prev(); }));
+  const r=$("#co-range"); if(r) r.addEventListener("input",()=>{ st.p=clamp("p",Number(r.value)); prev(); });
+  w.querySelectorAll("[data-chip]").forEach(c=>c.addEventListener("click",()=>{ c.classList.toggle("on"); }));
+  $("#co-cancel").addEventListener("click",closeSheet);
+  prev();
   $("#co-send").addEventListener("click",async()=>{
-    const wk=Number($("#co-weeks").value), s=Number($("#co-sess").value), p=Number($("#co-price").value), note=$("#co-note").value.trim();
+    const wk=st.wk, s=st.s, p=st.p;
+    const tags=[...w.querySelectorAll(".co2-chip.on")].map(c=>c.dataset.chip), typed=$("#co-note").value.trim();
+    const note=[tags.length?tags.join(" · "):"", typed].filter(Boolean).join(" - ");
     if(!wk||wk<1||wk>104){ toast("Weeks: 1-104"); return; } if(!s||s<1||s>14){ toast("Sessions per week: 1-14"); return; } if(isNaN(p)||p<0){ toast("Enter a weekly price"); return; }
     const same = wk===o.length_weeks && s===o.workouts_per_week_cap && Math.round(p*100)===o.rate_per_workout_cents;
     if(same && !note){ toast("Change at least one term, or add a note",3000); return; }

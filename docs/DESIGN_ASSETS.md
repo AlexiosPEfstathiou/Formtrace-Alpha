@@ -224,3 +224,4 @@ use) or CC0 libraries (e.g. Kenney UI Audio, Freesound CC0). Until then the app 
 | **Goal share image (JF)** | Your journey -> Share | Code | built 2026-12-10 | 1080x1920, gold line icons, traced F + formtrace.ie (docs/brand/journey/share-image-preview.png) |
 | Coach Library tab icon (JO) | Code | Outline open book, 24-px stroked SVG, currentColor (grey / gold active); concept docs/brand/icons/library-book-concept.png |
 | Confirm dialog + handshake icon (JP) | Code | Gold hairline card, traced handshake (docs/brand/icons/confirm-handshake.svg), check / warning line icons; concept docs/brand/journey/confirm-dialog-concept.png |
+| Counter-offer card + balance-scale icon (JQ) | Code | Gold-bordered floating card, price stepper + slider, chips; concept docs/brand/journey/counter-offer-concept.png |
