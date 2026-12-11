@@ -1098,6 +1098,23 @@ html[data-theme="light"] .wc-d.ok span,html[data-theme="light"] .wc-d.miss span,
   #s-ex-edit .mg-chip.on{background:#E8B923;color:#0B0E11;border-color:#E8B923}.xe-main{font-style:normal;font-size:10.5px;background:rgba(0,0,0,.25);border-radius:999px;padding:1px 6px;margin-left:3px}
   .xe-note{font-size:13px!important;color:#C9A227!important}
   html[data-theme="light"] #s-ex-edit .field>label,html[data-theme="light"] #s-ex-edit .top h1,html[data-theme="light"] .xe-empty,html[data-theme="light"] .xe-link{color:#B8960A}html[data-theme="light"] .xe-seg .pill.on,html[data-theme="light"] #s-ex-edit .mg-chip.on{background:#B8960A!important}
+  /* JM: Send an offer, one screen */
+  #s-offer .top h1{color:#E8B923}
+  #s-offer .body{display:flex;flex-direction:column;gap:9px}
+  .ofx-hero{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:0;padding:16px 18px!important;border:2px dashed rgba(232,185,35,.85)!important;border-radius:18px!important;background:none!important;text-align:center;box-shadow:0 0 22px rgba(232,185,35,.12)}
+  .ofx-hero .vic{width:40px;height:34px;color:#E8B923;font-size:24px;display:flex;align-items:center;justify-content:center}.ofx-hero .vic svg{width:100%;height:100%}
+  .ofx-hero .vt{color:#E8B923;font-size:17px;font-weight:700}.ofx-hero .vs{color:#D9B647!important;font-size:12.5px;line-height:1.4}
+  .ofx-f{position:relative;display:grid;grid-template-columns:26px 1fr auto;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:7px 12px;border:1.5px solid rgba(232,185,35,.75);border-radius:14px;background:none;margin:0;cursor:text}
+  .ofx-ic{grid-row:1/3;width:24px;height:24px;color:#E8B923}.ofx-l{grid-column:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px;color:var(--ink);font-weight:500;text-transform:none;letter-spacing:0}
+  .ofx-f input{grid-column:2;width:100%;min-width:0;height:auto!important;padding:0!important;border:0!important;background:none!important;color:var(--ink);font:inherit;font-size:17px!important;outline:none;-moz-appearance:textfield}.ofx-f input::-webkit-outer-spin-button,.ofx-f input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .ofx-f input.ro{color:#E8B923}.ofx-f input::placeholder{color:rgba(232,185,35,.35)}
+  .ofx-ud{grid-column:3;grid-row:1/3;display:flex;flex-direction:column}.ofx-ud button{background:none;border:0;color:#E8B923;font-size:18px;line-height:.9;height:18px;width:28px;cursor:pointer;padding:0}
+  .ofx-2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .ofx-price{grid-template-columns:34px 1fr}.ofx-cur{grid-row:1/3;width:34px;height:34px;border-radius:9px;border:0;background:#E8B923;color:#0B0E11;font:inherit;font-size:18px;font-weight:800;text-align:center;appearance:none;-webkit-appearance:none;padding:0;cursor:pointer}
+  .ofx-row{grid-template-columns:30px 1fr 64px 18px;grid-template-rows:auto}.ofx-row .ofx-ic{grid-row:1}.ofx-row .ofx-l{grid-column:2;font-size:14.5px}.ofx-row input{grid-column:3;text-align:center;border:1.5px solid rgba(232,185,35,.75)!important;border-radius:10px;padding:4px 0!important}.ofx-pc{grid-column:4;color:#E8B923;font-weight:700}
+  .ofx-sum{width:100%;padding:10px 12px;border:1.5px solid rgba(232,185,35,.6);border-radius:14px;background:none;color:var(--muted);font:inherit;font-size:13px;text-align:center;cursor:pointer}.ofx-sum.on{color:var(--ink)}.ofx-sum i{font-style:normal;color:#E8B923;margin-left:4px}
+  #s-offer .of-req{font-size:11.5px;color:#C9A227;margin-top:-4px}
+  html[data-theme="light"] .ofx-ic,html[data-theme="light"] .ofx-hero .vic,html[data-theme="light"] .ofx-hero .vt,html[data-theme="light"] #s-offer .top h1{color:#B8960A}html[data-theme="light"] .ofx-cur{background:#B8960A;color:#fff}
   /* JK: survey, one question per screen */
   .fbq{display:flex;flex-direction:column;min-height:52vh}.fbq-bar{height:4px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;margin:2px 0 22px}.fbq-bar i{display:block;height:100%;background:#E8B923;border-radius:4px;transition:width .3s}
   .fbq-q{font-size:21px;font-weight:800;line-height:1.3;margin-bottom:18px}
@@ -2825,51 +2842,26 @@ T(fade,9000);
     <div class="top"><div class="back" data-go="market">←</div><div style="flex:1"><h1>Send an offer</h1><div class="sub" id="offer-sub"></div></div></div>
     <div class="body">
       <div class="card" id="offer-listing-card" style="display:none"></div>
-      <div class="field"><label>Goal</label><input id="of-title" readonly class="ro" autocomplete="off"></div>
-      <div class="field"><label>Focus</label><input id="of-focus" placeholder="e.g. Squat depth & posterior chain" autocomplete="off"></div>
-      <div class="field">
-        <label>Length (weeks)</label>
-          <!-- Item BK: one committed length, not a range - so the total can commit at acceptance -->
-          <div class="stepper-lite"><input id="of-length" type="number" inputmode="numeric" min="1" max="104" placeholder="6"></div>
-          <div class="of-req" id="of-length-req" style="display:none"></div>   <!-- HY: what the trainee asked for -->
+      <!-- JM (owner 2026-12-11, OpenArt concept approved - docs/brand/library/send-offer-concept.png): one screen, the pitch first -->
+      <div class="video-slot ofx-hero" id="of-video-slot">
+        <div class="vic"><svg viewBox="0 0 24 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M2 5.5h5l1.6-2.5h6.8L17 5.5h5v12.5H2z"/><circle cx="12" cy="11.5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18.6" cy="8" r=".8" fill="currentColor"/></svg></div><div class="vt">Record your pitch</div>
+        <div class="vs">A carefully crafted pitch is the recipe for a good acceptance rate - show your plan for their goal and a typical week.</div>
       </div>
-      <div class="field"><label>Sessions / week</label>
-        <select id="of-sessions" class="sel">
-          <option value="">Select…</option>
-          <option>1</option><option>2</option><option>3</option><option>4</option>
-          <option>5</option><option>6</option><option>7</option>
-        </select>
-        <div class="of-req" id="of-sessions-req" style="display:none"></div>
+      <label class="ofx-f"><svg class="ofx-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/><path d="M14 10l6-6M17 4h3v3"/></svg><span class="ofx-l">Goal</span><input id="of-title" readonly class="ro" autocomplete="off"></label>
+      <label class="ofx-f"><svg class="ofx-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg><span class="ofx-l">Focus</span><input id="of-focus" placeholder="e.g. Squat depth & posterior chain" autocomplete="off"></label>
+      <div class="ofx-2">
+        <div class="ofx-f"><svg class="ofx-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2.5"/></svg><span class="ofx-l">Length (weeks)</span><input id="of-length" type="number" inputmode="numeric" min="1" max="104" placeholder="6"><span class="ofx-ud"><button type="button" data-ofs="of-length" data-d="1" aria-label="One week more">⌃</button><button type="button" data-ofs="of-length" data-d="-1" aria-label="One week less">⌄</button></span></div>
+        <div class="ofx-f"><svg class="ofx-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.4-3.3 2.6-5 5.5-5s5.1 1.7 5.5 5"/><circle cx="16.5" cy="7.5" r="2.6"/><path d="M15.5 13.2c2.6 0 4.6 1.6 5 4.6"/></svg><span class="ofx-l">Sessions / week</span><input id="of-sessions" type="number" inputmode="numeric" min="1" max="7" placeholder="3"><span class="ofx-ud"><button type="button" data-ofs="of-sessions" data-d="1" aria-label="One session more">⌃</button><button type="button" data-ofs="of-sessions" data-d="-1" aria-label="One session less">⌄</button></span></div>
       </div>
-      <div class="field"><label>Start date</label><input id="of-start" type="date"></div>
-      <div class="field"><label>Price / week</label>
-        <div class="two">
-          <select id="of-currency" class="sel" style="max-width:96px">
-            <option value="$">$ USD</option>
-            <option value="€">€ EUR</option>
-            <option value="¥">¥ JPY</option>
-          </select>
-          <input id="of-price" type="number" min="0" placeholder="40" style="flex:1">
-        </div>
-        <div style="font-size:11.5px;color:var(--faint);line-height:1.45;margin-top:6px">This is what the trainee pays per week, split across the sessions above. Payment is per week reviewed, never a lump sum — see below.</div>
+      <div class="of-req" id="of-length-req" style="display:none"></div>   <!-- HY: what the trainee asked for -->
+      <div class="of-req" id="of-sessions-req" style="display:none"></div>
+      <div class="ofx-2">
+        <label class="ofx-f"><svg class="ofx-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></svg><span class="ofx-l">Start date</span><input id="of-start" type="date"></label>
+        <div class="ofx-f ofx-price"><select id="of-currency" class="ofx-cur" aria-label="Currency"><option value="€">€</option><option value="$">$</option><option value="¥">¥</option></select><span class="ofx-l">Price / week</span><input id="of-price" type="number" min="0" placeholder="40" aria-label="Price per week"></div>
       </div>
-      <div class="field">
-        <label for="of-noshow">If a session is missed</label>
-        <div class="two">
-          <input id="of-noshow" type="number" min="0" max="100" step="1" value="50" style="flex:1">
-          <div style="align-self:center;color:var(--muted);font-weight:700">%</div>
-        </div>
-        <div style="font-size:11.5px;color:var(--faint);line-height:1.45;margin-top:6px">Charged only if the trainee never submits that session — never for you simply not reviewing it yet.</div>
-      </div>
-      <div class="card" id="of-cadence-preview" style="background:var(--accent-surface);border-color:var(--accent-border)"></div>
-      <div class="field">
-        <label>Video pitch — required</label>
-        <div style="font-size:11.5px;color:var(--faint);line-height:1.5;margin-bottom:8px">The trainee can already see your bio, badges and ratings on your profile — use this video for what's specific to <i>this</i> offer (your plan for their goal, what a typical week looks like), not a repeat of your general qualifications.</div>
-        <div class="video-slot" id="of-video-slot">
-          <div class="vic">●</div><div class="vt">Record your pitch</div>
-          <div class="vs">Every offer carries a short video. No attachments.</div>
-        </div>
-      </div>
+      <label class="ofx-f ofx-row"><svg class="ofx-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c.5-4 3.4-6.2 7.5-6.2s7 2.2 7.5 6.2"/></svg><span class="ofx-l">If a session is missed (%)</span><input id="of-noshow" type="number" min="0" max="100" step="1" value="50" aria-label="Percent charged if a session is never submitted"><span class="ofx-pc">%</span></label>
+      <button type="button" class="ofx-sum" id="of-sum" aria-expanded="false">Fill in sessions and price to see how payment works.</button>
+      <div class="card" id="of-cadence-preview" hidden style="background:var(--accent-surface);border-color:var(--accent-border)"></div>
     </div>
     <div class="fab-row"><button class="btn primary" id="of-send">Send offer</button></div>
   </section>
@@ -9728,9 +9720,9 @@ async function openOffer(listingId, direct){
     if(sr){ sr.textContent=s?`Trainee requested ${s} session${s===1?"":"s"} a week - try not to deviate.`:""; sr.style.display=s?"":"none"; }
     if(w) $("#of-length").value=String(w);
     if(s&&s<=7) $("#of-sessions").value=String(s); }
-  $("#of-start").value="";$("#of-price").value="";$("#of-currency").value="$";$("#of-noshow").value="50";
+  $("#of-start").value="";$("#of-price").value="";$("#of-currency").value="€";$("#of-noshow").value="50";   /* JM: euro first */
   const slot=$("#of-video-slot");slot.classList.remove("filled");
-  slot.innerHTML=`<div class="vic">●</div><div class="vt">Record your pitch</div><div class="vs">Every offer carries a short video. No attachments.</div>`;
+  slot.innerHTML=`<div class="vic"><svg viewBox="0 0 24 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M2 5.5h5l1.6-2.5h6.8L17 5.5h5v12.5H2z"/><circle cx="12" cy="11.5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18.6" cy="8" r=".8" fill="currentColor"/></svg></div><div class="vt">Record your pitch</div><div class="vs">A carefully crafted pitch is the recipe for a good acceptance rate - show your plan for their goal and a typical week.</div>`;
   $$(".screen").forEach(s=>s.classList.remove("active"));$("#s-offer").classList.add("active");
   renderCadencePreview();
 }
@@ -9743,12 +9735,18 @@ function renderCadencePreview(){
   const price=Number($("#of-price").value)||0;
   const cur=$("#of-currency").value||"$";
   const noshow=Math.max(0,Math.min(100,Number($("#of-noshow").value)||0));
+  const sum=$("#of-sum");
   if(!sessions||!price){
     el.innerHTML=`<div style="font-size:12px;color:var(--faint)">Fill in sessions and price to see how payment works.</div>`;
+    if(sum){ sum.textContent="Fill in sessions and price to see how payment works."; sum.classList.remove("on"); }
     return;
   }
+  /* JM: one-line summary; tap it for the full explanation */
+  if(sum){ sum.innerHTML=`${escapeHtml(cur)}${price} / week · ${escapeHtml(cur)}${(price/sessions).toFixed(2)} per reviewed session · missed: ${noshow}% <i>${el.hidden?"⌄":"⌃"}</i>`; sum.classList.add("on"); }
   el.innerHTML=cadenceExplainer({sessions,price,cur,noshow,perspective:"coach",weeks:Number($("#of-length")?.value)||0});
 }
+$("#of-sum")?.addEventListener("click",()=>{ const el=$("#of-cadence-preview"); el.hidden=!el.hidden; $("#of-sum").setAttribute("aria-expanded",el.hidden?"false":"true"); renderCadencePreview(); });
+$$("#s-offer [data-ofs]").forEach(b=>b.addEventListener("click",()=>{ const inp=$("#"+b.dataset.ofs); const mn=Number(inp.min)||1, mx=Number(inp.max)||99; const cur=Number(inp.value)||Number(inp.placeholder)||mn; inp.value=Math.max(mn,Math.min(mx,cur+Number(b.dataset.d))); renderCadencePreview(); }));
 ["of-sessions","of-price","of-currency","of-noshow","of-length"].forEach(id=>{
   $("#"+id)?.addEventListener("change",renderCadencePreview);
   $("#"+id)?.addEventListener("input",renderCadencePreview);
@@ -9785,7 +9783,7 @@ $("#of-video-slot").addEventListener("click",()=>{
   openRecorder({title:"Your pitch",subtitle:"why you're the right coach",review:true,audio:true,onComplete:cap=>{
     pendingOfferVideo=cap;
     const slot=$("#of-video-slot");slot.classList.add("filled");
-    slot.innerHTML=`<div class="vic">✓</div><div class="vt">Pitch recorded</div><div class="vs">Tap to re-record</div>`;
+    slot.innerHTML=`<div class="vic">✓</div><div class="vt">Pitch recorded</div><div class="vs">Tap to watch it again or re-record</div>`;
   }});
 });
 $("#of-send").addEventListener("click",async()=>{

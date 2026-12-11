@@ -46,6 +46,7 @@ the list below are done, superseded, or parked (bottom).
 **BH** marketplace polish feedback · **CN** remaining test-day findings.
 **After EG (C):** ~~**EK**~~ coach-ends-goal part 1 built 2026-11-02 (credit at checkout = **FC**, before go-live) · ~~**EL**~~ fast-review mark + 7-day release built 2026-11-02.
 **SECURITY (review 2026-11-10) - status 2026-11-11:** ~~GD~~ (lock + backstop) ~~GE~~ (all three webhook functions protected; the old unprotected `push-send` copy `smooth-service` found and deleted) ~~GF~~ ~~GG~~ ~~GH~~ - all built, all SQL run. **Left before live keys (DW): the owner tests GD-T1, GF-T2..T4, GG-T1..T6, GH-T2..T5.** Then GI hardening (~~GI-1 policies~~ run 2026-11-11, GI-2 Stripe events (built 2026-11-11: SQL given, webhook to redeploy, 4 events to add in Stripe), GI-3 library pin (built 2026-11-11) + CSP (next, behind a test switch), GI-4 Edge Function errors / origin), GJ code health.
+**JM (2026-12-11, owner): coach Send an offer on one screen, pitch first - BUILT.**
 **JL (2026-12-11, owner): the daily card turns to the week only after Claim +10 - BUILT.**
 **JK (2026-12-10, owner): goal survey one question per screen, no step count - BUILT.**
 **JJ (2026-12-10): OUTAGE ~11:18-11:35 - the app hung on "Starting Formtrace" for everyone; fixed; boot check added to the gate.**
@@ -2020,6 +2021,11 @@ updated. No SQL. Process: the anchor counter caught a miscount (7 edits, not 8) 
 duplicates (two wiring copies) and reverted before anything was written.
 
 ---
+## JM. Send an offer redesign - BUILT (personal account)
+
+**Owner 13:47:** redo Send an offer with OpenArt: the whole setup on one screen without scrolling; exciting for the coach, reminding them that a carefully crafted pitch is the recipe for a good acceptance ratio. First sample was generated from a text brief and showed content that is not on this screen (exercises) - owner: base it on the screenshots. Second sample used the owner's two screenshots as references (uploaded through the OpenArt picker); **approved 14:02** (docs/brand/library/send-offer-concept.png).
+**Built (code; layout checked in a desktop mock at 390x844 - fits with Send offer visible):** the pitch video is the dashed gold hero at the top with the owner's line; Goal (read-only, gold) and Focus as icon fields; Length and Sessions / week side by side with up / down buttons (Sessions is now a 1-7 number field instead of a select); Start date and Price / week (currency chip, **euro first**, owner 2026-11-28 "Euros will be used 99.99% of the time"); "If a session is missed (%)" as one row; the payment explanation collapses into one line ("€40 / week · €13.33 per reviewed session · missed: 50%") that expands to the full explainer on tap. Ids, validation, the recorder and sending are unchanged; the requested-length / sessions hints (HY) stay, under the fields. Two cost-of-credits notes: ~72 credits (the first, text-only sample was wasted - I should have used the screenshots from the start).
+
 ## JL. Flip after the day-bonus claim - BUILT (personal account)
 
 **Owner 2026-12-11 13:27:** when all daily tasks are done the card flipped to the weekly side before "Claim +10" was tapped; flip after the claim animation instead. **Built:** `mountQuestFlip` takes the trainee's day-bonus key; while the bonus is unclaimed the card stays on (and returns to) the daily side, and the auto-flip is handed to `el._qfAfterClaim`, which the claim calls 1.4 s after the coin burst ends and the Day complete celebration starts. Once claimed, later visits behave as before (remembered side). Coach checklist unchanged (no claim button there).
