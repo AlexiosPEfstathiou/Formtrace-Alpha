@@ -4906,6 +4906,35 @@ document.addEventListener("touchend",()=>{
   setTimeout(()=>{ ptrBusy=false; ptrReset(); },750);
 },{passive:true});
 document.addEventListener("touchcancel",()=>{ if(!ptrBusy) ptrReset(); },{passive:true});
+/* GJ part 3 (2026-12-11): accessibility. Screens are drawn as HTML strings in hundreds of places, so one pass labels what is
+   drawn instead of editing every template: tappable divs (back arrows, data-go tiles, coach links) become buttons for screen
+   readers and the keyboard (role, tabindex, Enter / Space); icon-only buttons get a spoken name (title, or the symbol's
+   meaning plus what it changes); pictures without alt text get alt="" (decorative). Runs after each change to the page. */
+const A11Y_SYM={"✕":"Close","×":"Close","←":"Back","‹":"Previous","›":"Next","+":"Increase","−":"Decrease","-":"Decrease","⇄":"Switch side","⌄":"Show more","▶":"Play","⋯":"More"};
+function a11yPass(root){
+  try{
+    root.querySelectorAll('.back, div[data-go], span[data-go], .coach-link, [data-coach]:not(button):not(a)').forEach(el=>{
+      if(!el.hasAttribute("role")) el.setAttribute("role","button");
+      if(!el.hasAttribute("tabindex")) el.tabIndex=0;
+      if(el.classList.contains("back") && !el.hasAttribute("aria-label")) el.setAttribute("aria-label","Back");
+    });
+    root.querySelectorAll('button:not([aria-label])').forEach(b=>{
+      const t=(b.textContent||"").trim(); if(t.length>3) return;
+      let l=b.getAttribute("title")||"";
+      if(!l && A11Y_SYM[t]){ const what=(b.dataset.b||b.dataset.ls||b.dataset.co||"").replace(/_/g," ").replace(/\b(kg|step)\b/g,"").trim(); l=A11Y_SYM[t]+(what?" "+what:""); }
+      if(l) b.setAttribute("aria-label",l.trim());
+    });
+    root.querySelectorAll('img:not([alt])').forEach(i=>i.setAttribute("alt",""));
+  }catch(e){}
+}
+let _a11yQ=false;
+function startA11y(){
+  const root=document.getElementById("phone")||document.body; a11yPass(root);
+  try{ new MutationObserver(()=>{ if(_a11yQ) return; _a11yQ=true; requestAnimationFrame(()=>{ _a11yQ=false; a11yPass(root); }); }).observe(root,{childList:true,subtree:true}); }catch(e){}
+  document.addEventListener("keydown",ev=>{ if(ev.key!=="Enter"&&ev.key!==" ") return; const el=ev.target; if(!el||!el.getAttribute||el.getAttribute("role")!=="button") return;
+    if(/^(BUTTON|A|INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) return; ev.preventDefault(); el.click(); });
+}
+setTimeout(startA11y,0);   /* after the module has finished evaluating (TDZ rule) */
 function go(name){
   document.body.classList.remove("oe-deciding");   /* JN */
   if(name!=="wo-build"&&woLeaveBlocked()){ woConfirmLeave(()=>go(name)); return; }   /* EZ-1: unsaved workout changes */
