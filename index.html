@@ -1103,7 +1103,7 @@ html[data-theme="light"] .wc-d.ok span,html[data-theme="light"] .wc-d.miss span,
   .oe-pay{margin-top:10px;border-top:1px solid var(--line)}.oe-pay .pay-details>summary{padding:12px 0 4px;font-size:15px;font-weight:600;gap:10px}.oe-pay .pay-details>summary::before{display:none}
   .oe-pay .pd-chev{font-style:normal;color:#E8B923;font-size:18px;margin-left:auto;transition:transform .2s}.oe-pay .pay-details[open] .pd-chev{transform:rotate(180deg)}
   .oe-pay .pd-body{padding:8px 0 4px}.oe-pay .pd-body>div:first-child{color:#E8B923!important;font-size:15px!important}
-  .oe-acts{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));z-index:5;display:flex;gap:8px;margin:14px -8px 0;padding:10px 8px;background:var(--bg,#0B0E11);border-top:1px solid var(--line);border-radius:14px}
+  .oe-acts{position:sticky;bottom:-110px;   /* JN-2: offset counts from inside .body's 120px bottom padding - this sits the bar 10px above the tab bar */ z-index:5;display:flex;gap:8px;margin:14px -8px 0;padding:10px 8px;background:var(--bg,#0B0E11);border-top:1px solid var(--line);border-radius:14px}
   .oe-b{height:46px;border-radius:999px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;padding:0 12px;white-space:nowrap}
   .oe-b.acc{flex:1.15;border:0;background:#E8B923;color:#0B0E11;box-shadow:0 0 18px rgba(232,185,35,.45)}.oe-b.cnt{flex:1.6;background:none;border:1.5px solid #E8B923;color:#E8B923}.oe-b.rej{flex:1;background:none;border:1.5px solid rgba(255,107,61,.8);color:#FF6B3D}
   .oe-b:active{transform:scale(.97)}
