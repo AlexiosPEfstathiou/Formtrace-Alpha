@@ -33,7 +33,7 @@ begin
   insert into assigned_workouts (engagement_id, snapshot, due_date, status) values (e, '{}'::jsonb, past+3, 'reviewed'), (e, '{}'::jsonb, past+4, 'reviewed');
   perform public.recompute_cycle(e, past);
   select * into r from payment_cycles where engagement_id = e and cycle_start = past;
-  -- the weekly price is the ceiling (trainee's Payment details: "that is the ceiling") - FAILS until JU is fixed (charged 10.50)
+  -- the weekly price is the ceiling (trainee's Payment details: "that is the ceiling") - JU, fixed 2026-12-11 (was 10.50)
   insert into t_res values (4, 'cycle: a week never costs more than the weekly price', '<= 900', r.total_cents||' (reviewed '||r.reviewed_cents||', missed '||r.noshow_cents||')', r.total_cents <= 900);
 
   ------------------------------------------------------------------ 2. refund, card, trainee stopped

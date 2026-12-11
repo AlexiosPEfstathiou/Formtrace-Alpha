@@ -46,7 +46,7 @@ the list below are done, superseded, or parked (bottom).
 **BH** marketplace polish feedback · **CN** remaining test-day findings.
 **After EG (C):** ~~**EK**~~ coach-ends-goal part 1 built 2026-11-02 (credit at checkout = **FC**, before go-live) · ~~**EL**~~ fast-review mark + 7-day release built 2026-11-02.
 **SECURITY (review 2026-11-10) - status 2026-11-11:** ~~GD~~ (lock + backstop) ~~GE~~ (all three webhook functions protected; the old unprotected `push-send` copy `smooth-service` found and deleted) ~~GF~~ ~~GG~~ ~~GH~~ - all built, all SQL run. **Left before live keys (DW): the owner tests GD-T1, GF-T2..T4, GG-T1..T6, GH-T2..T5.** Then GI hardening (~~GI-1 policies~~ run 2026-11-11, GI-2 Stripe events (built 2026-11-11: SQL given, webhook to redeploy, 4 events to add in Stripe), GI-3 library pin (built 2026-11-11) + CSP (next, behind a test switch), GI-4 Edge Function errors / origin), GJ code health.
-**JU (2026-12-11, finding): a week with more sessions than agreed can be charged above its weekly price (EUR 10.50 on EUR 9) - LOGGED, fix proposed.**
+**JU (2026-12-11, finding): a week with more sessions than agreed could be charged above its weekly price (EUR 10.50 on EUR 9) - FIXED (SQL applied).**
 **JT (2026-12-11, owner): counter offer - type the exact price per session (e.g. EUR 2.6667), not limited to the slider steps - BUILT.**
 **JS (2026-12-11, owner): claimed points must be marked in the database, so a claim never shows again on another device or after signing in again - BUILT (SQL applied).**
 **JR (2026-12-11, owner): Decline asks for a reason that reaches the coach - BUILT (SQL applied).**
@@ -2036,11 +2036,12 @@ updated. No SQL. Process: the anchor counter caught a miscount (7 edits, not 8) 
 duplicates (two wiring copies) and reverted before anything was written.
 
 ---
-## JU. Weekly charge can exceed the weekly price - FINDING (GJ money tests, 2026-12-11 17:45)
+## JU. Weekly charge can exceed the weekly price - FIXED 2026-12-11 (found by the GJ money tests)
 
 **Found by** `supabase/tests/money_rules.sql` test 4. `recompute_cycle` caps the reviewed sessions at the agreed number, but adds the missed-session charge on top without a cap: EUR 9 / week, 3 agreed, 50 % for a missed session; a week holding 4 reviewed + 1 missed is charged 9.00 + 1.50 = **10.50**. The trainee's Payment details says the committed total "is the ceiling: you pay only for sessions actually reviewed".
 **How likely:** low - `close_week` moves extra sessions to the following week when it is over the cap, and coaches assign up to the cap; but the charge function itself has no ceiling. **Live data: no week charged above its weekly price** (check 25 = 0).
 **Proposed fix (needs owner go - money rule):** count missed sessions only up to the agreed sessions left after the reviewed ones: `missed_billable = least(missed, agreed - least(reviewed, agreed))`, so a week never exceeds the weekly price. Then test 4 passes.
+**Owner 17:25: go. Fixed 17:50** (`supabase/migrations_cycle_ceiling.sql`, applied via MCP): `recompute_cycle` charges missed sessions only up to the agreed sessions left after the reviewed ones, and caps the week's total at the weekly price after rounding; `missed_count` still records every missed session. Re-tested (rolled back): 2 reviewed + 1 missed = 7.50 (unchanged); 4 reviewed + 1 missed = 9.00 (was 10.50); 4 missed of 3 agreed = 4.50; execute rights unchanged (internal function - neither `authenticated` nor `anon`). Weeks already recorded are untouched (none was over).
 
 ## JT. Counter offer: exact price per session - BUILT 2026-12-11 (owner, 2026-12-11 16:23)
 
