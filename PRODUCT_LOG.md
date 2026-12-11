@@ -46,6 +46,7 @@ the list below are done, superseded, or parked (bottom).
 **BH** marketplace polish feedback · **CN** remaining test-day findings.
 **After EG (C):** ~~**EK**~~ coach-ends-goal part 1 built 2026-11-02 (credit at checkout = **FC**, before go-live) · ~~**EL**~~ fast-review mark + 7-day release built 2026-11-02.
 **SECURITY (review 2026-11-10) - status 2026-11-11:** ~~GD~~ (lock + backstop) ~~GE~~ (all three webhook functions protected; the old unprotected `push-send` copy `smooth-service` found and deleted) ~~GF~~ ~~GG~~ ~~GH~~ - all built, all SQL run. **Left before live keys (DW): the owner tests GD-T1, GF-T2..T4, GG-T1..T6, GH-T2..T5.** Then GI hardening (~~GI-1 policies~~ run 2026-11-11, GI-2 Stripe events (built 2026-11-11: SQL given, webhook to redeploy, 4 events to add in Stripe), GI-3 library pin (built 2026-11-11) + CSP (next, behind a test switch), GI-4 Edge Function errors / origin), GJ code health.
+**JR (2026-12-11, owner): Decline asks for a reason that reaches the coach - BUILT (SQL applied).**
 **JQ (2026-12-11, owner): counter offer (Propose a change) redesigned - price first, nudges a fair counter - BUILT.**
 **JP (2026-12-11, owner): on-theme confirm dialog (all confirms) + Accept-offer facts - BUILT.**
 **JO (2026-12-11, owner): coach Library tab icon = outline open book matching the bar - BUILT.**
@@ -2025,6 +2026,14 @@ updated. No SQL. Process: the anchor counter caught a miscount (7 edits, not 8) 
 duplicates (two wiring copies) and reverted before anything was written.
 
 ---
+## JR. Decline with a reason - BUILT (personal account, SQL applied via MCP)
+
+**Owner 14:59:** a confirmation window for Decline with a reason that reaches the coach, similar to the Accept UI. No OpenArt sample (owner asked for it built, same dialog).
+**Built:** `openDeclineDialog` on the shared confirm (red-orange border, line X icon): "Decline this offer?", "Let {coach} know why - it helps coaches pitch better next time.", one-choice chips Price / Schedule / Chose another coach / Not the right fit / Other (optional), optional note (500 chars), red "Decline offer", grey "Keep the offer". Both trainee decline buttons (normal and on-hold) use it. `openConfirm` gained an `extra` slot.
+**Server:** `migrations_decline_reason.sql` - offers.decline_reason (checked list) / decline_note / declined_at; `decline_offer(offer, reason, note)` security definer, trainee only, pending or countered only; execute for authenticated only. `push_on_offer` gains "{trainee} declined your offer · {reason}" to the coach (only for decline_offer declines, so auto-declines on accept stay silent).
+**Coach sees it:** reason and note under the "Not selected" row in Open goals → sent offers, and on the Home "Offer declined" card when one is unseen.
+**Fix on the way (JP bug):** the empty facts / question blocks showed on every confirm without facts - `display:flex` beat the `hidden` attribute; now forced hidden. Static render checked; not tested on a phone.
+
 ## JQ. Counter offer redesign - BUILT (personal account)
 
 **Owner 14:55** (screenshot of the old sheet): reimagine it to encourage negotiating on price for better terms without losing the coach's interest; on theme, like the Accept dialog. One sample; **owner 14:57: approved, iterate** (docs/brand/journey/counter-offer-concept.png).
