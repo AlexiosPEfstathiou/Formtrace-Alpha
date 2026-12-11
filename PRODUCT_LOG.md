@@ -46,6 +46,8 @@ the list below are done, superseded, or parked (bottom).
 **BH** marketplace polish feedback · **CN** remaining test-day findings.
 **After EG (C):** ~~**EK**~~ coach-ends-goal part 1 built 2026-11-02 (credit at checkout = **FC**, before go-live) · ~~**EL**~~ fast-review mark + 7-day release built 2026-11-02.
 **SECURITY (review 2026-11-10) - status 2026-11-11:** ~~GD~~ (lock + backstop) ~~GE~~ (all three webhook functions protected; the old unprotected `push-send` copy `smooth-service` found and deleted) ~~GF~~ ~~GG~~ ~~GH~~ - all built, all SQL run. **Left before live keys (DW): the owner tests GD-T1, GF-T2..T4, GG-T1..T6, GH-T2..T5.** Then GI hardening (~~GI-1 policies~~ run 2026-11-11, GI-2 Stripe events (built 2026-11-11: SQL given, webhook to redeploy, 4 events to add in Stripe), GI-3 library pin (built 2026-11-11) + CSP (next, behind a test switch), GI-4 Edge Function errors / origin), GJ code health.
+**JT (2026-12-11, owner): counter offer - type the exact price per session (e.g. EUR 2.6667), not limited to the slider steps - LOGGED.**
+**JS (2026-12-11, owner): claimed points must be marked in the database, so a claim never shows again on another device or after signing in again - LOGGED.**
 **JR (2026-12-11, owner): Decline asks for a reason that reaches the coach - BUILT (SQL applied).**
 **JQ (2026-12-11, owner): counter offer (Propose a change) redesigned - price first, nudges a fair counter - BUILT.**
 **JP (2026-12-11, owner): on-theme confirm dialog (all confirms) + Accept-offer facts - BUILT.**
@@ -2026,6 +2028,20 @@ updated. No SQL. Process: the anchor counter caught a miscount (7 edits, not 8) 
 duplicates (two wiring copies) and reverted before anything was written.
 
 ---
+## JT. Counter offer: exact price per session - LOGGED (owner, 2026-12-11 16:23)
+
+**Owner:** "Counter offer should have the ability to select the exact amount per session, not limited by the bar. If I wanna do 2.6667 euro per session I should be able to do it."
+**Current state (JQ):** the price is per **week**, changed by − / + steps (EUR 0.50 / 1 / 5 by price size) or the slider (50-120 % of the coach's price); no typed entry, no per-session view.
+**To decide when building:** let the trainee type a per-session amount (and keep per week in step: weekly = per session × sessions / week); how many decimals to store - `counter_weekly_cents` is whole cents, so EUR 2.6667 × 3 = EUR 8.0001 / week rounds to EUR 8.00 (store per-session in a new column, or round and show the rounded figure). Slider and steppers stay as shortcuts.
+**Not done:** nothing built yet.
+
+## JS. Claimed points recorded in the database - LOGGED (owner, 2026-12-11 16:23)
+
+**Owner:** "Claiming points for tasks should be marked in the database so a user does not have to reclick / reclaim points when they log again through a device or computer."
+**Current state (first look, to verify when building):** the claims themselves go through server functions (`claim_daily_task`, `claim_daily_bonus`, `claim_weekly_quest`), but parts of the "already claimed / day complete" state on Home are read from the browser's local storage (e.g. `ft-dcdone-<user>-<date>` for the day bonus and the card flip), so a new device or a cleared browser can show a Claim button again for points already paid.
+**To do:** the Home card reads claimed state for every daily task, the day bonus and weekly quests from the server (points ledger / claim records) on load; local storage only as a cache; check the claim functions refuse a second claim (no double pay).
+**Not done:** nothing built yet.
+
 ## JR. Decline with a reason - BUILT (personal account, SQL applied via MCP)
 
 **Owner 14:59:** a confirmation window for Decline with a reason that reaches the coach, similar to the Accept UI. No OpenArt sample (owner asked for it built, same dialog).

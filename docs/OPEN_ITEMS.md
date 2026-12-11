@@ -11,6 +11,8 @@ Only items not yet done. (O) = owner, (C) = Claude. Codes link to `## XX.` secti
 | **IA** phases 2-3 | Trainee Home bento layout; "Needs you" list (phase 1 built) | (C) build / owner go |
 | **JQ** copy | "10-20 % off" counter tip is a placeholder, not data | Owner confirm or change |
 | Admin **Review** tab icon | Still the ★ glyph | Owner: OpenArt or not |
+| **JS** | Claimed points recorded server-side, no re-claim on another device | (C) build |
+| **JT** | Counter offer: type an exact price per session (e.g. EUR 2.6667) | (C) build |
 | Older confirms | 🎯 / ↩ / 📝 emoji icons in some confirm dialogs | Owner: line icons? |
 | **FZ** | Sound effects are placeholders (designed files / L2 later) | Later |
 
