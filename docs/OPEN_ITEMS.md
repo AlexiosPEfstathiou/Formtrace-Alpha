@@ -15,7 +15,7 @@ Only items not yet done. (O) = owner, (C) = Claude. Codes link to `## XX.` secti
 |---|---|---|
 | 1 | Security owner tests **GD-T1, GF-T2..T4, GG-T1..T6, GH-T2..T5** | Pending (required before live keys) |
 | 2 | **GI-2** add 4 Stripe webhook events; **GI-3** CSP behind `?csp=1` to switch on after testing | Owner steps / test |
-| 3 | **GJ** code health | Not started |
+| 3 | **GJ** code health - part 1 done (DB vs app all clear, `tools/db-check.mjs`); part 2: schema from live DB, money-rule tests, payment catch logging, accessibility | In progress |
 | 4 | **DW** live keys and go-live (O + C) | Not started |
 | 5 | **EG** live test payment with the **ED** code | After DW |
 | 6 | **EB** flip `payments_via_stripe` to 1 | After EG |

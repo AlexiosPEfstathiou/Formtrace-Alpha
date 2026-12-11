@@ -1363,6 +1363,12 @@ needs a header), so it will ship behind a test switch (`?csp=1`) for the owner t
 
 ## GJ. Code health - LOW (when convenient)
 
+**Part 1 done 2026-12-11 17:20 (personal account):**
+- **Live database vs the app - all clear:** every one of the **96 RPCs** the app calls exists and `authenticated` can execute it; every one of the **46 tables** it queries exists; **no public table without row-level security**. New `tools/db-check.mjs` prints that check as one SQL query (expected four empty arrays) - run it after big SQL changes or before go-live.
+- Root tidy: the duplicate `migrations_default_interval_exercise.sql` (identical to the copy in `supabase/`) removed. `check.ps1.txt` is already gone. `smoke-test.html` kept (documented backend verifier in PORT-BRIEF; excluded from the published site by `_config.yml`).
+- Duplicate element ids: none left in the page; `au-toggle` appears twice only because the sign-in switch rewrites its own text (not a real duplicate).
+**Still open (GJ part 2):** a current `schema.sql` generated from the live database (12 of 53 tables described); tests for the money rules (refund amounts, weekly releases, credit) + the GD query as a standing check; log the empty `catch` blocks next to payments; button roles / accessibility labels on tappable elements.
+
 - `supabase/schema.sql` describes 12 of 53 tables and the 118 migrations have no order outside `SQL_JOURNAL.md`: number them or
   generate a current schema, so the database can be rebuilt from the repo.
 - The gate proves nothing throws; add tests for the **money rules** (refund amounts, weekly releases, credit) and run the GD query
