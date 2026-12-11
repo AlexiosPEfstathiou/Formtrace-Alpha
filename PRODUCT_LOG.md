@@ -2032,7 +2032,7 @@ duplicates (two wiring copies) and reverted before anything was written.
 **Built:** `openDeclineDialog` on the shared confirm (red-orange border, line X icon): "Decline this offer?", "Let {coach} know why - it helps coaches pitch better next time.", one-choice chips Price / Schedule / Chose another coach / Not the right fit / Other (optional), optional note (500 chars), red "Decline offer", grey "Keep the offer". Both trainee decline buttons (normal and on-hold) use it. `openConfirm` gained an `extra` slot.
 **Server:** `migrations_decline_reason.sql` - offers.decline_reason (checked list) / decline_note / declined_at; `decline_offer(offer, reason, note)` security definer, trainee only, pending or countered only; execute for authenticated only. `push_on_offer` gains "{trainee} declined your offer · {reason}" to the coach (only for decline_offer declines, so auto-declines on accept stay silent).
 **Coach sees it:** reason and note under the "Not selected" row in Open goals → sent offers, and on the Home "Offer declined" card when one is unseen.
-**Fix on the way (JP bug):** the empty facts / question blocks showed on every confirm without facts - `display:flex` beat the `hidden` attribute; now forced hidden. Static render checked; not tested on a phone.
+**Owner 15:01: approved** as built (docs/brand/journey/decline-dialog-approved.png). **Fix on the way (JP bug):** the empty facts / question blocks showed on every confirm without facts - `display:flex` beat the `hidden` attribute; now forced hidden. Static render checked; not tested on a phone.
 
 ## JQ. Counter offer redesign - BUILT (personal account)
 
