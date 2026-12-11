@@ -46,6 +46,7 @@ the list below are done, superseded, or parked (bottom).
 **BH** marketplace polish feedback · **CN** remaining test-day findings.
 **After EG (C):** ~~**EK**~~ coach-ends-goal part 1 built 2026-11-02 (credit at checkout = **FC**, before go-live) · ~~**EL**~~ fast-review mark + 7-day release built 2026-11-02.
 **SECURITY (review 2026-11-10) - status 2026-11-11:** ~~GD~~ (lock + backstop) ~~GE~~ (all three webhook functions protected; the old unprotected `push-send` copy `smooth-service` found and deleted) ~~GF~~ ~~GG~~ ~~GH~~ - all built, all SQL run. **Left before live keys (DW): the owner tests GD-T1, GF-T2..T4, GG-T1..T6, GH-T2..T5.** Then GI hardening (~~GI-1 policies~~ run 2026-11-11, GI-2 Stripe events (built 2026-11-11: SQL given, webhook to redeploy, 4 events to add in Stripe), GI-3 library pin (built 2026-11-11) + CSP (next, behind a test switch), GI-4 Edge Function errors / origin), GJ code health.
+**JW (2026-12-11, owner): a countered offer is locked for the trainee until the coach answers; Accept / Decline / Propose a change re-check the offer first - BUILT (SQL applied).**
 **JV (2026-12-11, owner): the coach answers a counter offer on the goal's card in Open goals, not in Your sent offers - BUILT.**
 **JU (2026-12-11, finding): a week with more sessions than agreed could be charged above its weekly price (EUR 10.50 on EUR 9) - FIXED (SQL applied).**
 **JT (2026-12-11, owner): counter offer - type the exact price per session (e.g. EUR 2.6667), not limited to the slider steps - BUILT.**
@@ -2040,6 +2041,12 @@ updated. No SQL. Process: the anchor counter caught a miscount (7 edits, not 8) 
 duplicates (two wiring copies) and reverted before anything was written.
 
 ---
+## JW. Counter offer locks the offer for the trainee - BUILT (personal account, SQL applied via MCP)
+
+**Owner 17:57:** "I accepted a counter offer but it doesn't show up in trainee Goal." **Investigated:** offer "Weight loss" (Harvey -> Alex): the coach accepted the change at 17:56:20 (offer back to pending at EUR 2.50 / week, trainee pushed "Your change was accepted"); at 17:56:37 the trainee account declined it through `decline_offer` (no reason; coach pushed "declined your offer"), so it left the pending list. **Owner 17:59:** "When a trainee counteroffers a goal, it shouldn't be possible for them to accept or decline it on top of that. The goal should be locked. I rejected a goal I had sent a counter offer for."
+**Cause:** (1) JR's `decline_offer` accepted a `countered` offer as well as a pending one (my choice when building JR - a mistake against the counter rule); (2) the app has no live sync, so a trainee screen drawn before the coach answered still offered Decline, which then acted on terms the trainee had not seen.
+**Built:** `migrations_counter_lock.sql` - `decline_offer` and `counter_offer` refuse a countered offer ("your proposed change is waiting for the coach"); Accept was already pending-only. App: `offerFresh(o)` re-reads the offer before Accept, Decline and Propose a change; if its status or terms changed (counter waiting, coach accepted / kept, terms changed) it says so and redraws instead of acting. The countered offer card now says "This offer is locked until your coach answers". **Verified as the trainee (rolled back):** decline on countered - refused; counter on countered - refused; decline on pending - allowed; rights unchanged (authenticated only). The declined "Weight loss" offer was left as is (owner's own tap; can be restored on request).
+
 ## JV. Coach answers a counter on the goal card - BUILT (personal account)
 
 **Owner 17:46** (screenshots: the Your sent offers sheet with the counter box; the Open goals card): ask OpenArt to redesign counter offers to draw attention and show them in the Goal (Open goals) tab, not the sent-offers sheet. One sample from the owner's two screenshots (uploaded through the picker) + the approved dialog style; **owner 17:52: approved, get the SVGs** (docs/brand/journey/coach-counter-concept.png).

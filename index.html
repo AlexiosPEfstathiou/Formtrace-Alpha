@@ -9519,7 +9519,21 @@ function listingHold(offers,listingId){
 /* Item CJ: the trainee proposes a change to weeks / sessions / weekly price. */
 /* JR (owner 2026-12-11): Decline asks why, like the Accept dialog; the reason and an optional note reach the coach (rpc decline_offer, push to the coach). */
 const DECLINE_REASONS=[["price","Price"],["schedule","Schedule"],["other_coach","Chose another coach"],["fit","Not the right fit"],["other","Other"]];
+/* JW (owner 2026-12-11): act only on terms you have seen. There is no live sync, so a screen can be out of date (a coach may
+   have answered a counter in the meantime). Before Accept / Decline / Propose a change the offer is read again; if its status
+   or terms moved, the list redraws with the new terms instead of acting. */
+async function offerFresh(o,after){
+  try{ const { data, error }=await store._sb.from("offers").select("status,counter_resolved_at,counter_outcome,rate_per_workout_cents,length_weeks,workouts_per_week_cap").eq("id",o.id).maybeSingle(); if(error) throw error;
+    if(!data) return true;
+    const moved = data.status!==o.status || (data.counter_resolved_at||null)!==(o.counter_resolved_at||null) || data.rate_per_workout_cents!==o.rate_per_workout_cents || data.length_weeks!==o.length_weeks || data.workouts_per_week_cap!==o.workouts_per_week_cap;
+    if(!moved) return true;
+    toast(data.status==="countered"?"Your proposed change is waiting for the coach - this offer is locked until they answer":data.counter_resolved_at&&data.counter_resolved_at!==o.counter_resolved_at?(data.counter_outcome==="accepted"?"Your coach accepted your change - check the new terms first":"Your coach kept the original terms - check them first"):"This offer changed - check it again",4200);
+    document.body.classList.remove("oe-deciding"); try{ (after||renderOffersTab)(); }catch(e){}
+    return false;
+  }catch(e){ console.warn("offer re-read (JW)",e&&e.message); return true; }   /* the server still refuses a locked offer */
+}
 async function openDeclineDialog(o,coachName,after){
+  if(!(await offerFresh(o,after))) return;   /* JW */
   const first=String(coachName||"your coach").split(" ")[0];
   const extra=`<div class="cf-lbl">What made you decide?</div><div class="dc-chips">${DECLINE_REASONS.map(([k,t])=>`<button type="button" class="dc-chip" data-dr="${k}">${t}</button>`).join("")}</div>
     <textarea id="dc-note" class="dc-note" rows="2" maxlength="500" placeholder="Anything else for ${escapeHtml(first)}? (optional)"></textarea>`;
@@ -9679,7 +9693,7 @@ function expandOfferRow(wrap,o,c,shortName,coachName,goalActive,preExpanded){
   }
   if(o.status==="countered"){
     const st=document.createElement("div"); st.style.cssText="margin-top:12px;font-size:12.5px;line-height:1.5;color:var(--muted)";
-    st.innerHTML=`<b style="color:var(--ink)">You proposed a change</b> - ${o.counter_length_weeks} week${o.counter_length_weeks===1?"":"s"} · ${o.counter_sessions} / week · ${escapeHtml(((o.price_text||"").match(/^[^\d\s]+/)||["$"])[0])}${(o.counter_weekly_cents/100).toLocaleString()} / week${o.counter_note?` · "${escapeHtml(o.counter_note)}"`:""}. Waiting for your coach - <b style="color:var(--amber)">⏱ ${hoursLeft(o.counter_at)||"0h"} left</b> to answer; after that the original terms stand. Your other offers on this goal are on hold until then.`;
+    st.innerHTML=`<b style="color:var(--ink)">You proposed a change</b> - ${o.counter_length_weeks} week${o.counter_length_weeks===1?"":"s"} · ${o.counter_sessions} / week · ${escapeHtml(((o.price_text||"").match(/^[^\d\s]+/)||["$"])[0])}${(o.counter_weekly_cents/100).toLocaleString()} / week${o.counter_note?` · "${escapeHtml(o.counter_note)}"`:""}. Waiting for your coach - <b style="color:var(--amber)">⏱ ${hoursLeft(o.counter_at)||"0h"} left</b> to answer; after that the original terms stand. <b style="color:var(--ink)">This offer is locked until your coach answers</b> - you can accept, decline or change it again then. Your other offers on this goal are on hold until then.`;   /* JW */
     exp.appendChild(st);
   }
   if(o.status==="pending"){
@@ -9702,9 +9716,10 @@ function expandOfferRow(wrap,o,c,shortName,coachName,goalActive,preExpanded){
     row.className="oe-acts";
     row.innerHTML=`<button class="oe-b acc" data-acc="${o.id}">Accept</button><button class="oe-b cnt" data-counter="${o.id}">Propose a change</button><button class="oe-b rej" data-rej="${o.id}">Decline</button>`;
     document.body.classList.add("oe-deciding");
-    row.querySelector("[data-counter]").addEventListener("click",()=>openCounterSheet(o));
+    row.querySelector("[data-counter]").addEventListener("click",async()=>{ if(await offerFresh(o)) openCounterSheet(o); });   /* JW */
     exp.appendChild(row);
     row.querySelector("[data-acc]").addEventListener("click",async()=>{
+      if(!(await offerFresh(o))) return;   /* JW */
       const ok=await openConfirm({
         title:"Accept this offer?",
         body:"This will auto-decline all other offers for this goal.", icon:"deal", ask:"Would you like to proceed?",
