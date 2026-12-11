@@ -2230,6 +2230,13 @@ html[data-theme="light"] .wc-d.ok span,html[data-theme="light"] .wc-d.miss span,
   #confirm-box.danger .cf-ic{color:var(--red);}
   #confirm-box h3{font-family:Montserrat,Inter,sans-serif;font-size:20px;font-weight:800;margin:0 0 10px;}
   #confirm-box p{font-size:14px;color:var(--ink);opacity:.86;line-height:1.5;margin:0 0 18px;}
+  /* JY: coach calendar actions */
+  .coach-cal{margin:14px 0}
+  .wv-coach{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line2)}
+  .wv-cj{flex:1 1 140px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 12px;border-radius:14px;border:1.3px dashed #E8B923;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+  .wv-cj span{font-size:11.5px;color:var(--muted)}.wv-cj b{font-size:13.5px;color:#E8B923}.wv-cj.ok{border-style:solid;border-color:var(--line2)}.wv-cj.ok b{color:var(--ink)}
+  .wv-coach .wv-start{align-self:center}.wv-coach .wv-start.primary{flex:1 1 100%}
+  html[data-theme="light"] .wv-cj{border-color:#B8960A}html[data-theme="light"] .wv-cj b{color:#B8960A}
   /* JX: coach points to claim + centre-on flash */
   .ch-earn{margin:6px 0 10px;padding:10px 12px;border:1px solid rgba(232,185,35,.45);border-radius:14px;background:rgba(232,185,35,.06)}
   .ch-earn-h{font-size:12px;font-weight:700;color:#E8B923;margin-bottom:4px}.ch-earn-r{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0;font-size:13.5px}.ch-earn-r i{font-style:normal;color:var(--muted)}
@@ -10862,6 +10869,9 @@ function wvRing(done,total,size){
 function wvRange(mon){ const s=new Date(mon+"T12:00:00"), e=new Date(addDaysISO(mon,6)+"T12:00:00");
   const o={day:"numeric",month:"short"}; return s.getMonth()===e.getMonth()?`${s.getDate()} - ${e.toLocaleDateString("en-GB",o)}`:`${s.toLocaleDateString("en-GB",o)} - ${e.toLocaleDateString("en-GB",o)}`; }
 function wvName(a){ return (a.snapshot&&a.snapshot.name)||a.snap_name||"Workout"; }
+/* JY (owner 2026-12-11): the coach sees a trainee with the same Weeks / Month calendar as the trainee's own tab - coach actions
+   (Assign, this week's calorie goal, this week's call) instead of Start. cvCoach is set by renderEngagement for that view only. */
+let cvCoach=false;
 function weeksViewEl(){
   const isDone=a=>a.status==="submitted"||a.status==="reviewed";
   const thisMon=weekStartISO(new Date());
@@ -10879,15 +10889,28 @@ function weeksViewEl(){
     list+=`<div class="wv-row${d?" done":""}${d&&!rv?" waiting":""}" data-wv-i="${i}"><span class="wv-tick">${d?"✓":""}</span>
       <span class="wv-txt"><b>Session ${i+1}</b><span>${escapeHtml(wvName(a))}</span></span>
       ${d?`<span class="wv-when">${rv?'<b class="wv-rv">Reviewed</b>':"Awaiting review"}<br>${a.due_date?escapeHtml(fmtDay(a.due_date)):""}</span>`
-         :isNext&&!paused?`<span class="wv-when">Up next</span><button type="button" class="wv-start" data-wv-start="${i}">Start</button>`
-         :`<span class="wv-when">Any day<br>this week</span>`}</div>`;
+         :isNext&&!paused&&!cvCoach?`<span class="wv-when">Up next</span><button type="button" class="wv-start" data-wv-start="${i}">Start</button>`
+         :`<span class="wv-when">${cvCoach?"Assigned · any day":"Any day<br>this week"}</span>`}</div>`;
   });
-  for(let i=rows.length;i<target;i++) list+=`<div class="wv-row unset"><span class="wv-tick"></span><span class="wv-txt"><b>Session ${i+1}</b><span>Not set by your coach yet</span></span><span class="wv-when">Any day<br>this week</span></div>`;
-  if(!target) list=`<div class="wv-none">Nothing assigned this week yet.</div>`;
+  for(let i=rows.length;i<target;i++) list+=cvCoach
+    ? `<div class="wv-row unset"><span class="wv-tick"></span><span class="wv-txt"><b>Session ${i+1}</b><span>Not assigned yet</span></span><button type="button" class="wv-start" data-wv-assign="${thisMon}">Assign</button></div>`
+    : `<div class="wv-row unset"><span class="wv-tick"></span><span class="wv-txt"><b>Session ${i+1}</b><span>Not set by your coach yet</span></span><span class="wv-when">Any day<br>this week</span></div>`;
+  if(!target) list=cvCoach?`<div class="wv-none">Nothing assigned this week yet. <button type="button" class="wv-start" data-wv-assign="${thisMon}">Assign</button></div>`:`<div class="wv-none">Nothing assigned this week yet.</div>`;
+  if(cvCoach){   /* JY: the coach's two weekly jobs for this trainee, right on the week */
+    const g=goalForWeek(thisMon); let callIso=null; for(let i=0;i<7;i++){ const d=addDaysISO(thisMon,i); if(coachingDaysByDate[d]){ callIso=d; break; } }
+    const nextMonD=new Date(thisMon+"T00:00:00"); nextMonD.setDate(nextMonD.getDate()+7); const nextMon=weekStartISO(nextMonD);
+    list+=`<div class="wv-coach">
+      <button type="button" class="wv-cj${g&&!g.carried?" ok":""}" data-wv-macro="${thisMon}"><span>Calorie goal</span><b>${g?escapeHtml(fmtGoal(g))+(g.carried?" (carried)":""):"Set this week's"}</b></button>
+      <button type="button" class="wv-cj${callIso?" ok":""}" data-wv-call="1"><span>Call this week</span><b>${callIso?escapeHtml(fmtDay(callIso)):"Arrange it"}</b></button>
+      ${target>0&&done>=target?`<button type="button" class="wv-start primary" data-wv-assign="${nextMon}">Assign next week</button>`:""}</div>`;
+  }
   card.innerHTML=`<div class="wv-top"><div><div class="eyebrow">This week</div><div class="wv-range">${wvRange(thisMon)}</div>
       <div class="wv-sub">${paused?"On a break - this week doesn't count":(target&&done>=target?"All done this week ✓":"")}</div></div>
       <div class="wv-big">${wvRing(done,target,74)}<span><b>${done} / ${target}</b>workouts</span></div></div>${list}`;
   card.querySelectorAll("[data-wv-start]").forEach(b=>b.addEventListener("click",e=>{ e.stopPropagation(); startSession(rows[+b.dataset.wvStart]); }));
+  card.querySelectorAll("[data-wv-assign]").forEach(b=>b.addEventListener("click",e=>{ e.stopPropagation(); assignWorkoutFlow(b.dataset.wvAssign); }));   /* JY */
+  card.querySelectorAll("[data-wv-macro]").forEach(b=>b.addEventListener("click",e=>{ e.stopPropagation(); openMacroGoalSheet(b.dataset.wvMacro); }));
+  card.querySelectorAll("[data-wv-call]").forEach(b=>b.addEventListener("click",e=>{ e.stopPropagation(); const c=document.getElementById("eng-calls"); if(c){ scrollInto(c,"center"); c.classList.add("jx-flash"); setTimeout(()=>c.classList.remove("jx-flash"),2200); } }));
   card.querySelectorAll(".wv-row.done").forEach(r=>r.addEventListener("click",()=>{ const a=rows[+r.dataset.wvI]; if(a) engDayAction(a,false); }));
   wrap.appendChild(card);
   /* one line per week, tap to see its sessions */
@@ -11375,10 +11398,18 @@ function monthViewEl(){
       let right;
       if(d) right=a.status==="reviewed"?`<span class="mv-done">Reviewed ›</span>`:`<span class="mv-wait">Awaiting review ›</span>`;
       else if(past) right=`<span class="mv-miss">Not done</span>`;
+      else if(cvCoach) right=`<span class="mv-wait">Assigned</span>`;   /* JY */
       else { right=`<button type="button" class="mv-start${firstOpen?" primary":""}" data-mv-start="${i}">Start</button>`; firstOpen=false; }
       rows+=`<div class="wv-row${d?" done":""}${d&&a.status!=="reviewed"?" waiting":""}" data-mv-i="${i}"><span class="wv-tick">${d?"✓":""}</span><span class="wv-txt"><b>${escapeHtml(wvName(a))}</b><span>${d?(a.due_date?escapeHtml(fmtDay(a.due_date)):"Done"):(past?"Not done that week":"Any day this week")}</span></span>${right}</div>`; });
     panel.innerHTML=`<div class="mv-ph"><div><div class="wv-range">${escapeHtml(range)}</div><div class="wv-sub">${rs.length?`${rs.length} workout${rs.length===1?"":"s"} this week`:"Nothing assigned this week"}</div></div><div class="mv-pr">${rs.length?wvRing(dn,rs.length,44):""}<span>${rs.length?`${dn}/${rs.length}`:""}</span></div></div>${rows}`;
     panel.querySelectorAll("[data-mv-start]").forEach(b=>b.addEventListener("click",ev=>{ ev.stopPropagation(); startSession(rs[+b.dataset.mvStart]); }));
+    if(cvCoach&&!past){   /* JY: the coach plans the selected week from here */
+      const g=goalForWeek(mon); const bar=document.createElement("div"); bar.className="wv-coach";
+      bar.innerHTML=`<button type="button" class="wv-start" data-mv-assign="1">Assign</button><button type="button" class="wv-cj${g&&!g.carried?" ok":""}" data-mv-macro="1"><span>Calorie goal</span><b>${g?escapeHtml(fmtGoal(g)):"Set it"}</b></button>`;
+      panel.appendChild(bar);
+      bar.querySelector("[data-mv-assign]").addEventListener("click",()=>assignWorkoutFlow(mon));
+      bar.querySelector("[data-mv-macro]").addEventListener("click",()=>openMacroGoalSheet(mon));
+    }
     panel.querySelectorAll(".wv-row.done").forEach(r=>r.addEventListener("click",()=>{ const a=rs[+r.dataset.mvI]; if(a) engDayAction(a,false); }));
   };
   wrap.querySelectorAll("[data-mv-week]").forEach(b=>b.addEventListener("click",()=>{ mvSelWeek=b.dataset.mvWeek; wrap.querySelectorAll(".mv-week").forEach(x=>x.classList.toggle("sel",x===b)); paintPanel(); }));
@@ -11837,6 +11868,21 @@ async function renderEngagement(skipFetch){
       <div class="leg-item"><span class="leg-sw" style="background:var(--panel)"></span>Tap any day to log macros</div>`;
   legend.innerHTML=`<details><summary>Legend - what the colours and icons mean</summary><div style="margin-top:8px">${legend.innerHTML}</div></details>`;   // CR-6: collapsed by default
   body.appendChild(legend);
+  /* JY (owner 2026-12-11): the coach's view of one trainee - the old grid becomes the Month view's hidden backing (other code reads
+     it), with the Weeks / Month switch above; the old "This week" card goes (the Weeks view has the same numbers + Assign). */
+  cvCoach=false;
+  if(iAmCoach && !traineeMerged && WEEK_MODEL){ try{
+    cvCoach=true;
+    const box=document.createElement("div"); box.className="coach-cal";
+    const monthEl=document.createElement("div"); monthEl.className="cal-month-view";
+    const oldGrid=document.createElement("div"); oldGrid.className="cal-old"; oldGrid.style.display="none";
+    body.insertBefore(box, head);
+    [head,dow,grid,legend].forEach(n=>{ if(n&&n.parentNode) oldGrid.appendChild(n); });
+    monthEl.appendChild(monthViewEl()); monthEl.appendChild(oldGrid);
+    const weeksEl=weeksViewEl();
+    box.appendChild(calViewSwitch(weeksEl,monthEl)); box.appendChild(weeksEl); box.appendChild(monthEl);
+    const wc=body.querySelector("#wk-card"); if(wc) wc.style.display="none";
+  }catch(e){ console.warn("coach calendar (JY) - old grid kept",e); cvCoach=false; } }
 
   // dashboard (both roles): macros stacked bars + weight line + check-in timelapse
   renderDashboard(body, iAmCoach);
@@ -11950,7 +11996,7 @@ async function renderEngagement(skipFetch){
   body.appendChild(fabRow);
   if(traineeMerged) trainingControlPanel(body);   /* GK: the trainee's tab becomes a control panel */
   try{ const c=window.__ftCenterOn; if(c&&currentEng&&c.eng===currentEng.id&&Date.now()-c.t<60000){   /* JX: from a coach Home task */
-    const tgt=()=>c.what==="calls"?document.getElementById("eng-calls"):(document.querySelector(`.cal-week[data-week="${weekStartISO(new Date())}"] .wk-nutri`)||document.querySelector(".wk-nutri.tap"));
+    const tgt=()=>c.what==="calls"?document.getElementById("eng-calls"):(document.querySelector("[data-wv-macro]")||document.querySelector(`.cal-week[data-week="${weekStartISO(new Date())}"] .wk-nutri`)||document.querySelector(".wk-nutri.tap"));   /* JY: the Weeks view's calorie-goal button first */
     let tries=0; const tick=()=>{ const t=tgt(); if(t&&t.offsetParent){ window.__ftCenterOn=null; scrollInto(t,"center"); t.classList.add("jx-flash"); setTimeout(()=>t.classList.remove("jx-flash"),2200); } else if(++tries<12) setTimeout(tick,250); };
     setTimeout(tick,200); } }catch(e){}
  }catch(err){

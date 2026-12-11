@@ -46,7 +46,8 @@ the list below are done, superseded, or parked (bottom).
 **BH** marketplace polish feedback · **CN** remaining test-day findings.
 **After EG (C):** ~~**EK**~~ coach-ends-goal part 1 built 2026-11-02 (credit at checkout = **FC**, before go-live) · ~~**EL**~~ fast-review mark + 7-day release built 2026-11-02.
 **SECURITY (review 2026-11-10) - status 2026-11-11:** ~~GD~~ (lock + backstop) ~~GE~~ (all three webhook functions protected; the old unprotected `push-send` copy `smooth-service` found and deleted) ~~GF~~ ~~GG~~ ~~GH~~ - all built, all SQL run. **Left before live keys (DW): the owner tests GD-T1, GF-T2..T4, GG-T1..T6, GH-T2..T5.** Then GI hardening (~~GI-1 policies~~ run 2026-11-11, GI-2 Stripe events (built 2026-11-11: SQL given, webhook to redeploy, 4 events to add in Stripe), GI-3 library pin (built 2026-11-11) + CSP (next, behind a test switch), GI-4 Edge Function errors / origin), GJ code health.
-**JX (2026-12-11, owner): coach points are claimed (Claim +N on Home), Calls / Calories tasks open trainees alphabetically and centre on the calls / nutrition goal - BUILT (SQL applied); modern calendar for coaches - question to owner.**
+**JY (2026-12-11, owner): the coach sees a trainee with the modern Weeks / Month calendar - Assign, calorie goal and call on the week - BUILT.**
+**JX (2026-12-11, owner): coach points are claimed (Claim +N on Home), Calls / Calories tasks open trainees alphabetically and centre on the calls / nutrition goal - BUILT (SQL applied); modern calendar for coaches -> JY.**
 **JW (2026-12-11, owner): a countered offer is locked for the trainee until the coach answers; Accept / Decline / Propose a change re-check the offer first - BUILT (SQL applied).**
 **JV (2026-12-11, owner): the coach answers a counter offer on the goal's card in Open goals, not in Your sent offers - BUILT.**
 **JU (2026-12-11, finding): a week with more sessions than agreed could be charged above its weekly price (EUR 10.50 on EUR 9) - FIXED (SQL applied).**
@@ -2042,6 +2043,12 @@ updated. No SQL. Process: the anchor counter caught a miscount (7 edits, not 8) 
 duplicates (two wiring copies) and reverted before anything was written.
 
 ---
+## JY. Modern calendar on the coach's view of a trainee - BUILT (personal account)
+
+**Owner 2026-12-11 (answer to the JX question): "Build it for coaches".**
+**Built:** on the coach's page for one trainee, the old month grid becomes the hidden backing of the Month view (other code still reads it) and the same **Weeks / Month** switch as the trainee's own tab sits above (`cvCoach` flag, set only for that view). **Weeks:** this week's sessions with a ring; assigned-but-not-done rows say "Assigned · any day" (no Start); every empty slot has a gold **Assign** (`assignWorkoutFlow`); under the week two coach jobs - **Calorie goal** (shows the goal or "Set this week's", opens `openMacroGoalSheet`) and **Call this week** (shows the call day or "Arrange it", centres on the Calls card); when the week is complete, **Assign next week**. **Month:** tapping a week shows its sessions ("Assigned" instead of Start) plus Assign and Calorie goal for the current and future weeks. The old "This week" card is hidden in this view (the Weeks view has the same numbers and the Assign button). JX's centre-on for the calorie task now lands on the Weeks view's Calorie goal button. If the new view fails to draw, the old grid stays (logged to the console). Preview docs/brand/journey/coach-calendar-preview.png (sample data); not tested on a phone (JY-T1).
+**Not done:** the "Upcoming" week lines in the Weeks view have no Assign button yet (use Month or the week's slot).
+
 ## JX. Coach points claimed; Calls / Calories tasks land on the right trainee - BUILT (personal account, SQL applied via MCP)
 
 **Owner 18:28:** "The coach's tasks do not have a claim button, they get auto-claimed. The 'arrange weekly calls' task on coach home redirects to the old calendar. It should redirect alphabetically to the first trainee's (with unassigned weekly call) calendar (the modern one) and center on the calls. Same logic for the set this week's calorie goals home task."
