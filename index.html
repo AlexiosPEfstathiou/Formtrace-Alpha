@@ -6796,9 +6796,16 @@ let STRIPE_LIVE=false;   /* Item DU: set from platform_rates.payments_via_stripe
 try{ const q=new URLSearchParams(location.search); if(q.get("stripetest")==="1") localStorage.setItem("ft-stripe-test","1"); if(q.get("stripetest")==="0") localStorage.removeItem("ft-stripe-test"); }catch(e){}
 const STRIPE_TEST=(()=>{ try{ return localStorage.getItem("ft-stripe-test")==="1"; }catch(e){ return false; } })();
 const PILOT_REFUND_REASONS=["coach_unresponsive","quality"];   // provisional pilot rule: the coach refunds unused full weeks only when the coach failed to deliver
+/* GJ part 2 (2026-12-11): Supabase reads do not throw - they return { error }. Next to money a silent failure showed an empty
+   history or a zero balance as if it were true; these reads now report to Review -> Client errors and the console. */
+function payRes(where,res){
+  const err=res&&res.error; if(err){ const m=`${where}: ${err.message||err}`; console.warn("payments read failed",m); try{ reportError("payments",m); }catch(x){} }
+  return res&&res.data;
+}
+function payCatch(where,x){ const m=`${where}: ${(x&&x.message)||x}`; console.warn("payments read failed",m); try{ reportError("payments",m); }catch(y){} }
 async function paymentState(eng,offer){
-  let e=eng; try{ const { data }=await store._sb.from("engagements").select("*").eq("id",eng.id).maybeSingle(); if(data) e=data; }catch(x){}
-  let o=offer||null; if(!o&&e&&e.offer_id){ try{ const { data }=await store._sb.from("offers").select("*").eq("id",e.offer_id).maybeSingle(); o=data; }catch(x){} }
+  let e=eng; try{ const data=payRes("paymentState engagement",await store._sb.from("engagements").select("*").eq("id",eng.id).maybeSingle()); if(data) e=data; }catch(x){ payCatch("paymentState engagement",x); }
+  let o=offer||null; if(!o&&e&&e.offer_id){ try{ o=payRes("paymentState offer",await store._sb.from("offers").select("*").eq("id",e.offer_id).maybeSingle()); }catch(x){ payCatch("paymentState offer",x); } }
   if(!e||!e.id) return null;
   const cur=(((o&&o.price_text)||"").match(/^[^\d\s]+/)||["€"])[0];
   const weekly=o&&o.rate_per_workout_cents!=null?o.rate_per_workout_cents/100:null, weeks=(o&&o.length_weeks)||null;
@@ -6964,7 +6971,7 @@ async function renderHomePayments(el){
   if(!el||!ME) return; el.style.display="none"; el.innerHTML="";
   try{
     const coach=roleOf()==="coach"; const col=coach?"coach_id":"trainee_id";
-    const { data }=await store._sb.from("engagements").select("*").eq(col,ME.id).in("status",["active","ended"]).limit(30);
+    const data=payRes("home payments",await store._sb.from("engagements").select("*").eq(col,ME.id).in("status",["active","ended"]).limit(30));
     const todo=[];
     for(const e of (data||[])){
       if(e.status==="active"){ if(!coach&&!e.paid_at&&!e.received_at&&!e.deposit_at) todo.push([e,"pay"]); if(coach&&e.paid_at&&!e.received_at) todo.push([e,"confirm"]); }
@@ -16609,9 +16616,9 @@ async function renderProfile(){
     const [r1,r2]=await Promise.all([
       store._sb.from("trainee_credits").select("id,ref,amount_cents,currency,note,created_at,source_engagement,used_engagement").eq("trainee_id",ME.id).order("created_at",{ascending:false}),
       store._sb.from("engagements").select("id,goal_title").eq("trainee_id",ME.id)]);
-    const crs=r1.data||[], goals={}; for(const g of (r2.data||[])) goals[g.id]=g.goal_title;
+    const crs=payRes("ledger credits",r1)||[], goals={}; for(const g of (payRes("ledger goals",r2)||[])) goals[g.id]=g.goal_title;
     let rfs=[]; const ids=Object.keys(goals);
-    if(ids.length){ try{ const { data }=await store._sb.from("payment_refunds").select("id,ref,engagement_id,amount_cents,currency,status,created_at").in("engagement_id",ids).neq("status","cancelled").gt("amount_cents",0); rfs=data||[]; }catch(e){} }
+    if(ids.length){ try{ rfs=payRes("ledger refunds",await store._sb.from("payment_refunds").select("id,ref,engagement_id,amount_cents,currency,status,created_at").in("engagement_id",ids).neq("status","cancelled").gt("amount_cents",0))||[]; }catch(e){ payCatch("ledger refunds",e); } }
     window.__ftLedger={ credits:crs, refunds:rfs, goals };
     const bal={}; crs.forEach(x=>{ bal[x.currency]=(bal[x.currency]||0)+Number(x.amount_cents||0); });
     const sym=x=>x==="eur"?"\u20AC":x==="gbp"?"\u00A3":String(x||"").toUpperCase()+" ";
