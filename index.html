@@ -2230,6 +2230,10 @@ html[data-theme="light"] .wc-d.ok span,html[data-theme="light"] .wc-d.miss span,
   #confirm-box.danger .cf-ic{color:var(--red);}
   #confirm-box h3{font-family:Montserrat,Inter,sans-serif;font-size:20px;font-weight:800;margin:0 0 10px;}
   #confirm-box p{font-size:14px;color:var(--ink);opacity:.86;line-height:1.5;margin:0 0 18px;}
+  /* JX: coach points to claim + centre-on flash */
+  .ch-earn{margin:6px 0 10px;padding:10px 12px;border:1px solid rgba(232,185,35,.45);border-radius:14px;background:rgba(232,185,35,.06)}
+  .ch-earn-h{font-size:12px;font-weight:700;color:#E8B923;margin-bottom:4px}.ch-earn-r{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0;font-size:13.5px}.ch-earn-r i{font-style:normal;color:var(--muted)}
+  .jx-flash{box-shadow:0 0 0 2px #E8B923,0 0 24px rgba(232,185,35,.45)!important;border-radius:14px;transition:box-shadow .3s}
   /* JV: coach answers a counter on the goal card */
   .goal-bar.is-counter{border-color:#E8B923!important;box-shadow:0 0 22px rgba(232,185,35,.25)}
   .cc-panel{margin-top:14px;border:1.5px solid #E8B923;border-radius:20px;padding:14px;box-shadow:0 0 18px rgba(232,185,35,.18);background:var(--panel)}
@@ -5872,12 +5876,13 @@ async function renderCoachChecklist(el){
   el.style.display="";
   mountQuestFlip(el, all, todayISO());   /* HK */
   el.classList.add("ch-needs");   /* IZ */
-  showNewCoachPoints(el);   /* HK */
+  coachClaimRows(el);   /* JX: points are claimed (was showNewCoachPoints: pops for points already paid) */
   el.querySelectorAll("[data-cgo]").forEach(b=>b.addEventListener("click",async()=>{ const tg=b.getAttribute("data-ctgt");
     if(tg){ b.disabled=true; b.style.opacity=".55"; try{ const cached=window.__ftCoachTargets&&Date.now()-window.__ftCoachTargets.t<120000?window.__ftCoachTargets.d:null;   /* latency: no round trip on a tap */
       let data=cached; if(!data){ const res=await store._sb.rpc("coach_todo_targets"); if(res.error) throw res.error; data=res.data; window.__ftCoachTargets={t:Date.now(),d:data}; }
       window.__ftCoachTargets=null;   /* the coach is about to change something - fetch afresh next time Home draws */
-      const ids=(data&&data[tg])||[]; if(ids.length){ if(tg==="calls"){ window.__ftCallGuide={eng:ids[0],t:Date.now()}; window.__ftCallGuideScrolled=false; toast("Pick a day this week for the call",2600); } openEngagement(ids[0]); return; } toast("All done ✓",1600); renderCoachChecklist(el); return; }catch(x){ console.warn("checklist target (run migrations_coach_checklist_targets.sql)",x&&x.message); b.disabled=false; b.style.opacity=""; } }
+      const ids=(data&&data[tg])||[]; if(ids.length){ if(tg==="calls"||tg==="macros") window.__ftCenterOn={eng:ids[0],what:tg,t:Date.now()};   /* JX: alphabetical (server), then centre on the calls card / this week's nutrition goal */
+        if(tg==="calls"){ window.__ftCallGuide={eng:ids[0],t:Date.now()}; window.__ftCallGuideScrolled=false; toast("Pick a day this week for the call",2600); } openEngagement(ids[0]); return; } toast("All done ✓",1600); renderCoachChecklist(el); return; }catch(x){ console.warn("checklist target (run migrations_coach_checklist_targets.sql)",x&&x.message); b.disabled=false; b.style.opacity=""; } }
     go(b.getAttribute("data-cgo")); }));   /* owner 2026-11-02: review / assign / calls / macros open the first trainee who still needs it */
   const hb=document.querySelector('#app-tabbar [data-go="home"]'); if(hb){ refreshTabBadges(); }
   if(all){ const ck=`ft-dcdone-coach-${ME.id}-${todayISO()}`; let seen=false; try{ seen=localStorage.getItem(ck)==="1"; }catch(e){} if(!seen){ try{ localStorage.setItem(ck,"1"); }catch(e){} playDayComplete(); } }
@@ -6224,6 +6229,25 @@ function mountQuestFlip(el, allDone, iso, claimKey){
   }catch(e){ console.warn("quest flip (HK)",e&&e.message); }
 }
 /* HK: coaches earn points for actions taken anywhere in the app; Home shows a pop for each new one since last look */
+/* JX (owner 2026-12-11): coach points are claimed, never auto-paid (rule IB). The coach's actions record an earned reward
+   (points_pending); the Needs you card lists them by kind with a gold "Claim +N"; tapping pays it (claim_pending_points). */
+async function coachClaimRows(el){
+  try{
+    if(!ME||roleOf()!=="coach"||!el) return;
+    const { data, error }=await store._sb.rpc("my_pending_points"); if(error) throw error;
+    const host=el.querySelector(".qf-front")||el; host.querySelectorAll(".ch-earn").forEach(x=>x.remove());
+    const rows=(data||[]).filter(r=>Number(r.points)>0); if(!rows.length) return;
+    const box=document.createElement("div"); box.className="ch-earn";
+    box.innerHTML=`<div class="ch-earn-h">Points to claim</div>`+rows.map((r,i)=>`<div class="ch-earn-r"><span>${escapeHtml(r.reason)}${Number(r.n)>1?` <i>×${Number(r.n)}</i>`:""}</span><span class="dc-pts dc-claim" role="button" tabindex="0" data-earn="${i}">Claim +${Number(r.points)}</span></div>`).join("");
+    const head=host.firstElementChild; if(head&&head.nextSibling) host.insertBefore(box,head.nextSibling); else host.appendChild(box);
+    box.querySelectorAll("[data-earn]").forEach(b=>{ const r=rows[+b.dataset.earn];
+      const claim=async ev=>{ ev.stopPropagation(); ev.preventDefault(); if(b.dataset.busy) return; b.dataset.busy="1"; b.classList.add("dc-busy");
+        try{ const { data:res, error:er }=await store._sb.rpc("claim_pending_points",{p_reason:r.reason}); if(er) throw er;
+          claimBurst(b,Number((res&&res.points)||r.points),()=>{ const row=b.closest(".ch-earn-r"); if(row) row.remove(); if(!box.querySelector(".ch-earn-r")) box.remove(); });
+        }catch(e){ console.warn("claim points (JX)",e&&e.message); b.classList.remove("dc-busy"); delete b.dataset.busy; toast("Couldn't claim - try again",2200); } };
+      b.addEventListener("click",claim); b.addEventListener("keydown",ev=>{ if(ev.key==="Enter"||ev.key===" ") claim(ev); }); });
+  }catch(e){ console.warn("coach claims (run migrations_coach_points_claimed.sql)",e&&e.message); }
+}
 async function showNewCoachPoints(anchor){
   try{
     if(!ME||roleOf()!=="coach") return;
@@ -11826,7 +11850,7 @@ async function renderEngagement(skipFetch){
      to the single view meant a trainee never saw it. Merged: one card per
      active coach, names fetched in one batched query. */
   if(!traineeMerged && currentEng && currentEng.status==="active"){
-    const callWrap=document.createElement("div");callWrap.style.cssText="margin-top:18px";
+    const callWrap=document.createElement("div");callWrap.style.cssText="margin-top:18px"; callWrap.id="eng-calls";   /* JX */
     body.appendChild(callWrap);
     renderCallScheduling(callWrap);
   }else if(traineeMerged){
@@ -11925,6 +11949,10 @@ async function renderEngagement(skipFetch){
   fabRow.style.padding="0"; fabRow.style.marginTop="22px";
   body.appendChild(fabRow);
   if(traineeMerged) trainingControlPanel(body);   /* GK: the trainee's tab becomes a control panel */
+  try{ const c=window.__ftCenterOn; if(c&&currentEng&&c.eng===currentEng.id&&Date.now()-c.t<60000){   /* JX: from a coach Home task */
+    const tgt=()=>c.what==="calls"?document.getElementById("eng-calls"):(document.querySelector(`.cal-week[data-week="${weekStartISO(new Date())}"] .wk-nutri`)||document.querySelector(".wk-nutri.tap"));
+    let tries=0; const tick=()=>{ const t=tgt(); if(t&&t.offsetParent){ window.__ftCenterOn=null; scrollInto(t,"center"); t.classList.add("jx-flash"); setTimeout(()=>t.classList.remove("jx-flash"),2200); } else if(++tries<12) setTimeout(tick,250); };
+    setTimeout(tick,200); } }catch(e){}
  }catch(err){
   console.error("renderEngagement failed",err);
   { const g=$("#eng-fab-row"), b=$("#engagement-body"); if(g && b && g.parentElement===b) $("#s-engagement").appendChild(g); }   // same fab-row rescue: an error render must not eat the row and poison the next one
