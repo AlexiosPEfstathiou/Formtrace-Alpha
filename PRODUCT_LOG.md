@@ -66,7 +66,7 @@ the list below are done, superseded, or parked (bottom).
 **JC (2026-11-28, owner): coach Payments redesign - next payment run (amount, date, why, by trainee) - BUILT.**
 **JB (2026-11-27, owner): coach Library -> Workouts redesign (compact rows, filters, sort, assigned trainees, unused -> delete) - BUILT.**
 **JA (2026-11-27, owner): coach Library redesign - concept B approved (body map + sections by muscle group); built (body map, sections, missing-video filter, several muscle groups per exercise).**
-**IZ (2026-11-27, owner): coach homepage redesign - OpenArt concept approved (Needs you / Your trainees / Activity); built (Needs you, trainee cards, Activity, gold call card) - IN PROGRESS: inline call Accept not built.**
+**IZ (2026-11-27, owner): coach homepage redesign - OpenArt concept approved (Needs you / Your trainees / Activity); built (Needs you, trainee cards, Activity, gold call card, inline call Accept 2026-12-11) - BUILT.**
 **IY (2026-11-27, owner): app review notes, day 1 - 12 fixes (daily-task sheets, card height, quest links, calendar session detail, weight calendar, coach photo) + 3 OpenArt asks - IN PROGRESS: 1-4, 7, 8 and the quest pop built; 5-6 and Post a goal wait for screenshots.**
 **IB (2026-11-23/26, owner): daily tasks - gold Claim +N buttons, points never auto-paid - BUILT.**
 **IR (2026-11-26, owner): Landing = A on phones / C on desktop, real logo, video slots - BUILT.**
@@ -2164,7 +2164,9 @@ Requested a colour-coded body map (front + back, each of the app's 11 body group
 
 ---
 
-## IZ. Coach homepage redesign - IN PROGRESS (personal account)
+## IZ. Coach homepage redesign - BUILT (personal account)
+
+**2026-12-11 16:40 - last piece built:** the Home call card answers a call proposal in place - each proposal row has a gold **Accept** (`respond_to_call_proposal` accept, same as the goal's call card; the card redraws and the Needs-you targets cache is cleared) and an outline **Suggest a time** (opens the goal's call card, as the whole row did before). Works for coach and trainee Homes (same card). Static render checked; not tested on a phone (IZ-T1).
 
 **Owner 2026-11-27 17:04** (screenshots of the current coach Home): ask OpenArt to redesign the coach homepage. It is detail-focused: every pending task shows so nothing is missed, plus a summary of the coach's trainees, each a shortcut to that trainee.
 One sample (Nano Banana Pro 2K, ~36 credits), style refs = trainee Home concept + workout B1 sheet. **Owner 17:06: approved** (docs/brand/home/coach-home-concept.png). Layout: greeting "Welcome back, Coach Harvey" + one-line summary of today's counts; **Needs you** card (gold border) - one row per pending task with icon tile, title, detail, count chip / inline actions (call proposal: Accept / Suggest a time), Today | This week toggle, done tasks collapsed into one line with ticks; **Your trainees** - horizontal cards (initials, name, goal + week n of N, progress bar, streak / sessions this week / kcal avg, gold pill for what waits from them), "See all trainees"; **Activity** - compact timeline with line icons; coach tab bar unchanged.

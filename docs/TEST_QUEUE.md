@@ -180,3 +180,4 @@ Front camera, filming yourself, on your Android phone. Then once with the back c
 ## Home and offers (2026-12-11, personal account)
 - [ ] **JS-T1** Claim a daily task (and the +10 day bonus) on the phone, then open Home on the computer (or another browser): those tasks show "✓ +N", no Claim button, the bonus is not offered again.
 - [ ] **JT-T1** On an offer, Propose a change: type 2.6667 in "per session" (3 sessions) - the week shows EUR 8; add a session - the week shows EUR 10.67 and the box still reads 2.6667; send it and check the coach sees EUR 8 / week (or 10.67).
+- [ ] **IZ-T1** Propose a call from the trainee account; on the coach Home the call card shows Accept and Suggest a time - Accept confirms the call (card updates, trainee notified); Suggest a time opens that goal's call card.

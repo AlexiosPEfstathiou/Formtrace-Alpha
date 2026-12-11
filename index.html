@@ -1069,6 +1069,11 @@ html[data-theme="light"] .wc-d.ok span,html[data-theme="light"] .wc-d.miss span,
   .home-call .rv-title{color:var(--ink);font-weight:800;display:flex;align-items:center;gap:8px}.home-call .rv-title svg{width:20px;height:20px;color:#E8B923;flex:0 0 20px}
   .home-call .rv-chip{background:rgba(232,185,35,.08);border-color:rgba(232,185,35,.45);}
   .home-call .rv-chip .rv-ic{font-size:20px;color:#E8B923;display:inline-flex}.home-call .rv-chip .rv-ic svg{width:22px;height:22px}
+  .home-call .hc-prop{flex-wrap:wrap;cursor:default}.hc-acts{display:flex;gap:8px;flex:1 0 100%;margin-top:10px}
+  .hc-acts button{flex:1;height:40px;border-radius:999px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+  .hc-acc{border:0;background:#E8B923;color:#0B0E11;box-shadow:0 0 14px rgba(232,185,35,.35)}.hc-sug{background:none;border:1.5px solid #E8B923;color:#E8B923}
+  .hc-acts button:disabled{opacity:.55}
+  html[data-theme="light"] .hc-acc{background:#B8960A;color:#fff}html[data-theme="light"] .hc-sug{border-color:#B8960A;color:#B8960A}
   .home-reviews .rv-title{font-size:12.5px;font-weight:700;color:var(--lime);margin-bottom:9px;}
   .home-reviews .rv-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:2px;}
   .rv-chip{display:flex;align-items:center;gap:10px;flex-shrink:0;background:var(--accent-surface);border:1px solid var(--accent-border);border-radius:13px;padding:10px 14px 10px 11px;cursor:pointer;text-align:left;}
@@ -7474,10 +7479,12 @@ async function renderHomeCallProposal(el){
   const chips=mine.map(p=>{
     const eng=engById[p.engagement_id];
     const otherName=eng?(eng.coach_id===ME.id?"your trainee":"your coach"):"someone";
-    return `<button class="rv-chip" data-callprop-eng="${p.engagement_id}">
+    /* IZ (owner 2026-11-27, concept): answer a call proposal right here - Accept, or Suggest a time (opens the goal's call card) */
+    return `<div class="rv-chip hc-prop">
         <span class="rv-ic">${chIc("call")}</span>
         <span class="rv-tx"><b>${p.recur_every_days?"Recurring call":"Call"} proposed by ${otherName}</b><span>${escapeHtml(fmtDay(callLocal(p).date))} · ${callTimeRange(p)}${p.recur_every_days?` · ${recurLabel(p.recur_every_days)}`:""}</span></span>
-      </button>`;
+        <span class="hc-acts"><button type="button" class="hc-acc" data-callacc="${p.id}" data-recur="${p.recur_every_days?1:""}">Accept</button><button type="button" class="hc-sug" data-callprop-eng="${p.engagement_id}">Suggest a time</button></span>
+      </div>`;
   }).join("");
   const todayChips=todayCalls.map(p=>{ const eng=engById[p.engagement_id]; const who=eng?(eng.coach_id===ME.id?"your trainee":"your coach"):"someone";
     return `<a class="rv-chip" style="text-decoration:none" ${p.meeting_url?`href="${escapeHtml(p.meeting_url)}" target="_blank" rel="noopener"`:`data-callprop-eng="${p.engagement_id}"`}>
@@ -7488,6 +7495,10 @@ async function renderHomeCallProposal(el){
   el.querySelectorAll("[data-callprop-eng]").forEach(b=>b.addEventListener("click",()=>{
     openEngagement(b.getAttribute("data-callprop-eng"));
   }));
+  el.querySelectorAll("[data-callacc]").forEach(b=>b.addEventListener("click",async ev=>{ ev.stopPropagation(); if(b.disabled) return; b.disabled=true;   /* IZ */
+    try{ const { error } = await store._sb.rpc("respond_to_call_proposal",{p_proposal_id:b.getAttribute("data-callacc"),p_action:"accept"}); if(error) throw error;
+      toast(b.dataset.recur?"Recurring call confirmed ✓":"Call confirmed ✓",2200); window.__ftCoachTargets=null; renderHomeCallProposal(el); }
+    catch(err){ console.error("accept call (home)",err); toast(err.message||"Couldn't accept",4000); b.disabled=false; } }));
 }
 /* Coach homepage: 24h advance warning that a review window is about to
    close. Deliberately loud — the deadline itself has no grace, so this is

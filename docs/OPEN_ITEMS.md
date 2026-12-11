@@ -7,7 +7,6 @@ Only items not yet done. (O) = owner, (C) = Claude. Codes link to `## XX.` secti
 |---|---|---|
 | **IY** 5-6 | Calendar session detail and replay redesigns | Owner screenshots |
 | **JG** | Measurements tile reported "below Personal bests" (order unchanged since 25 Nov) | Owner screenshot |
-| **IZ** | Coach Home: inline Accept on the call card | (C) build |
 | **IA** phases 2-3 | Trainee Home bento layout; "Needs you" list (phase 1 built) | (C) build / owner go |
 | **JQ** copy | "10-20 % off" counter tip is a placeholder, not data | Owner confirm or change |
 | Admin **Review** tab icon | Still the ★ glyph | Owner: OpenArt or not |
@@ -35,7 +34,7 @@ Only items not yet done. (O) = owner, (C) = Claude. Codes link to `## XX.` secti
 **DK** pilot price and terms with coaches · **BU / DF** walk the test day · coach invitations + Founding grant SQL · **BP** seed trainee goals (remove the 12 demo goals from **HW** first) · **BL** first real transaction · **CB** launch timeline after the pilot.
 
 ## 4. Owner tests waiting
-`docs/TEST_QUEUE.md`: **128 unticked lines** (security ones first, then GC pull-to-refresh, HA-HZ, IB-JR features). Added 2026-12-11: JS-T1 (claims on a second device), JT-T1 (exact per-session price). Not yet queued: JN-JR (offer view, Library icon, confirm, counter offer, decline with reason).
+`docs/TEST_QUEUE.md`: **128 unticked lines** (security ones first, then GC pull-to-refresh, HA-HZ, IB-JR features). Added 2026-12-11: IZ-T1 (inline call Accept), JS-T1 (claims on a second device), JT-T1 (exact per-session price). Not yet queued: JN-JR (offer view, Library icon, confirm, counter offer, decline with reason).
 SQL journal: 2 read-only checks still `given` (GE refund status, GI-2 test alert).
 
 ## 5. Logged, not started
