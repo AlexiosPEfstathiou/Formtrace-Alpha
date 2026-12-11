@@ -8,9 +8,7 @@ Only items not yet done. (O) = owner, (C) = Claude. Codes link to `## XX.` secti
 | **IY** 5-6 | Calendar session detail and replay redesigns | Owner screenshots |
 | **JG** | Measurements tile reported "below Personal bests" (order unchanged since 25 Nov) | Owner screenshot |
 | **IA** phases 2-3 | Trainee Home bento layout; "Needs you" list (phase 1 built) | (C) build / owner go |
-| **JQ** copy | "10-20 % off" counter tip is a placeholder, not data | Owner confirm or change |
-| Admin **Review** tab icon | Still the ★ glyph | Owner: OpenArt or not |
-| Older confirms | 🎯 / ↩ / 📝 emoji icons in some confirm dialogs | Owner: line icons? |
+| Older confirms | Line icons for 🎯 / ↩ / 📝 / ⭐ confirms - on the OpenArt shopping list (DESIGN_ASSETS) | Owner go to generate |
 | **FZ** | Sound effects are placeholders (designed files / L2 later) | Later |
 
 ## 2. Go-live path (in order)
