@@ -46,6 +46,7 @@ the list below are done, superseded, or parked (bottom).
 **BH** marketplace polish feedback · **CN** remaining test-day findings.
 **After EG (C):** ~~**EK**~~ coach-ends-goal part 1 built 2026-11-02 (credit at checkout = **FC**, before go-live) · ~~**EL**~~ fast-review mark + 7-day release built 2026-11-02.
 **SECURITY (review 2026-11-10) - status 2026-11-11:** ~~GD~~ (lock + backstop) ~~GE~~ (all three webhook functions protected; the old unprotected `push-send` copy `smooth-service` found and deleted) ~~GF~~ ~~GG~~ ~~GH~~ - all built, all SQL run. **Left before live keys (DW): the owner tests GD-T1, GF-T2..T4, GG-T1..T6, GH-T2..T5.** Then GI hardening (~~GI-1 policies~~ run 2026-11-11, GI-2 Stripe events (built 2026-11-11: SQL given, webhook to redeploy, 4 events to add in Stripe), GI-3 library pin (built 2026-11-11) + CSP (next, behind a test switch), GI-4 Edge Function errors / origin), GJ code health.
+**JV (2026-12-11, owner): the coach answers a counter offer on the goal's card in Open goals, not in Your sent offers - BUILT.**
 **JU (2026-12-11, finding): a week with more sessions than agreed could be charged above its weekly price (EUR 10.50 on EUR 9) - FIXED (SQL applied).**
 **JT (2026-12-11, owner): counter offer - type the exact price per session (e.g. EUR 2.6667), not limited to the slider steps - BUILT.**
 **JS (2026-12-11, owner): claimed points must be marked in the database, so a claim never shows again on another device or after signing in again - BUILT (SQL applied).**
@@ -2039,6 +2040,12 @@ updated. No SQL. Process: the anchor counter caught a miscount (7 edits, not 8) 
 duplicates (two wiring copies) and reverted before anything was written.
 
 ---
+## JV. Coach answers a counter on the goal card - BUILT (personal account)
+
+**Owner 17:46** (screenshots: the Your sent offers sheet with the counter box; the Open goals card): ask OpenArt to redesign counter offers to draw attention and show them in the Goal (Open goals) tab, not the sent-offers sheet. One sample from the owner's two screenshots (uploaded through the picker) + the approved dialog style; **owner 17:52: approved, get the SVGs** (docs/brand/journey/coach-counter-concept.png).
+**SVG:** the arrows-over-balance icon traced from the concept (docs/brand/icons/counter-scale.svg, no credits). The concept's own tab bar and stray labels ("Inter", "Montserrat") were not copied - the app's bar stays.
+**Built (`coachCounterPanel`):** the goal with a counter opens by itself in Open goals with a gold glow; on its card a gold-bordered panel: icon, "{first name} proposed a change", "{h} to respond" chip, "You offered" vs "{name} proposes" rows (Weeks, Sessions / week, Price / week - changed values in gold with ↓ / ↑), "Total X → Y" when it changes, the trainee's note if any, "After {h} your original terms stand and the trainee decides.", gold **Accept the change** and outline **Keep my terms**. Both open the on-theme confirm with an optional note back (replaces the browser `prompt`), then the same `respond_counter` rpc. The goal card no longer offers "Send an offer" while a counter waits. **Your sent offers** no longer lists counters on open goals (so its "n to answer" chip goes); a counter on a goal the coach hid still shows there. Preview docs/brand/journey/coach-counter-preview.png; not tested on a phone (JV-T1).
+
 ## JU. Weekly charge can exceed the weekly price - FIXED 2026-12-11 (found by the GJ money tests)
 
 **Found by** `supabase/tests/money_rules.sql` test 4. `recompute_cycle` caps the reviewed sessions at the agreed number, but adds the missed-session charge on top without a cap: EUR 9 / week, 3 agreed, 50 % for a missed session; a week holding 4 reviewed + 1 missed is charged 9.00 + 1.50 = **10.50**. The trainee's Payment details says the committed total "is the ceiling: you pay only for sessions actually reviewed".
