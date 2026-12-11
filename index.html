@@ -2230,6 +2230,24 @@ html[data-theme="light"] .wc-d.ok span,html[data-theme="light"] .wc-d.miss span,
   #confirm-box.danger .cf-ic{color:var(--red);}
   #confirm-box h3{font-family:Montserrat,Inter,sans-serif;font-size:20px;font-weight:800;margin:0 0 10px;}
   #confirm-box p{font-size:14px;color:var(--ink);opacity:.86;line-height:1.5;margin:0 0 18px;}
+  /* IA phase 2: Home bento */
+  .hb{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+  .hb-row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .hb-t{background:var(--panel);border:1px solid var(--line2);border-radius:18px;padding:12px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;display:flex;flex-direction:column;min-width:0;min-height:104px}
+  .hb-t:active{transform:scale(.98)}
+  .hb-h{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--ink)}.hb-h svg{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:#E8B923;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .hb-v{font-family:Montserrat,Inter,sans-serif;font-size:28px;font-weight:800;color:#E8B923;line-height:1.1;margin-top:8px;white-space:nowrap}.hb-v small{font-family:Inter,sans-serif;font-size:12px;font-weight:600;color:var(--ink)}.hb-v.sm{font-size:22px}
+  .hb-sub{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.35}.hb-sub.hb-2{display:flex;flex-direction:column;gap:0;margin-top:2px;font-size:10.5px}
+  .hb-row3+.hb-row3 .hb-v{font-size:23px}
+  .hb-bar{height:5px;border-radius:3px;background:var(--line2);margin-top:auto;overflow:hidden}.hb-bar i{display:block;height:100%;background:#E8B923;border-radius:3px}
+  .hb-spark{width:100%;height:30px;margin-top:4px}.hb-spark .l{fill:none;stroke:#E8B923;stroke-width:1.6}.hb-spark .f{fill:rgba(232,185,35,.12);stroke:none}
+  .hb-rv{cursor:default}.hb-rv-t{font-size:12.5px;font-weight:700;line-height:1.3}
+  .hb-view{margin-top:auto;height:32px;margin-top:8px;border-radius:999px;border:0;background:#E8B923;color:#0B0E11;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}.hb-view.ghost{background:none;border:1.3px solid #E8B923;color:#E8B923}
+  .hb-revs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+  .hb-rev{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line2);border-radius:18px;padding:12px;color:var(--ink);font:inherit;text-align:left;cursor:pointer;min-width:0}
+  .hb-play{width:40px;height:40px;border-radius:50%;background:#E8B923;display:flex;align-items:center;justify-content:center;flex:0 0 40px}.hb-play svg{width:18px;height:18px;fill:#0B0E11}
+  .hb-rt{display:flex;flex-direction:column;min-width:0}.hb-rt b{font-size:13.5px}.hb-rt span{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html[data-theme="light"] .hb-v,html[data-theme="light"] .hb-view.ghost{color:#B8960A}html[data-theme="light"] .hb-h svg{stroke:#B8960A}html[data-theme="light"] .hb-bar i,html[data-theme="light"] .hb-view,html[data-theme="light"] .hb-play{background:#B8960A}html[data-theme="light"] .hb-spark .l{stroke:#B8960A}
   /* JR: decline dialog */
   #confirm-box [hidden]{display:none!important}   /* JR: fixes JP - the empty facts box showed on every confirm */
   .cf-lbl{font-size:13px;color:var(--ink);opacity:.9;text-align:left;margin:0 0 8px}
@@ -2798,6 +2816,7 @@ T(fade,9000);
     <div id="home-today" class="home-today" style="display:none"></div>
     <div id="home-unfinished" style="display:none"></div>   <!-- HC: a workout left in the middle -->
     <div id="home-checklist" style="display:none"></div>   <!-- Item ES: the daily checklist -->
+    <div id="home-bento" class="hb" style="display:none"></div>   <!-- IA phase 2: Streak / Points / Level, Calories / Weight trend / Reviews -->
     <div id="home-reviews" class="home-reviews" style="display:none"></div>
     <div id="home-weight" class="home-milestone" style="display:none"></div>
       <div id="home-coach" class="home-coach" style="display:none"></div>
@@ -3779,6 +3798,7 @@ function updateStreakBadge(info){
   b.title = (info.unit==="week") ? `${info.count}-week streak` : `${info.count}-day streak`;
   if(info.danger) b.classList.add("danger");
   else if(info.count===0) b.classList.add("zero");
+  const hs=document.getElementById("hb-streak"); if(hs) hs.textContent=$("#streak-count").textContent;   /* IA: the Home Streak tile */
 }
 function hideStreakBadge(){ const b=$("#streak-badge"); if(b)b.classList.add("hidden"); }
 /* The actual dates making up the current streak, mirroring computeStreak's
@@ -5437,7 +5457,7 @@ async function renderHome(){
 
   let noActiveGoal=false;
   /* Item CP: the event-card containers live in the Notifications screen for trainees (who have that tab) and on Home for coaches (who do not). Move the nodes, not the code. */
-  try{ const cards=[...document.querySelectorAll("#notif-body > div[id^=home-], #notif-body .nf-list > div[id^=home-], #s-home .hero > div[id^=home-]")].filter(d=>!/^home-(today|checklist|reviews|weight|coach|news)$/.test(d.id)); const target=(base==="trainee")?$("#notif-body"):$("#s-home .hero"); const emptyEl=$("#notif-empty"); for(const d of cards){ if(!target.contains(d)){ if(target===$("#notif-body")&&emptyEl) target.insertBefore(d,emptyEl); else target.appendChild(d); } } if(base!=="trainee"&&emptyEl) emptyEl.style.display="none"; }catch(e){}
+  try{ const cards=[...document.querySelectorAll("#notif-body > div[id^=home-], #notif-body .nf-list > div[id^=home-], #s-home .hero > div[id^=home-]")].filter(d=>!/^home-(today|checklist|bento|reviews|weight|coach|news)$/.test(d.id)); const target=(base==="trainee")?$("#notif-body"):$("#s-home .hero"); const emptyEl=$("#notif-empty"); for(const d of cards){ if(!target.contains(d)){ if(target===$("#notif-body")&&emptyEl) target.insertBefore(d,emptyEl); else target.appendChild(d); } } if(base!=="trainee"&&emptyEl) emptyEl.style.display="none"; }catch(e){}
   if(base==="trainee" && ME){
     let engs=[];
     try{ engs=await store.engagements.list({trainee_id:ME.id}); }catch(e){}
@@ -5457,6 +5477,7 @@ async function renderHome(){
     await Promise.all([
       renderHomeWeekStatus(engs, todayEl),   // Item CO: replaces Today's program
       renderHomeChecklist(engs, $("#home-checklist")),   // Item ES: daily checklist
+      renderHomeBento(engs, $("#home-bento")),   /* IA phase 2 */
       renderHomeUnfinished(engs, $("#home-unfinished")),   /* HC */
       renderHomeMilestone($("#home-milestone"))
     ]);
@@ -6432,8 +6453,55 @@ async function renderHomeMacroGaps(el){
 /* Trainee homepage: compact quick-log strip for yesterday's macros.
    Hidden entirely once yesterday is logged (until the next day). */
 /* Item CO: weight trend on the homepage - last 30 logged weights. */
+/* IA phase 2 (owner 2026-11-23 concept docs/brand/home-concept-b-dark.png; go 2026-12-11): the bento under the Today / This week
+   card - Streak / Points / Level tiles, then Calories / Weight trend / Reviews. Same data as elsewhere; each tile opens its place. */
+const HB_IC={streak:DT_SVG.streak,points:DT_SVG.pb3,level:'<path d="M5 19V13M10 19V9M15 19V11M20 19V5"/>',kcal:DT_SVG.macros,weight:DT_SVG.weigh,review:DT_SVG.review24};
+function hbIc(k){ return `<svg viewBox="0 0 24 24" aria-hidden="true">${HB_IC[k]||""}</svg>`; }
+function hbStreakText(){ const c=$("#streak-count"); const t=(c&&c.textContent||"").trim(); return t||"0d"; }
+function hbReviewTile(n, wk){
+  const t=$("#hb-revtile"); if(!t) return;
+  t.innerHTML = n
+    ? `<div class="hb-h">${hbIc("review")}<span>Reviews</span></div><div class="hb-v">${n}</div><div class="hb-sub">workout${n===1?"":"s"} reviewed with feedback</div><button type="button" class="hb-view" id="hb-rv-view">View</button>`
+    : `<div class="hb-h">${hbIc("review")}<span>Reviews</span></div><div class="hb-sub" style="margin-top:8px">No new reviews - your coach's feedback shows here.</div><button type="button" class="hb-view ghost" id="hb-rv-view">Calendar</button>`;
+  const v=$("#hb-rv-view"); if(v) v.addEventListener("click",ev=>{ ev.stopPropagation(); goToCalendarWeek(wk||weekStartISO(new Date())); });
+}
+async function renderHomeBento(engs, el){
+  if(!el) return; if(!ME||roleOf()!=="trainee"){ el.style.display="none"; el.innerHTML=""; return; }
+  const active=(engs||[]).filter(e=>e.status==="active");
+  const thisMon=weekStartISO(new Date());
+  let bal=0, exp=0, week=0; try{ const { data, error }=await store._sb.from("points_ledger").select("amount,created_at").eq("user_id",ME.id).limit(5000); if(error) throw error;
+    const monMs=new Date(thisMon+"T00:00:00").getTime(); for(const x of (data||[])){ const a=Number(x.amount||0); bal+=a; if(a>0){ exp+=a; if(new Date(x.created_at).getTime()>=monMs) week+=a; } } }catch(e){ console.warn("bento points",e&&e.message); }
+  const lv=levelFor(exp);
+  let logs=[]; try{ logs=(await store.logs.list({trainee_id:ME.id}))||[]; }catch(e){}
+  let plan=null; if(active.length){ try{ const { data:mg }=await store._sb.from("macro_goals").select("kcal,protein_g").in("engagement_id",active.map(e=>e.id)).lte("week_start",thisMon).order("week_start",{ascending:false}).order("updated_at",{ascending:false}).limit(1); plan=(mg||[])[0]||null; }catch(e){} }
+  const wkLogs=logs.filter(l=>l.log_date>=thisMon && l.kcal!=null);
+  const avg=wkLogs.length?Math.round(wkLogs.reduce((t,l)=>t+Number(l.kcal),0)/wkLogs.length):null;
+  const kcalPct=(plan&&plan.kcal&&avg!=null)?Math.min(100,Math.round(avg/plan.kcal*100)):0;
+  const wpts=logs.filter(l=>l.weight_kg!=null).sort((a,b)=>a.log_date<b.log_date?-1:1).slice(-30).map(l=>({d:l.log_date,w:Number(l.weight_kg)}));
+  const wd=wpts.length>1?Math.round((wpts[wpts.length-1].w-wpts[0].w)*10)/10:null;
+  const spark=(()=>{ if(wpts.length<2) return ""; const ws=wpts.map(p=>p.w), lo=Math.min(...ws), hi=Math.max(...ws), sp=(hi-lo)||1, W=120, H=34;
+    const pts=wpts.map((p,i)=>({x:2+i/(wpts.length-1)*(W-4), y:3+(1-(p.w-lo)/sp)*(H-6)})); const d=catmullRomPath(pts);
+    return `<svg class="hb-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d} L${W-2} ${H} L2 ${H} Z" class="f"/><path d="${d}" class="l"/></svg>`; })();
+  const fmtN=n=>Number(n).toLocaleString("en-GB");
+  el.innerHTML=`<div class="hb-row3">
+      <button type="button" class="hb-t" data-hb="streak"><div class="hb-h">${hbIc("streak")}<span>Streak</span></div><div class="hb-v" id="hb-streak">${escapeHtml(hbStreakText())}</div><div class="hb-sub">Keep going</div></button>
+      <button type="button" class="hb-t" data-hb="points"><div class="hb-h">${hbIc("points")}<span>Points</span></div><div class="hb-v">${fmtN(week)}</div><div class="hb-sub">This week</div></button>
+      <button type="button" class="hb-t" data-hb="level"><div class="hb-h">${hbIc("level")}<span>Level</span></div><div class="hb-v">${lv.level}</div><div class="hb-bar"><i style="width:${lv.need?Math.round(lv.into/lv.need*100):100}%"></i></div></button>
+    </div>
+    <div class="hb-row3">
+      <button type="button" class="hb-t" data-hb="kcal"><div class="hb-h">${hbIc("kcal")}<span>Calories</span></div>${plan&&plan.kcal?`<div class="hb-v">${fmtN(plan.kcal)}<small> kcal</small></div><div class="hb-sub">${plan.protein_g?`${plan.protein_g} g protein`:"coach's plan"}</div><div class="hb-bar" title="${avg!=null?`This week's average ${fmtN(avg)} kcal`:"Nothing logged this week"}"><i style="width:${kcalPct}%"></i></div>`:`<div class="hb-v sm">${avg!=null?fmtN(avg):"-"}<small> kcal</small></div><div class="hb-sub">${avg!=null?"this week's average":"log your macros"}</div>`}</button>
+      <button type="button" class="hb-t" data-hb="weight"><div class="hb-h">${hbIc("weight")}<span>Weight</span></div>${wd!=null?`<div class="hb-v">${wd>0?"+":wd<0?"−":""}${Math.abs(wd)}<small> kg</small></div>${spark}<div class="hb-sub hb-2"><span>${wpts.length} entries</span><span>latest ${(Math.round(wpts[wpts.length-1].w*10)/10)} kg</span></div>`:`<div class="hb-v sm">${wpts.length?wpts[0].w:"-"}<small> kg</small></div><div class="hb-sub">${wpts.length?"weigh in again to see a trend":"weigh yourself to start"}</div>`}</button>
+      <div class="hb-t hb-rv" id="hb-revtile"></div>
+    </div>`;
+  hbReviewTile(0);
+  el.style.display="";
+  const go_={streak:()=>{ try{ openStreakBurst(); }catch(e){} }, points:()=>go("profile"), level:()=>go("profile"),
+    kcal:()=>openTrainingTile("macros",box=>{ const b=box.querySelector('[data-mx-mode="week"]'); if(b&&!b.classList.contains("on")) b.click(); }), weight:()=>openTrainingTile("weight")};
+  el.querySelectorAll("[data-hb]").forEach(b=>b.addEventListener("click",()=>{ const f=go_[b.dataset.hb]; if(f) f(); }));
+}
 async function renderHomeWeight(el){
   if(!el||!ME) return; el.style.display="none"; el.innerHTML="";
+  if(roleOf()==="trainee" && $("#home-bento")) return;   /* IA: the weight trend is a bento tile now */
   try{
     const logs=await store.logs.list({trainee_id:ME.id});
     const wpts=logs.filter(l=>l.weight_kg!=null).sort((a,b)=>a.log_date<b.log_date?-1:1).slice(-30).map(l=>({d:l.log_date,w:Number(l.weight_kg)}));
@@ -6485,12 +6553,13 @@ async function renderHomeReviews(engs, el){
   unviewed.sort((a,b)=>(a.due_date||a.created_at)<(b.due_date||b.created_at)?1:-1);
   const chips=unviewed.map(aw=>{
     const nm=(aw.snapshot&&aw.snapshot.name)||"Workout";
-    return `<button class="rv-chip" data-rev="${aw.id}"><span class="rv-ic">▶</span><span class="rv-tx"><b>New review</b><span>${escapeHtml(nm)}</span></span></button>`;
+    return `<button class="hb-rev" data-rev="${aw.id}"><span class="hb-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l8 5-8 5z"/></svg></span><span class="hb-rt"><b>New review</b><span>${escapeHtml(nm)}</span></span></button>`;
   }).join("");
   /* Item CO: one line + View (to the calendar week of the newest review). Tapping a chip still opens that review directly. */
-  el.innerHTML=`<div style="display:flex;align-items:center;gap:12px"><div style="flex:1"><div style="font-size:15px;font-weight:800">${unviewed.length} workout${unviewed.length===1?" has":"s have"} been reviewed by your coach with feedback</div><div style="font-size:12px;color:var(--muted);margin-top:2px">Tags, notes and voice-over on your sets</div></div><button class="btn primary sm" id="rv-view" style="width:auto">View</button></div><div class="rv-row" style="margin-top:8px">${chips}</div>`;
+  /* IA phase 2: the count + View is the bento's Reviews tile; here only the New review cards, two per row */
+  hbReviewTile(unviewed.length, unviewed[0].week_start||weekStartISO(new Date()));
+  el.className="hb-revs"; el.innerHTML=chips;
   el.style.display="";
-  $("#rv-view").addEventListener("click",()=>goToCalendarWeek(unviewed[0].week_start||weekStartISO(new Date())));
   el.querySelectorAll("[data-rev]").forEach(b=>b.addEventListener("click",()=>{ const aw=unviewed.find(x=>x.id===b.getAttribute("data-rev")); const eng=(engs||[]).find(e=>aw&&e.id===aw.engagement_id); if(eng){ currentEng=eng; currentEngOther=null; } openReview(b.getAttribute("data-rev"),true); }));
 }
 /* Trainee homepage: the coach's decision on a postpone request, shown once.
