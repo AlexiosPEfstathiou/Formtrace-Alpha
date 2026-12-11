@@ -1098,6 +1098,17 @@ html[data-theme="light"] .wc-d.ok span,html[data-theme="light"] .wc-d.miss span,
   #s-ex-edit .mg-chip.on{background:#E8B923;color:#0B0E11;border-color:#E8B923}.xe-main{font-style:normal;font-size:10.5px;background:rgba(0,0,0,.25);border-radius:999px;padding:1px 6px;margin-left:3px}
   .xe-note{font-size:13px!important;color:#C9A227!important}
   html[data-theme="light"] #s-ex-edit .field>label,html[data-theme="light"] #s-ex-edit .top h1,html[data-theme="light"] .xe-empty,html[data-theme="light"] .xe-link{color:#B8960A}html[data-theme="light"] .xe-seg .pill.on,html[data-theme="light"] #s-ex-edit .mg-chip.on{background:#B8960A!important}
+  /* JN: trainee offer view */
+  .kvi .k{display:inline-flex;align-items:center;gap:8px}.kv-ic{width:19px;height:19px;color:#E8B923;flex:0 0 19px}
+  .oe-pay{margin-top:10px;border-top:1px solid var(--line)}.oe-pay .pay-details>summary{padding:12px 0 4px;font-size:15px;font-weight:600;gap:10px}.oe-pay .pay-details>summary::before{display:none}
+  .oe-pay .pd-chev{font-style:normal;color:#E8B923;font-size:18px;margin-left:auto;transition:transform .2s}.oe-pay .pay-details[open] .pd-chev{transform:rotate(180deg)}
+  .oe-pay .pd-body{padding:8px 0 4px}.oe-pay .pd-body>div:first-child{color:#E8B923!important;font-size:15px!important}
+  .oe-acts{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));z-index:5;display:flex;gap:8px;margin:14px -8px 0;padding:10px 8px;background:var(--bg,#0B0E11);border-top:1px solid var(--line);border-radius:14px}
+  .oe-b{height:46px;border-radius:999px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;padding:0 12px;white-space:nowrap}
+  .oe-b.acc{flex:1.15;border:0;background:#E8B923;color:#0B0E11;box-shadow:0 0 18px rgba(232,185,35,.45)}.oe-b.cnt{flex:1.6;background:none;border:1.5px solid #E8B923;color:#E8B923}.oe-b.rej{flex:1;background:none;border:1.5px solid rgba(255,107,61,.8);color:#FF6B3D}
+  .oe-b:active{transform:scale(.97)}
+  body.oe-deciding #listings-fab{display:none}
+  html[data-theme="light"] .kv-ic,html[data-theme="light"] .oe-pay .pd-chev,html[data-theme="light"] .oe-b.cnt{color:#B8960A}html[data-theme="light"] .oe-b.acc{background:#B8960A;color:#fff}html[data-theme="light"] .oe-b.cnt{border-color:#B8960A}
   /* JM: Send an offer, one screen */
   #s-offer .top h1{color:#E8B923}
   #s-offer .body{display:flex;flex-direction:column;gap:9px}
@@ -4830,6 +4841,7 @@ document.addEventListener("touchend",()=>{
 },{passive:true});
 document.addEventListener("touchcancel",()=>{ if(!ptrBusy) ptrReset(); },{passive:true});
 function go(name){
+  document.body.classList.remove("oe-deciding");   /* JN */
   if(name!=="wo-build"&&woLeaveBlocked()){ woConfirmLeave(()=>go(name)); return; }   /* EZ-1: unsaved workout changes */
   // the timelapse is shown outside go(), so stop its playback on any navigation
   if(tlTimer){ clearInterval(tlTimer); tlTimer=null; }
@@ -9089,6 +9101,7 @@ function goalHeroEl(o,c,eng){
   return el;
 }
 async function renderOffersTab(body){
+  document.body.classList.remove("oe-deciding");   /* JN */
   try{ await store._sb.rpc("expire_counters"); }catch(e){}   // Item CK: unanswered counters resolve as kept
   const offers=await store.offers.list({trainee_id:ME.id});
   traineeOffersCache=offers;   // Item CK: holds are computed across the goal's offers inside the card renderer
@@ -9357,10 +9370,11 @@ function offerDetailRows(o){
   else if(o.start_date){ dates=fmtDay(o.start_date); }
   let price = o.price_text||"—";
   if(weekly!=null && weeks && cap){ const gross=weekly*weeks+serviceFeeFor(weekly,weeks); price=`<b>${money(gross)}</b> <span style="color:var(--muted)">(${money(gross/(weeks*cap))} / session · includes the ${TRAINEE_FEE_PCT}% service fee)</span>`; }
-  return `<div class="kv"><span class="k">Length</span><span class="v">${escapeHtml(length)}</span></div>
-    <div class="kv"><span class="k">Sessions</span><span class="v">${escapeHtml(sessions)}</span></div>
-    <div class="kv"><span class="k">Dates</span><span class="v">${escapeHtml(dates)}</span></div>
-    <div class="kv"><span class="k">Price</span><span class="v">${price}</span></div>`;
+  /* JN: gold line icons on the offer facts (OpenArt concept docs/brand/journey/offer-view-concept.png) */
+  return `<div class="kv kvi"><span class="k"><svg class="kv-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h11M6.5 21h11M7.5 3c0 4.5 4.5 5.5 4.5 9s-4.5 4.5-4.5 9M16.5 3c0 4.5-4.5 5.5-4.5 9s4.5 4.5 4.5 9"/></svg>Length</span><span class="v">${escapeHtml(length)}</span></div>
+    <div class="kv kvi"><span class="k"><svg class="kv-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01"/></svg>Sessions</span><span class="v">${escapeHtml(sessions)}</span></div>
+    <div class="kv kvi"><span class="k"><svg class="kv-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Dates</span><span class="v">${escapeHtml(dates)}</span></div>
+    <div class="kv kvi"><span class="k"><svg class="kv-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M15 8.6a4.2 4.2 0 1 0 0 6.8M7.6 11h5.6M7.6 13.4h5.6"/></svg>Price</span><span class="v">${price}</span></div>`;
 }
 /* Item BH: placeholder for a coach with no profile photo - a whistle. */
 const WHISTLE_SVG=`<svg viewBox="0 0 64 64" width="70%" height="70%" xmlns="http://www.w3.org/2000/svg" aria-label="Coach"><path d="M14 30a12 12 0 1 0 24 0v-4h20a3 3 0 0 0 3-3v-2a3 3 0 0 0-3-3H26a12 12 0 0 0-12 12z" fill="#F5C542" stroke="#3a2c00" stroke-width="2.5" stroke-linejoin="round"/><circle cx="26" cy="30" r="5" fill="#0B0E11" opacity=".85"/><path d="M45 20v6" stroke="#3a2c00" stroke-width="2.5" stroke-linecap="round"/><path d="M50 8c2 3 2 6 0 9M55 6c3 4 3 9 0 13" stroke="#5AB0FF" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>`;
@@ -9388,8 +9402,8 @@ function expandOfferRow(wrap,o,c,shortName,coachName,goalActive,preExpanded){
      before this existed fall back to price_text alone, above. */
   if(o.rate_per_workout_cents!=null && o.workouts_per_week_cap){
     const card=document.createElement("div");
-    card.className="card";card.style.cssText="background:var(--accent-surface);border-color:var(--accent-border);margin-top:4px";
-    card.innerHTML=`<details class="pay-details"><summary>Payment details</summary><div style="margin-top:8px">`+cadenceExplainer({
+    card.className="oe-pay";   /* JN: a plain toggle row in the card - chevron down closed, up open */
+    card.innerHTML=`<details class="pay-details"><summary><span>Payment details</span><i class="pd-chev">⌄</i></summary><div class="pd-body">`+cadenceExplainer({
       sessions:o.workouts_per_week_cap,
       price:o.rate_per_workout_cents/100,
       cur:(o.price_text||"$").trim()[0]||"$",
@@ -9427,7 +9441,11 @@ function expandOfferRow(wrap,o,c,shortName,coachName,goalActive,preExpanded){
       return;
     }
     const row=document.createElement("div");row.style.cssText="display:flex;gap:10px;margin-top:14px";
-    row.innerHTML=`<button class="btn sm" style="flex:0 0 auto;width:auto;min-width:0;margin:0;padding:0 12px;color:var(--red)" data-rej="${o.id}">Decline</button><button class="btn sm ghost" style="flex:1;width:auto;min-width:0;margin:0" data-counter="${o.id}">Propose a change</button><button class="btn primary sm" style="flex:1;width:auto;min-width:0;margin:0" data-acc="${o.id}">Accept</button>`;
+    /* JN (owner 2026-12-11): the decision bar - Accept first and biggest, then Propose a change, then Decline; it sticks to the
+       bottom of the screen while the offer is open, above the tab bar (the "+ Post a goal" button steps aside meanwhile) */
+    row.className="oe-acts";
+    row.innerHTML=`<button class="oe-b acc" data-acc="${o.id}">Accept</button><button class="oe-b cnt" data-counter="${o.id}">Propose a change</button><button class="oe-b rej" data-rej="${o.id}">Decline</button>`;
+    document.body.classList.add("oe-deciding");
     row.querySelector("[data-counter]").addEventListener("click",()=>openCounterSheet(o));
     exp.appendChild(row);
     row.querySelector("[data-acc]").addEventListener("click",async()=>{
@@ -9445,7 +9463,7 @@ function expandOfferRow(wrap,o,c,shortName,coachName,goalActive,preExpanded){
 if(o.status==="accepted" && traineeEngByOffer && traineeEngByOffer[o.id]){ const ph=document.createElement("div"); exp.appendChild(ph); renderPaymentTracker(ph,traineeEngByOffer[o.id],"trainee",o); }
 /* CN-10: the trainee can end an active goal here - achieved early, or cancelled - with a reason. */
   if(goalActive && o.status==="accepted" && traineeEngByOffer && traineeEngByOffer[o.id] && traineeEngByOffer[o.id].status==="active"){ const eng=traineeEngByOffer[o.id]; const act=document.createElement("div"); act.style.cssText="display:flex;gap:8px;margin-top:14px"; act.innerHTML=`<button class="btn sm" style="flex:1;width:auto;min-width:0;margin:0;color:var(--lime);border-color:var(--lime)" data-end="achieved">🎯 Goal achieved</button><button class="btn sm ghost" style="flex:1;width:auto;min-width:0;margin:0;color:var(--red)" data-end="cancelled">Cancel goal</button>`; exp.appendChild(act); act.querySelectorAll("[data-end]").forEach(b=>b.addEventListener("click",()=>endGoalEarly(eng,b.getAttribute("data-end")))); }
-  exp.querySelector(".oe-close").addEventListener("click",()=>renderOfferRow(wrap,o,c,shortName,o.status==="pending",coachName,goalActive));
+  exp.querySelector(".oe-close").addEventListener("click",()=>{ document.body.classList.remove("oe-deciding"); renderOfferRow(wrap,o,c,shortName,o.status==="pending",coachName,goalActive); });
   wrap.innerHTML="";wrap.appendChild(exp);
   hydrateVideos(exp);
   hydrateAvatars(exp);

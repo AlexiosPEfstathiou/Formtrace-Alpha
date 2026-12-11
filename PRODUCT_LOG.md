@@ -46,6 +46,7 @@ the list below are done, superseded, or parked (bottom).
 **BH** marketplace polish feedback · **CN** remaining test-day findings.
 **After EG (C):** ~~**EK**~~ coach-ends-goal part 1 built 2026-11-02 (credit at checkout = **FC**, before go-live) · ~~**EL**~~ fast-review mark + 7-day release built 2026-11-02.
 **SECURITY (review 2026-11-10) - status 2026-11-11:** ~~GD~~ (lock + backstop) ~~GE~~ (all three webhook functions protected; the old unprotected `push-send` copy `smooth-service` found and deleted) ~~GF~~ ~~GG~~ ~~GH~~ - all built, all SQL run. **Left before live keys (DW): the owner tests GD-T1, GF-T2..T4, GG-T1..T6, GH-T2..T5.** Then GI hardening (~~GI-1 policies~~ run 2026-11-11, GI-2 Stripe events (built 2026-11-11: SQL given, webhook to redeploy, 4 events to add in Stripe), GI-3 library pin (built 2026-11-11) + CSP (next, behind a test switch), GI-4 Edge Function errors / origin), GJ code health.
+**JN (2026-12-11, owner): trainee offer view - fact icons, Payment details toggle row, sticky Accept / Propose a change / Decline bar - BUILT.**
 **JM (2026-12-11, owner): coach Send an offer on one screen, pitch first - BUILT.**
 **JL (2026-12-11, owner): the daily card turns to the week only after Claim +10 - BUILT.**
 **JK (2026-12-10, owner): goal survey one question per screen, no step count - BUILT.**
@@ -2021,6 +2022,11 @@ updated. No SQL. Process: the anchor counter caught a miscount (7 edits, not 8) 
 duplicates (two wiring copies) and reverted before anything was written.
 
 ---
+## JN. Trainee offer view redesign - BUILT (personal account)
+
+**Owner 14:13** (two screenshots of an expanded offer on the Goal tab): feed the fields to OpenArt, apply space management, make Accept / Decline / Propose a change draw attention; Payment details is an on/off area - design both states; 3 samples. Three samples (one prompt, both states side by side; fields listed verbatim, nothing else). **Owner 14:24: approved** (docs/brand/journey/offer-view-concept.png).
+**Built (code, not tested on a phone):** the offer facts (Length, Sessions, Dates, Price) get gold line icons (hourglass, list, calendar, euro - drawn in code; `offerDetailRows` is shared, so coach-side offer views get them too); Payment details is a plain toggle row inside the card with a gold chevron (down closed, up open), the explainer title in gold; the pending-offer actions become a decision bar - **Accept** (solid gold, glow, first), **Propose a change** (gold outline), **Decline** (red-orange outline) - sticky at the bottom of the screen above the tab bar while the offer is open; the "+ Post a goal" button hides meanwhile (restored on close, on navigation and when the list re-renders). Same handlers (accept confirm, counter sheet, decline). The on-hold variant (another offer's counter pending) is unchanged.
+
 ## JM. Send an offer redesign - BUILT (personal account)
 
 **Owner 13:47:** redo Send an offer with OpenArt: the whole setup on one screen without scrolling; exciting for the coach, reminding them that a carefully crafted pitch is the recipe for a good acceptance ratio. First sample was generated from a text brief and showed content that is not on this screen (exercises) - owner: base it on the screenshots. Second sample used the owner's two screenshots as references (uploaded through the OpenArt picker); **approved 14:02** (docs/brand/library/send-offer-concept.png).
