@@ -46,6 +46,7 @@ the list below are done, superseded, or parked (bottom).
 **BH** marketplace polish feedback · **CN** remaining test-day findings.
 **After EG (C):** ~~**EK**~~ coach-ends-goal part 1 built 2026-11-02 (credit at checkout = **FC**, before go-live) · ~~**EL**~~ fast-review mark + 7-day release built 2026-11-02.
 **SECURITY (review 2026-11-10) - status 2026-11-11:** ~~GD~~ (lock + backstop) ~~GE~~ (all three webhook functions protected; the old unprotected `push-send` copy `smooth-service` found and deleted) ~~GF~~ ~~GG~~ ~~GH~~ - all built, all SQL run. **Left before live keys (DW): the owner tests GD-T1, GF-T2..T4, GG-T1..T6, GH-T2..T5.** Then GI hardening (~~GI-1 policies~~ run 2026-11-11, GI-2 Stripe events (built 2026-11-11: SQL given, webhook to redeploy, 4 events to add in Stripe), GI-3 library pin (built 2026-11-11) + CSP (next, behind a test switch), GI-4 Edge Function errors / origin), GJ code health.
+**JP (2026-12-11, owner): on-theme confirm dialog (all confirms) + Accept-offer facts - BUILT.**
 **JO (2026-12-11, owner): coach Library tab icon = outline open book matching the bar - BUILT.**
 **JN (2026-12-11, owner): trainee offer view - fact icons, Payment details toggle row, sticky Accept / Propose a change / Decline bar - BUILT.**
 **JM (2026-12-11, owner): coach Send an offer on one screen, pitch first - BUILT.**
@@ -2023,6 +2024,11 @@ updated. No SQL. Process: the anchor counter caught a miscount (7 edits, not 8) 
 duplicates (two wiring copies) and reverted before anything was written.
 
 ---
+## JP. Confirm dialog on theme - BUILT (personal account)
+
+**Owner 14:48** (screenshot of "Accept this offer?"): redesign on theme, 1 sample. **Owner 14:52: approved** (docs/brand/journey/confirm-dialog-concept.png).
+**Built:** the shared `openConfirm` dialog (every confirm in the app): gold hairline border with a soft gold glow, 24 px corners, Montserrat title, traced-line icon instead of the filled circle (default check-in-circle; danger = red warning triangle and red-orange border / button; emoji icons passed by older callers still show as text), flat gold pill Accept with glow, Cancel as quiet grey text. New optional `facts` (icon + text rows in a bordered block) and `ask` (closing question). Accept-offer uses them: handshake icon traced from the concept (docs/brand/icons/confirm-handshake.svg), "8 weeks" and "At most €24 in total - charged only for sessions that get reviewed", then "Would you like to proceed?". Text set with textContent. Checked in a static render; not tested on a phone. First attempt at the handshake was hand-drawn and looked wrong - replaced with the trace before pushing.
+
 ## JO. Coach Library tab icon - BUILT (personal account)
 
 **Owner 14:39** (screenshot): the Library tab still used the text glyph ✎, unlike the traced icons. One OpenArt sample (open book, outline, grey / gold active); **owner 14:41: approved** (docs/brand/icons/library-book-concept.png). Built as `TAB_ICONS.library`, a stroked 24-px SVG (currentColor, 1.3 stroke) rather than a traced fill - geometric enough to draw exactly. Review (admin) still uses ★.
