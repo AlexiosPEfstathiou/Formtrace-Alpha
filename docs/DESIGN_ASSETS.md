@@ -222,3 +222,4 @@ use) or CC0 libraries (e.g. Kenney UI Audio, Freesound CC0). Until then the app 
 | **Completed-goal survey (JF list)** | Survey after a goal ends | Code | built 2026-12-10 (JK: one question per screen, thin bar without numbers) | polish the survey UI |
 | **Post a goal (JF list)** | Trainee Post a goal | L1 | built 2026-12-10 (JI, docs/brand/journey/post-goal-concept.png) | reimagine the form (docs/brand/journey/post-goal-current.png) |
 | **Goal share image (JF)** | Your journey -> Share | Code | built 2026-12-10 | 1080x1920, gold line icons, traced F + formtrace.ie (docs/brand/journey/share-image-preview.png) |
+| Coach Library tab icon (JO) | Code | Outline open book, 24-px stroked SVG, currentColor (grey / gold active); concept docs/brand/icons/library-book-concept.png |

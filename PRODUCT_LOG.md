@@ -46,6 +46,7 @@ the list below are done, superseded, or parked (bottom).
 **BH** marketplace polish feedback · **CN** remaining test-day findings.
 **After EG (C):** ~~**EK**~~ coach-ends-goal part 1 built 2026-11-02 (credit at checkout = **FC**, before go-live) · ~~**EL**~~ fast-review mark + 7-day release built 2026-11-02.
 **SECURITY (review 2026-11-10) - status 2026-11-11:** ~~GD~~ (lock + backstop) ~~GE~~ (all three webhook functions protected; the old unprotected `push-send` copy `smooth-service` found and deleted) ~~GF~~ ~~GG~~ ~~GH~~ - all built, all SQL run. **Left before live keys (DW): the owner tests GD-T1, GF-T2..T4, GG-T1..T6, GH-T2..T5.** Then GI hardening (~~GI-1 policies~~ run 2026-11-11, GI-2 Stripe events (built 2026-11-11: SQL given, webhook to redeploy, 4 events to add in Stripe), GI-3 library pin (built 2026-11-11) + CSP (next, behind a test switch), GI-4 Edge Function errors / origin), GJ code health.
+**JO (2026-12-11, owner): coach Library tab icon = outline open book matching the bar - BUILT.**
 **JN (2026-12-11, owner): trainee offer view - fact icons, Payment details toggle row, sticky Accept / Propose a change / Decline bar - BUILT.**
 **JM (2026-12-11, owner): coach Send an offer on one screen, pitch first - BUILT.**
 **JL (2026-12-11, owner): the daily card turns to the week only after Claim +10 - BUILT.**
@@ -2022,6 +2023,10 @@ updated. No SQL. Process: the anchor counter caught a miscount (7 edits, not 8) 
 duplicates (two wiring copies) and reverted before anything was written.
 
 ---
+## JO. Coach Library tab icon - BUILT (personal account)
+
+**Owner 14:39** (screenshot): the Library tab still used the text glyph ✎, unlike the traced icons. One OpenArt sample (open book, outline, grey / gold active); **owner 14:41: approved** (docs/brand/icons/library-book-concept.png). Built as `TAB_ICONS.library`, a stroked 24-px SVG (currentColor, 1.3 stroke) rather than a traced fill - geometric enough to draw exactly. Review (admin) still uses ★.
+
 ## JN. Trainee offer view redesign - BUILT (personal account)
 
 **Owner 14:13** (two screenshots of an expanded offer on the Goal tab): feed the fields to OpenArt, apply space management, make Accept / Decline / Propose a change draw attention; Payment details is an on/off area - design both states; 3 samples. Three samples (one prompt, both states side by side; fields listed verbatim, nothing else). **Owner 14:24: approved** (docs/brand/journey/offer-view-concept.png).
