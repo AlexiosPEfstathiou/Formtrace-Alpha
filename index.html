@@ -5813,14 +5813,14 @@ async function renderHomeChecklist(engs, el){
   el.querySelectorAll("[data-dc]").forEach(b=>b.addEventListener("click",(ev)=>{ const alt=ev&&ev.target&&ev.target.closest?ev.target.closest("[data-alt]"):null; if(alt){ ev.stopPropagation(); if(!dcGet().rest){ dcSet("rest"); renderHomeChecklist(engs, el); } return; }   /* Item FF: "I'll take a rest day" */
     const k=b.getAttribute("data-dc"), a=b.getAttribute("data-act");
     if(a==="weigh") openWeighSheet(iso); else if(a==="macros") openMacrosSheet(yest);   /* IY: one-purpose sheets */ else if(a==="workout") goToCalendarWeek(weekStartISO(new Date()));   /* Item FF: this week's workouts */ else if(a==="budget") openBudgetCard(plan,()=>{ if(!dcGet().budget){ dcSet("budget"); } renderHomeChecklist(engs, el); }); else if(a==="tick"&&!dcGet()[k]){ dcSet(k); renderHomeChecklist(engs, el); } }));
-  mountQuestFlip(el, all, iso);   /* HK */
+  mountQuestFlip(el, all, iso, `ft-dcdone-${ME.id}-${iso}`);   /* HK; JL: wait for the day-bonus claim before flipping */
   claimDailyTaskPoints(items, iso, el);   /* HJ */
   if(all){ const ck=`ft-dcdone-${ME.id}-${iso}`; let seen=false; try{ seen=localStorage.getItem(ck)==="1"; }catch(e){}
     /* HH -> IB-2 (owner rule 2026-11-23): the 10-point day bonus is CLAIMED - a gold "Claim +10" in the card header; the
        Day complete celebration plays on the claim. The server pays once per local day. */
     if(!seen){ const hdr=(el.querySelector(".qf-front")||el).firstElementChild; /* IY-3: after mountQuestFlip el's first child is the rotating inner, not the header - the button landed outside both faces, mirrored under the card */ const b=document.createElement("span"); b.className="dc-pts dc-claim"; b.setAttribute("role","button"); b.tabIndex=0; b.style.marginLeft="8px"; b.textContent="Claim +10";
       const claim=async ev=>{ ev.stopPropagation(); ev.preventDefault(); if(b.dataset.busy) return; b.dataset.busy="1"; b.classList.add("dc-busy");
-        let bonus=null; try{ const { data, error }=await store._sb.rpc("claim_daily_bonus",{p_day:iso}); if(error) throw error; bonus=data; try{ localStorage.setItem(ck,"1"); }catch(e){} const done=()=>{ b.remove(); playDayComplete(bonus&&bonus.paid?bonus:null); }; claimBurst(b,10,done); }
+        let bonus=null; try{ const { data, error }=await store._sb.rpc("claim_daily_bonus",{p_day:iso}); if(error) throw error; bonus=data; try{ localStorage.setItem(ck,"1"); }catch(e){} const done=()=>{ b.remove(); playDayComplete(bonus&&bonus.paid?bonus:null); setTimeout(()=>{ try{ el._qfAfterClaim&&el._qfAfterClaim(); }catch(e){} },1400); }; claimBurst(b,10,done); }   /* JL: flip after the claim */
         catch(e){ console.warn("daily bonus (HH)",e&&e.message); b.classList.remove("dc-busy"); delete b.dataset.busy; toast("Couldn't claim - try again",2200); } };
       b.addEventListener("click",claim); b.addEventListener("keydown",ev=>{ if(ev.key==="Enter"||ev.key===" ") claim(ev); });
       if(hdr) hdr.appendChild(b); } }
@@ -6035,7 +6035,7 @@ function streakQuestPop(){
   ov.querySelector("[data-sq-go]").addEventListener("click",()=>{ close(); openQuestTarget("workouts"); });
   document.body.appendChild(ov);
 }
-function mountQuestFlip(el, allDone, iso){
+function mountQuestFlip(el, allDone, iso, claimKey){
   try{
     if(!el||!ME) return;
     if(!document.getElementById("qf-css")){ const st=document.createElement("style"); st.id="qf-css";
@@ -6059,7 +6059,12 @@ function mountQuestFlip(el, allDone, iso){
     const flip=(toWeekly,remember)=>{ inner.classList.toggle("flipped",!!toWeekly); if(remember) set(sideKey,toWeekly?"weekly":"daily"); fitH(); };
     fb.addEventListener("click",()=>flip(true,true));
     let side=get(sideKey);
-    if(allDone&&get(autoKey)!=="1"){ set(autoKey,"1"); set(sideKey,"weekly"); setTimeout(()=>flip(true,false),1100); }
+    /* JL (owner 2026-12-11): with the day bonus still to claim, stay on the daily side; the card turns to the week only
+       after the Claim +10 animation (el._qfAfterClaim, called by the claim). */
+    const unclaimed=allDone&&claimKey&&get(claimKey)!=="1";
+    el._qfAfterClaim=()=>{ set(autoKey,"1"); set(sideKey,"weekly"); flip(true,false); };
+    if(unclaimed){ inner.classList.remove("flipped"); }
+    else if(allDone&&get(autoKey)!=="1"){ set(autoKey,"1"); set(sideKey,"weekly"); setTimeout(()=>flip(true,false),1100); }
     else if(side==="weekly"||(allDone&&side!=="daily")) inner.classList.add("flipped");
     loadWeeklyQuests(false).then(d=>{
       back.innerHTML=weeklyQuestsHtml(d); setTimeout(fitH,0);

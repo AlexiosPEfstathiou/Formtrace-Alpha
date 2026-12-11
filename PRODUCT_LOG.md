@@ -46,6 +46,7 @@ the list below are done, superseded, or parked (bottom).
 **BH** marketplace polish feedback · **CN** remaining test-day findings.
 **After EG (C):** ~~**EK**~~ coach-ends-goal part 1 built 2026-11-02 (credit at checkout = **FC**, before go-live) · ~~**EL**~~ fast-review mark + 7-day release built 2026-11-02.
 **SECURITY (review 2026-11-10) - status 2026-11-11:** ~~GD~~ (lock + backstop) ~~GE~~ (all three webhook functions protected; the old unprotected `push-send` copy `smooth-service` found and deleted) ~~GF~~ ~~GG~~ ~~GH~~ - all built, all SQL run. **Left before live keys (DW): the owner tests GD-T1, GF-T2..T4, GG-T1..T6, GH-T2..T5.** Then GI hardening (~~GI-1 policies~~ run 2026-11-11, GI-2 Stripe events (built 2026-11-11: SQL given, webhook to redeploy, 4 events to add in Stripe), GI-3 library pin (built 2026-11-11) + CSP (next, behind a test switch), GI-4 Edge Function errors / origin), GJ code health.
+**JL (2026-12-11, owner): the daily card turns to the week only after Claim +10 - BUILT.**
 **JK (2026-12-10, owner): goal survey one question per screen, no step count - BUILT.**
 **JJ (2026-12-10): OUTAGE ~11:18-11:35 - the app hung on "Starting Formtrace" for everyone; fixed; boot check added to the gate.**
 **JH (2026-12-10, owner): goal-complete "Your journey" rebuilt from the OpenArt concept - BUILT.**
@@ -2019,6 +2020,10 @@ updated. No SQL. Process: the anchor counter caught a miscount (7 edits, not 8) 
 duplicates (two wiring copies) and reverted before anything was written.
 
 ---
+## JL. Flip after the day-bonus claim - BUILT (personal account)
+
+**Owner 2026-12-11 13:27:** when all daily tasks are done the card flipped to the weekly side before "Claim +10" was tapped; flip after the claim animation instead. **Built:** `mountQuestFlip` takes the trainee's day-bonus key; while the bonus is unclaimed the card stays on (and returns to) the daily side, and the auto-flip is handed to `el._qfAfterClaim`, which the claim calls 1.4 s after the coin burst ends and the Day complete celebration starts. Once claimed, later visits behave as before (remembered side). Coach checklist unchanged (no claim button there).
+
 ## JK. Goal feedback survey redesign - BUILT (personal account)
 
 **Owner 11:42:** completion survey (screenshots docs/brand/survey/old-1..6.png: 15 questions in one long scroll, a text box under each): optimise space, make it easier to complete than skip. One OpenArt sample requested (one question per screen, big tap targets, "Add a note" link, Back / Skip; progress "Question 5 of 15 · about 1 minute left"). **Owner 11:45:** showing the number of steps may lead people to skip everything - will it survive a change in the number of questions? Answer: yes, it is built from the question list. Options offered: bar without numbers / front-loaded bar / no indicator. **Owner 11:52: option 1 - a thin bar, no numbers or time.**
