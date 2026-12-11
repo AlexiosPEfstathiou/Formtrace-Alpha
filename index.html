@@ -2241,7 +2241,10 @@ html[data-theme="light"] .wc-d.ok span,html[data-theme="light"] .wc-d.miss span,
   .co2-price,.co2-st{display:flex;align-items:center;justify-content:space-between;gap:8px}.co2-price b{font-family:Montserrat,Inter,sans-serif;font-size:40px;font-weight:800;line-height:1}
   .co2-st{border:1px solid var(--line2);border-radius:14px}.co2-st b{font-size:20px;font-weight:700}
   .co2-pm{width:42px;height:42px;border-radius:12px;border:1.5px solid #E8B923;background:none;color:#E8B923;font-size:24px;line-height:1;cursor:pointer;flex:0 0 44px}.co2-pm:active{transform:scale(.94)}
-  .co2-cmp{font-size:13px;color:var(--ink);margin:8px 0 4px}
+  .co2-cmp{font-size:13px;color:var(--ink);margin:6px 0 4px}
+  .co2-ps{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;font-size:13px;color:var(--muted)}
+  .co2-ps input{width:92px;text-align:center;background:transparent;border:1px solid var(--line2);border-radius:10px;color:var(--ink);font:inherit;font-size:15px;font-weight:700;padding:6px 8px}
+  .co2-ps input:focus{outline:none;border-color:#E8B923}
   .co2-range{width:100%;accent-color:#E8B923;margin:6px 0 2px}
   .co2-hint{font-size:12px;color:#E8B923;line-height:1.35;margin-bottom:10px}.co2-hint.warn{color:#FF6B3D}
   .co2-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -5730,6 +5733,24 @@ async function renderHomeCoachEnded(){
 function dcKey(){ return `ft-dc-${ME&&ME.id}-${todayISO()}`; }
 function dcGet(){ try{ return JSON.parse(localStorage.getItem(dcKey())||"{}")||{}; }catch(e){ return {}; } }
 function dcSet(k){ const s=dcGet(); s[k]=true; try{ localStorage.setItem(dcKey(),JSON.stringify(s)); }catch(e){} }
+/* JS (owner 2026-12-11): what was already claimed today comes from the database (my_daily_claims reads points_ledger), so a
+   new device, another browser or a fresh sign-in never shows "Claim" for points already paid. Local storage is only a cache. */
+let _dcClaimSync={day:null,t:0,p:null};
+async function syncDailyClaims(iso){
+  if(!ME) return;
+  if(_dcClaimSync.day===iso && Date.now()-_dcClaimSync.t<30000) return _dcClaimSync.p;
+  _dcClaimSync={day:iso,t:Date.now(),p:(async()=>{ try{
+    const { data, error }=await store._sb.rpc("my_daily_claims",{p_day:iso}); if(error) throw error;
+    const keys=Array.isArray(data)?data:[];
+    for(const k of keys){
+      if(k==="all"){ try{ localStorage.setItem(`ft-dcdone-${ME.id}-${iso}`,"1"); }catch(e){} continue; }
+      const row=(k==="rest")?"workout":k;
+      try{ localStorage.setItem(`ft-dcpts-${ME.id}-${iso}-${row}`,"1"); }catch(e){}
+      if((k==="sleep"||k==="budget"||k==="rest") && !dcGet()[k]) dcSet(k);   /* a claimed tick task is done on every device */
+    }
+  }catch(e){ console.warn("my_daily_claims (run migrations_my_daily_claims.sql)",e&&e.message); _dcClaimSync.t=0; } })()};
+  return _dcClaimSync.p;
+}
 function dcSetVal(k,v){ const s=dcGet(); s[k]=v; try{ localStorage.setItem(dcKey(),JSON.stringify(s)); }catch(e){} }
 /* ---- Item FH: the coach's daily checklist on Home. One source (my_tab_badges) feeds both the list and the Home
    tab badge (= items not done), so they always agree. Owner's items, 2026-11-02. ---- */
@@ -5829,6 +5850,7 @@ async function renderHomeChecklist(engs, el){
   if(!el||!ME||roleOf()!=="trainee") return;
   window.__dcEl=el; window.__dcEngs=engs;   /* Item FE */
   const iso=todayISO(), yest=addDaysISO(iso,-1);
+  await syncDailyClaims(iso);   /* JS: claimed state from the server before the rows are drawn */
   const active=(engs||[]).filter(e=>e.status==="active");
   let logs=[]; try{ logs=(await store.logs.list({trainee_id:ME.id}))||[]; }catch(e){}
   const tLog=logs.find(l=>l.log_date===iso), yLog=logs.find(l=>l.log_date===yest);
@@ -9394,6 +9416,7 @@ function openCounterSheet(o){
     <p class="co2-lead">Coaches often say yes to a fair counter. Your coach can accept it or keep the original - you decide last.</p>
     <div class="co2-lbl">Price per week</div>
     <div class="co2-price"><button class="co2-pm" data-co="p" data-d="-1" aria-label="Lower the price">−</button><b id="co-pv"></b><button class="co2-pm" data-co="p" data-d="1" aria-label="Raise the price">+</button></div>
+    <label class="co2-ps"><span>${escapeHtml(cur)}</span><input id="co-per" type="text" inputmode="decimal" autocomplete="off" aria-label="Exact price per session"><span>per session</span></label>
     <div class="co2-cmp" id="co-cmp"></div>
     ${orig>0?`<input type="range" id="co-range" class="co2-range" min="${Math.max(0,Math.floor(orig*0.5/step)*step)}" max="${Math.ceil(orig*1.2/step)*step}" step="${step}" value="${orig}" aria-label="Price per week">`:""}
     <div class="co2-hint" id="co-hint"></div>
@@ -9411,6 +9434,7 @@ function openCounterSheet(o){
   const gross=(p,wk)=>p*wk+serviceFeeFor(p,wk);
   const prev=()=>{
     $("#co-pv").textContent=money(st.p); $("#co-wkv").textContent=st.wk; $("#co-sv").textContent=st.s;
+    const per=$("#co-per"); if(per && document.activeElement!==per) per.value=st.per!=null?String(st.per):(st.s?String(Math.round(st.p/st.s*10000)/10000):"");   /* JT: exact per-session figure, 4 decimals */
     const r=$("#co-range"); if(r && Number(r.value)!==st.p) r.value=st.p;
     $("#co-cmp").textContent= st.p===orig ? `Coach asked ${money(orig)} / week` : `Coach asked ${money(orig)} / week · You propose ${money(st.p)} / week`;
     const off=orig>0?(orig-st.p)/orig:0, h=$("#co-hint");
@@ -9423,8 +9447,17 @@ function openCounterSheet(o){
     $("#co-s2").textContent=`You would pay at most ${money(now)}`+(d>0?` - ${money(d)} less`:d<0?` - ${money(-d)} more`:"");
   };
   const clamp=(k,v)=>k==="wk"?Math.min(104,Math.max(1,v)):k==="s"?Math.min(14,Math.max(1,v)):Math.max(0,Math.round(v*100)/100);
-  w.querySelectorAll("[data-co]").forEach(b=>b.addEventListener("click",()=>{ const k=b.dataset.co, d=Number(b.dataset.d); st[k]=clamp(k,st[k]+d*(k==="p"?step:1)); prev(); }));
-  const r=$("#co-range"); if(r) r.addEventListener("input",()=>{ st.p=clamp("p",Number(r.value)); prev(); });
+  w.querySelectorAll("[data-co]").forEach(b=>b.addEventListener("click",()=>{ const k=b.dataset.co, d=Number(b.dataset.d);
+    if(k==="s"){ const unit=st.per!=null?st.per:(st.s?st.p/st.s:0); st.s=clamp("s",st.s+d); st.p=clamp("p",unit*st.s); }   /* JT: more or fewer sessions keep the per-session price */
+    else { st[k]=clamp(k,st[k]+d*(k==="p"?step:1)); if(k==="p") st.per=null; }
+    prev(); }));
+  const r=$("#co-range"); if(r) r.addEventListener("input",()=>{ st.p=clamp("p",Number(r.value)); st.per=null; prev(); });
+  /* JT (owner 2026-12-11): type any price per session (e.g. 2.6667) - not limited to the slider or the steps. The week is
+     per session × sessions, rounded to the cent (money moves in cents): 2.6667 × 3 = 8.00 / week, i.e. 2.6667 a session. */
+  const per=$("#co-per"); if(per){
+    per.addEventListener("input",()=>{ const v=Number(String(per.value).replace(",",".").replace(/[^0-9.]/g,"")); if(!isNaN(v)&&per.value.trim()!==""){ st.per=v; st.p=clamp("p",v*st.s); prev(); } });
+    per.addEventListener("blur",()=>prev());
+  }
   w.querySelectorAll("[data-chip]").forEach(c=>c.addEventListener("click",()=>{ c.classList.toggle("on"); }));
   $("#co-cancel").addEventListener("click",closeSheet);
   prev();

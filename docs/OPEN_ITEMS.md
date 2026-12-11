@@ -11,8 +11,6 @@ Only items not yet done. (O) = owner, (C) = Claude. Codes link to `## XX.` secti
 | **IA** phases 2-3 | Trainee Home bento layout; "Needs you" list (phase 1 built) | (C) build / owner go |
 | **JQ** copy | "10-20 % off" counter tip is a placeholder, not data | Owner confirm or change |
 | Admin **Review** tab icon | Still the ★ glyph | Owner: OpenArt or not |
-| **JS** | Claimed points recorded server-side, no re-claim on another device | (C) build |
-| **JT** | Counter offer: type an exact price per session (e.g. EUR 2.6667) | (C) build |
 | Older confirms | 🎯 / ↩ / 📝 emoji icons in some confirm dialogs | Owner: line icons? |
 | **FZ** | Sound effects are placeholders (designed files / L2 later) | Later |
 
@@ -37,7 +35,7 @@ Only items not yet done. (O) = owner, (C) = Claude. Codes link to `## XX.` secti
 **DK** pilot price and terms with coaches · **BU / DF** walk the test day · coach invitations + Founding grant SQL · **BP** seed trainee goals (remove the 12 demo goals from **HW** first) · **BL** first real transaction · **CB** launch timeline after the pilot.
 
 ## 4. Owner tests waiting
-`docs/TEST_QUEUE.md`: **128 unticked lines** (security ones first, then GC pull-to-refresh, HA-HZ, IB-JR features). Not yet queued: JN-JR (offer view, Library icon, confirm, counter offer, decline with reason).
+`docs/TEST_QUEUE.md`: **128 unticked lines** (security ones first, then GC pull-to-refresh, HA-HZ, IB-JR features). Added 2026-12-11: JS-T1 (claims on a second device), JT-T1 (exact per-session price). Not yet queued: JN-JR (offer view, Library icon, confirm, counter offer, decline with reason).
 SQL journal: 2 read-only checks still `given` (GE refund status, GI-2 test alert).
 
 ## 5. Logged, not started

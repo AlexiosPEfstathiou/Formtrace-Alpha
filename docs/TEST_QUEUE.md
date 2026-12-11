@@ -176,3 +176,7 @@ Front camera, filming yourself, on your Android phone. Then once with the back c
 ## Done already (for reference)
 - FZ sounds and their Settings switches — **pass** ("the sounds work", 2026-11-05).
 - EJ part 3 (a card dispute cancels the goal) — being tested from the **personal account**.
+
+## Home and offers (2026-12-11, personal account)
+- [ ] **JS-T1** Claim a daily task (and the +10 day bonus) on the phone, then open Home on the computer (or another browser): those tasks show "✓ +N", no Claim button, the bonus is not offered again.
+- [ ] **JT-T1** On an offer, Propose a change: type 2.6667 in "per session" (3 sessions) - the week shows EUR 8; add a session - the week shows EUR 10.67 and the box still reads 2.6667; send it and check the coach sees EUR 8 / week (or 10.67).

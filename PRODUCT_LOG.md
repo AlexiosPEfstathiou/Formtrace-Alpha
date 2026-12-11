@@ -46,8 +46,8 @@ the list below are done, superseded, or parked (bottom).
 **BH** marketplace polish feedback · **CN** remaining test-day findings.
 **After EG (C):** ~~**EK**~~ coach-ends-goal part 1 built 2026-11-02 (credit at checkout = **FC**, before go-live) · ~~**EL**~~ fast-review mark + 7-day release built 2026-11-02.
 **SECURITY (review 2026-11-10) - status 2026-11-11:** ~~GD~~ (lock + backstop) ~~GE~~ (all three webhook functions protected; the old unprotected `push-send` copy `smooth-service` found and deleted) ~~GF~~ ~~GG~~ ~~GH~~ - all built, all SQL run. **Left before live keys (DW): the owner tests GD-T1, GF-T2..T4, GG-T1..T6, GH-T2..T5.** Then GI hardening (~~GI-1 policies~~ run 2026-11-11, GI-2 Stripe events (built 2026-11-11: SQL given, webhook to redeploy, 4 events to add in Stripe), GI-3 library pin (built 2026-11-11) + CSP (next, behind a test switch), GI-4 Edge Function errors / origin), GJ code health.
-**JT (2026-12-11, owner): counter offer - type the exact price per session (e.g. EUR 2.6667), not limited to the slider steps - LOGGED.**
-**JS (2026-12-11, owner): claimed points must be marked in the database, so a claim never shows again on another device or after signing in again - LOGGED.**
+**JT (2026-12-11, owner): counter offer - type the exact price per session (e.g. EUR 2.6667), not limited to the slider steps - BUILT.**
+**JS (2026-12-11, owner): claimed points must be marked in the database, so a claim never shows again on another device or after signing in again - BUILT (SQL applied).**
 **JR (2026-12-11, owner): Decline asks for a reason that reaches the coach - BUILT (SQL applied).**
 **JQ (2026-12-11, owner): counter offer (Propose a change) redesigned - price first, nudges a fair counter - BUILT.**
 **JP (2026-12-11, owner): on-theme confirm dialog (all confirms) + Accept-offer facts - BUILT.**
@@ -2028,19 +2028,20 @@ updated. No SQL. Process: the anchor counter caught a miscount (7 edits, not 8) 
 duplicates (two wiring copies) and reverted before anything was written.
 
 ---
-## JT. Counter offer: exact price per session - LOGGED (owner, 2026-12-11 16:23)
+## JT. Counter offer: exact price per session - BUILT 2026-12-11 (owner, 2026-12-11 16:23)
 
 **Owner:** "Counter offer should have the ability to select the exact amount per session, not limited by the bar. If I wanna do 2.6667 euro per session I should be able to do it."
 **Current state (JQ):** the price is per **week**, changed by − / + steps (EUR 0.50 / 1 / 5 by price size) or the slider (50-120 % of the coach's price); no typed entry, no per-session view.
 **To decide when building:** let the trainee type a per-session amount (and keep per week in step: weekly = per session × sessions / week); how many decimals to store - `counter_weekly_cents` is whole cents, so EUR 2.6667 × 3 = EUR 8.0001 / week rounds to EUR 8.00 (store per-session in a new column, or round and show the rounded figure). Slider and steppers stay as shortcuts.
-**Not done:** nothing built yet.
+**Built 16:45:** an exact "per session" box under the weekly price (`#co-per`, decimal keyboard, comma accepted, up to 4 decimals shown). Typing it sets the week = per session × sessions, rounded to the cent (money moves in cents; `counter_weekly_cents` unchanged, no SQL): EUR 2.6667 × 3 = EUR 8.00 / week = EUR 2.6667 a session. The typed figure is kept as the source while sessions change (4 sessions -> EUR 10.67 / week, box still 2.6667); the − / + price steps and the slider clear it and work on the week again. Typed values are not limited to the slider range. Checked in a browser mock (2.6667 -> EUR 8; +1 session -> EUR 10.67, 2.6667 kept); not tested on a phone.
 
-## JS. Claimed points recorded in the database - LOGGED (owner, 2026-12-11 16:23)
+## JS. Claimed points recorded in the database - BUILT 2026-12-11, SQL applied (owner, 2026-12-11 16:23)
 
 **Owner:** "Claiming points for tasks should be marked in the database so a user does not have to reclick / reclaim points when they log again through a device or computer."
 **Current state (first look, to verify when building):** the claims themselves go through server functions (`claim_daily_task`, `claim_daily_bonus`, `claim_weekly_quest`), but parts of the "already claimed / day complete" state on Home are read from the browser's local storage (e.g. `ft-dcdone-<user>-<date>` for the day bonus and the card flip), so a new device or a cleared browser can show a Claim button again for points already paid.
 **To do:** the Home card reads claimed state for every daily task, the day bonus and weekly quests from the server (points ledger / claim records) on load; local storage only as a cache; check the claim functions refuse a second claim (no double pay).
-**Not done:** nothing built yet.
+**Built 16:40:** server `my_daily_claims(day)` (read-only, security definer, own rows only, authenticated execute) returns today's claimed keys from `points_ledger` refs `daily:<task>:<user>:<day>` (workout vs rest told apart by the reason; `all` = the day bonus). Home's checklist calls it before drawing (`syncDailyClaims`, cached 30 s) and writes the result into the local cache keys the card already reads, so a claimed task shows "✓ +N", the day bonus shows no Claim and the card may flip; claimed tick tasks (Slept 8 hours, budget, rest day) show done on every device. The claim functions were already safe against double pay (`on conflict (ref) do nothing`). Verified as the owner's user: today = all, login, macros, sleep, weigh. Weekly quests already came from the server (`weekly_quests_sync`). Not tested on a second device yet (JS-T1).
+
 
 ## JR. Decline with a reason - BUILT (personal account, SQL applied via MCP)
 
