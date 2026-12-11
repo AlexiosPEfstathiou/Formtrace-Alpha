@@ -46,6 +46,7 @@ the list below are done, superseded, or parked (bottom).
 **BH** marketplace polish feedback · **CN** remaining test-day findings.
 **After EG (C):** ~~**EK**~~ coach-ends-goal part 1 built 2026-11-02 (credit at checkout = **FC**, before go-live) · ~~**EL**~~ fast-review mark + 7-day release built 2026-11-02.
 **SECURITY (review 2026-11-10) - status 2026-11-11:** ~~GD~~ (lock + backstop) ~~GE~~ (all three webhook functions protected; the old unprotected `push-send` copy `smooth-service` found and deleted) ~~GF~~ ~~GG~~ ~~GH~~ - all built, all SQL run. **Left before live keys (DW): the owner tests GD-T1, GF-T2..T4, GG-T1..T6, GH-T2..T5.** Then GI hardening (~~GI-1 policies~~ run 2026-11-11, GI-2 Stripe events (built 2026-11-11: SQL given, webhook to redeploy, 4 events to add in Stripe), GI-3 library pin (built 2026-11-11) + CSP (next, behind a test switch), GI-4 Edge Function errors / origin), GJ code health.
+**JU (2026-12-11, finding): a week with more sessions than agreed can be charged above its weekly price (EUR 10.50 on EUR 9) - LOGGED, fix proposed.**
 **JT (2026-12-11, owner): counter offer - type the exact price per session (e.g. EUR 2.6667), not limited to the slider steps - BUILT.**
 **JS (2026-12-11, owner): claimed points must be marked in the database, so a claim never shows again on another device or after signing in again - BUILT (SQL applied).**
 **JR (2026-12-11, owner): Decline asks for a reason that reaches the coach - BUILT (SQL applied).**
@@ -1367,7 +1368,8 @@ needs a header), so it will ship behind a test switch (`?csp=1`) for the owner t
 - **Live database vs the app - all clear:** every one of the **96 RPCs** the app calls exists and `authenticated` can execute it; every one of the **46 tables** it queries exists; **no public table without row-level security**. New `tools/db-check.mjs` prints that check as one SQL query (expected four empty arrays) - run it after big SQL changes or before go-live.
 - Root tidy: the duplicate `migrations_default_interval_exercise.sql` (identical to the copy in `supabase/`) removed. `check.ps1.txt` is already gone. `smoke-test.html` kept (documented backend verifier in PORT-BRIEF; excluded from the published site by `_config.yml`).
 - Duplicate element ids: none left in the page; `au-toggle` appears twice only because the sign-in switch rewrites its own text (not a real duplicate).
-**Still open (GJ part 2):** a current `schema.sql` generated from the live database (12 of 53 tables described); tests for the money rules (refund amounts, weekly releases, credit) + the GD query as a standing check; log the empty `catch` blocks next to payments; button roles / accessibility labels on tappable elements.
+**Part 2a done 2026-12-11 17:45 - money-rule tests:** `supabase/tests/money_rules.sql` runs the real `recompute_cycle`, `queue_refund` and `queue_weekly_releases` on made-up goals inside one transaction and rolls everything back (the two Stripe webhook triggers are switched off inside it too; checked afterwards: no test rows left, both triggers on). 17 scenario tests (weekly charge, card refund with the week in progress kept, credit-funded refund back as credit, comp goal, no second refund, active goal refused, weekly release, neutral week, release cap) + 6 read-only checks on live data. **Result: all pass except one rule finding - JU** (a week with more sessions than agreed can cost more than the weekly price; test 4 now fails on purpose until fixed). No live week has been overcharged (check 25 = 0).
+**Still open (GJ part 2):** a current `schema.sql` generated from the live database (12 of 53 tables described); log the empty `catch` blocks next to payments; button roles / accessibility labels on tappable elements.
 
 - `supabase/schema.sql` describes 12 of 53 tables and the 118 migrations have no order outside `SQL_JOURNAL.md`: number them or
   generate a current schema, so the database can be rebuilt from the repo.
@@ -2034,6 +2036,12 @@ updated. No SQL. Process: the anchor counter caught a miscount (7 edits, not 8) 
 duplicates (two wiring copies) and reverted before anything was written.
 
 ---
+## JU. Weekly charge can exceed the weekly price - FINDING (GJ money tests, 2026-12-11 17:45)
+
+**Found by** `supabase/tests/money_rules.sql` test 4. `recompute_cycle` caps the reviewed sessions at the agreed number, but adds the missed-session charge on top without a cap: EUR 9 / week, 3 agreed, 50 % for a missed session; a week holding 4 reviewed + 1 missed is charged 9.00 + 1.50 = **10.50**. The trainee's Payment details says the committed total "is the ceiling: you pay only for sessions actually reviewed".
+**How likely:** low - `close_week` moves extra sessions to the following week when it is over the cap, and coaches assign up to the cap; but the charge function itself has no ceiling. **Live data: no week charged above its weekly price** (check 25 = 0).
+**Proposed fix (needs owner go - money rule):** count missed sessions only up to the agreed sessions left after the reviewed ones: `missed_billable = least(missed, agreed - least(reviewed, agreed))`, so a week never exceeds the weekly price. Then test 4 passes.
+
 ## JT. Counter offer: exact price per session - BUILT 2026-12-11 (owner, 2026-12-11 16:23)
 
 **Owner:** "Counter offer should have the ability to select the exact amount per session, not limited by the bar. If I wanna do 2.6667 euro per session I should be able to do it."

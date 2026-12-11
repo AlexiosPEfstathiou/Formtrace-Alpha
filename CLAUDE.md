@@ -48,6 +48,7 @@ service worker. No build step. Hosted on GitHub Pages from `main`; backend Supab
    (TDZ) and the whole app hung on "Starting Formtrace" - **top-level code must not call anything that reads a const declared
    further down; do such work inside a function that runs later.**
    **Database check (GJ, 2026-12-11):** after SQL changes, `node tools/db-check.mjs` prints one query; run it (MCP or SQL editor) - all four arrays must be empty (every RPC exists + callable, every table exists, RLS everywhere).
+   **Money tests (GJ, 2026-12-11):** after any change to a payment function, run `supabase/tests/money_rules.sql` as one query - it rolls itself back; every row must say pass = true.
    (`tools/gate.ps1` runs all three on the original Windows machine; its paths are
    hard-coded there.) Push only when **anchors all landed AND the gate passed**.
 4. **No `//` comments inserted mid-line** in a one-line JS statement — it comments out
@@ -71,7 +72,7 @@ service worker. No build step. Hosted on GitHub Pages from `main`; backend Supab
     done, and any mistake made on the way.
 
 ## Conventions
-- New product items take the next two-letter code (last used: **JT**; next **JU**) - **always check the log for the highest code before allocating: both accounts write items**,
+- New product items take the next two-letter code (last used: **JU**; next **JV**) - **always check the log for the highest code before allocating: both accounts write items**,
   with an entry under its own `## XX.` heading and a row in the index table.
 - Copy: British English, sentence case, no exclamation-mark spam; buttons say what
   happens ("I've paid", "Received ✓").
