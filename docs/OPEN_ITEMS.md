@@ -7,6 +7,7 @@ Only items not yet done. (O) = owner, (C) = Claude. Codes link to `## XX.` secti
 |---|---|---|
 | **IY** 5-6 | Calendar session detail and replay redesigns | Owner screenshots |
 | **JG** | Measurements tile reported "below Personal bests" (order unchanged since 25 Nov) | Owner screenshot |
+| **JZ** | Landing page hero loops (3) + pitch race + 2 benefit sections - OpenArt stills/clips one by one | In progress |
 | Older confirms | Line icons for 🎯 / ↩ / 📝 / ⭐ confirms - on the OpenArt shopping list (DESIGN_ASSETS) | Owner go to generate |
 | **FZ** | Sound effects are placeholders (designed files / L2 later) | Later |
 

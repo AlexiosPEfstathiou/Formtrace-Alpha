@@ -46,6 +46,7 @@ the list below are done, superseded, or parked (bottom).
 **BH** marketplace polish feedback · **CN** remaining test-day findings.
 **After EG (C):** ~~**EK**~~ coach-ends-goal part 1 built 2026-11-02 (credit at checkout = **FC**, before go-live) · ~~**EL**~~ fast-review mark + 7-day release built 2026-11-02.
 **SECURITY (review 2026-11-10) - status 2026-11-11:** ~~GD~~ (lock + backstop) ~~GE~~ (all three webhook functions protected; the old unprotected `push-send` copy `smooth-service` found and deleted) ~~GF~~ ~~GG~~ ~~GH~~ - all built, all SQL run. **Left before live keys (DW): the owner tests GD-T1, GF-T2..T4, GG-T1..T6, GH-T2..T5.** Then GI hardening (~~GI-1 policies~~ run 2026-11-11, GI-2 Stripe events (built 2026-11-11: SQL given, webhook to redeploy, 4 events to add in Stripe), GI-3 library pin (built 2026-11-11) + CSP (next, behind a test switch), GI-4 Edge Function errors / origin), GJ code health.
+**JZ (2026-12-12, owner): landing page hero loops + benefits - interview done, plan agreed, OpenArt generation started one by one - IN PROGRESS.**
 **JY (2026-12-11, owner): the coach sees a trainee with the modern Weeks / Month calendar - Assign, calorie goal and call on the week - BUILT.**
 **JX (2026-12-11, owner): coach points are claimed (Claim +N on Home), Calls / Calories tasks open trainees alphabetically and centre on the calls / nutrition goal - BUILT (SQL applied); modern calendar for coaches -> JY.**
 **JW (2026-12-11, owner): a countered offer is locked for the trainee until the coach answers; Accept / Decline / Propose a change re-check the offer first - BUILT (SQL applied).**
@@ -2043,6 +2044,23 @@ updated. No SQL. Process: the anchor counter caught a miscount (7 edits, not 8) 
 duplicates (two wiring copies) and reverted before anything was written.
 
 ---
+## JZ. Landing page: hero loops and benefits - IN PROGRESS (personal account)
+
+**Interview 2026-12-12 16:13-16:57 (owner answers):**
+- **Audience:** trainees first (coaches keep their lower section).
+- **Lead benefit / headline:** "Coaches compete for you"; hero button **"Post your goal - free"**.
+- **Hero loops: AI mood shots (OpenArt), three themes:**
+  1. **Home:** a chubby 30-year-old white man doing incline push-ups on his kitchen counter, looking at his phone for real-time form feedback; the Formtrace lines exactly as in the app.
+  2. **Coach feedback:** like a video call - the middle-aged woman trainee's set is the main picture, the young ginger (Irish) woman coach on the phone's front camera bottom right; the video pauses and the coach circles an area while explaining (to read as the app's coach feedback recording, not a live call - Claude's note).
+  3. **Comparison:** side by side - the chubby man's bodyweight squat next to a young Black man's reference squat (coach), both traced.
+- **People:** ordinary people, as cast above.
+- **Under the hero:** an animated **pitch race** (a goal card, three coach offers slide in with price + pitch video, the trainee taps one).
+- **Further sections:** "Form traced, coach sees it" and "Pay only for reviewed sessions".
+- **Lines:** OpenArt makes clean clips with no lines; the app's own tracer is run on them so the lines are genuinely ours; pause, circle and side-by-side composed in code.
+- **Model:** owner: no Vivix; **Veo 3.1 lite, 1080p, 9:16, 4 s, no sound (120 credits a clip)** - chosen over Kling 3.0 (same price, sharper); a clip can go to 6 s (180) if a rep does not fit.
+- **Order:** character stills first (~40 each) as start frames for consistent faces, then **one video at a time** so the owner can correct early. Estimate 800-1,400 credits.
+**Progress:** 16:57 still 1 requested (the chubby man, kitchen, incline push-up start, phone's point of view).
+
 ## JY. Modern calendar on the coach's view of a trainee - BUILT (personal account)
 
 **Owner 2026-12-11 (answer to the JX question): "Build it for coaches".**
