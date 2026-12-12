@@ -2060,6 +2060,11 @@ duplicates (two wiring copies) and reverted before anything was written.
 - **Model:** owner: no Vivix; **Veo 3.1 lite, 1080p, 9:16, 4 s, no sound (120 credits a clip)** - chosen over Kling 3.0 (same price, sharper); a clip can go to 6 s (180) if a rep does not fit.
 - **Order:** character stills first (~40 each) as start frames for consistent faces, then **one video at a time** so the owner can correct early. Estimate 800-1,400 credits.
 **Progress:** 16:57 still 1 requested (the chubby man, kitchen, incline push-up start, phone's point of view).
+- 16:59 owner: no phone in frame -> still 1 redone; 17:01 approved. Clip 1 (Veo 3.1 lite, push-up, same still as first and last frame) made; owner moved on 17:07.
+- 17:07 still 2 (middle-aged woman, dumbbell Romanian deadlift, living room, side-on) - exercise chosen by Claude; 17:13 owner: build the video; clip 2 made (Veo).
+- **17:18 owner finding: OpenArt does not understand fitness movements - "embarrassing for the fitness community"; everything else looks great.** Same problem seen on the loading video. **Decision:** motion from a real reference clip via OpenArt **Recreate Video** (video-swap): the owner films the correct rep, OpenArt swaps in the approved cast and room, keeping the motion; our tracer then runs on it.
+- 17:22 owner's RDL reference (15 s, 4K portrait); trimmed to one rep 9.0-13.2 s, 1080x1920, no sound (docs-free, sent to the owner, uploaded through the picker). Claude noted the rep bends the knees a lot (reads closer to a deadlift) and has no dumbbells.
+- **Price (quoted by OpenArt for 4.2 s, 9:16):** 1080p 1,580 / 720p 675 / **480p 345** credits; Claude recommended 480p (landing frames ~300 px wide; lines drawn in code at full sharpness). Four movement clips at 480p ~1,380. **17:27 owner: go** - RDL Recreate Video at 480p running (345).
 
 ## JY. Modern calendar on the coach's view of a trainee - BUILT (personal account)
 
