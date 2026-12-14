@@ -6,7 +6,7 @@ updates PRODUCT_LOG. Grouped by where you will be in the app. Created 2026-11-05
 Tip: allow ~10 minutes after a change for the phone to pick up the new version (close and reopen the app).
 
 ## Landing page (JZ, 2026-12-14)
-- [ ] **JZ-T1** Signed out on formtrace.ie (phone and computer): the middle phone plays the traced push-up and the right phone the coach-feedback loop (pause, circle, coach in the corner); both loop silently and the coach's corner picture is not cut off.
+- [x] **JZ-T1** (owner 2026-12-14 11:48: looks good) Signed out on formtrace.ie (phone and computer): the middle phone plays the traced push-up and the right phone the coach-feedback loop (pause, circle, coach in the corner); both loop silently and the coach's corner picture is not cut off.
 
 ## Brand icons (EW, 2026-11-23)
 - [ ] **EW-T1** New deep-gold F icon: the browser tab shows it; on the phone, remove and re-add the app to the home screen (icons are cached at install) and check the home-screen icon (outline F); a notification shows the white F in the status bar.
