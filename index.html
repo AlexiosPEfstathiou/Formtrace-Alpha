@@ -104,7 +104,7 @@ if(!off&&sessionStorage.getItem('ft-lp-off'))off=true;if(off)R.classList.add('lp
     box-shadow:0 0 28px rgba(232,185,35,.28),0 20px 50px rgba(0,0,0,.5)}
   #landing .lp-main .lp-scr{outline-color:var(--g);box-shadow:0 0 44px rgba(232,185,35,.45),0 24px 60px rgba(0,0,0,.55)}
   #landing .lp-scr img,#landing .lp-scr video{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
-  #landing .lp-scr .lp-fig{display:block;width:100%;height:100%;object-fit:cover}
+  #landing .lp-scr video{object-position:center}#landing [data-lp-slot="2"] .lp-scr video{object-position:40% center}#landing .lp-scr .lp-fig{display:block;width:100%;height:100%;object-fit:cover}
   #landing .lp-phone figcaption{margin-top:12px;font-size:14.5px;color:#C9D3DA;font-weight:600}
   #landing .lp-main figcaption{color:var(--g)}
   #landing .lp-side{transform:translateY(18px)}
@@ -2783,7 +2783,7 @@ T(fade,9000);
             <circle cx="222" cy="96" r="6.5"><animate attributeName="cx" values="222;237;237;222" keyTimes="0;.45;.6;1" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1" dur="3.4s" repeatCount="indefinite"/><animate attributeName="cy" values="96;178;178;96" keyTimes="0;.45;.6;1" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1" dur="3.4s" repeatCount="indefinite"/></circle>
           </g>
         </svg></div><figcaption>Your form, traced</figcaption></figure>
-            <figure class="lp-phone lp-side" data-lp-slot="2"><div class="lp-scr"><img src="img/lp-notify.webp" alt="Formtrace notifications: a call from your coach, today's log and your weekly check-in" loading="lazy" width="360" height="720"></div><figcaption>Your coach, in touch</figcaption></figure>
+            <figure class="lp-phone lp-side" data-lp-slot="2"><div class="lp-scr"><img src="img/lp-notify.webp" alt="Formtrace notifications: a call from your coach, today's log and your weekly check-in" loading="lazy" width="360" height="720"></div><figcaption>Your coach's feedback</figcaption></figure>
           </div>
         </div>
       </section>
@@ -2869,10 +2869,10 @@ T(fade,9000);
   var s=document.getElementById('lp-fig');try{if(s&&window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches&&s.pauseAnimations){s.pauseAnimations();s.setCurrentTime(1.7);}}catch(e){}})();</script>
 <script>/* IR: video slots (owner's recordings of the app - add the file names here; they replace the stills, muted and lazy),
    and the sticky Try button on phones once the hero button has scrolled away */
-(function(){var LP_VIDEOS=[null,null,null];
+(function(){var LP_VIDEOS=[null,'img/lp/lp-pushup.mp4','img/lp/lp-coach.mp4'];
   try{var slots=document.querySelectorAll('#landing [data-lp-slot]');
     for(var i=0;i<slots.length;i++){var src=LP_VIDEOS[+slots[i].getAttribute('data-lp-slot')];if(!src)continue;
-      var v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='none';v.setAttribute('data-src',src);
+      var v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='none';v.setAttribute('data-src',src);v.poster=src.replace('.mp4','-poster.webp');v.setAttribute('aria-hidden','true');
       var scr=slots[i].querySelector('.lp-scr');scr.innerHTML='';scr.appendChild(v);}
     var vids=document.querySelectorAll('#landing video[data-src]');
     if(vids.length&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.getAttribute('data-src');var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();});},{root:document.getElementById('landing'),threshold:.4});

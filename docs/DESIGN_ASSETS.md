@@ -229,3 +229,6 @@ use) or CC0 libraries (e.g. Kenney UI Audio, Freesound CC0). Until then the app 
 | Home bento tiles (IA phase 2) | Code | 3 + 3 tiles (Streak, Points, Level / Calories, Weight sparkline, Reviews), New review cards with gold play disc; concept docs/brand/home-concept-b-dark.png, preview docs/brand/home/bento-preview.png |
 | Coach counter panel + arrows-balance icon (JV) | L1 | built 2026-12-11 | traced icon docs/brand/icons/counter-scale.svg; concept docs/brand/journey/coach-counter-concept.png |
 | Coach calendar (JY) | Code | Weeks / Month as on the trainee tab; gold Assign, dashed calorie-goal / call chips; preview docs/brand/journey/coach-calendar-preview.png |
+| Landing loop 1 - home push-up (JZ) | L1 | `img/lp/lp-pushup.mp4` + poster; owner's rep, OpenArt Recreate Video (person only, 480p), lines by our tracer (app drawFigure); 540x960, 4 s, no sound |
+| Landing loop 2 - coach feedback (JZ) | L1 | `img/lp/lp-coach.mp4` + poster; traced RDL + Veo coach clip in gold corner frame, pause + gold circle on hips, "Maximise your squat depth"; 540x960, 7 s, no sound |
+| Landing loop 3 - squat comparison (JZ) | L1 | Pending: owner's two side-on squats -> person-only swaps -> traced, side by side in code |
