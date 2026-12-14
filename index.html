@@ -119,6 +119,38 @@ if(!off&&sessionStorage.getItem('ft-lp-off'))off=true;if(off)R.classList.add('lp
   #landing .lp-ic svg{width:34px;height:34px;flex:0 0 34px;filter:drop-shadow(0 0 6px rgba(232,185,35,.35))}
   #landing .lp-why p,#landing .lp-steps p{margin:0;color:#A9B5BF;font-size:14.5px}
   #landing .lp-sec{padding:60px 0 40px;text-align:center}
+  /* JZ: pitch race + feature sections */
+  #landing .lp-sub{color:#C9D3DA;font-size:17px;max-width:36em;margin:-12px auto 30px}
+  #landing .lp-race{max-width:560px;margin:0 auto;text-align:left}
+  #landing .lp-goal{display:flex;flex-direction:column;gap:4px;padding:18px 20px;border-radius:20px;background:#12171C;border:1.5px solid rgba(232,185,35,.55);box-shadow:0 0 26px rgba(232,185,35,.18)}
+  #landing .lp-goal b{font-family:var(--lp-display);font-size:21px;color:#EEF3F6}#landing .lp-goal span{color:#8593A0;font-size:14.5px}
+  #landing .lp-tag{align-self:flex-start;font-size:11.5px!important;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--g)!important}
+  #landing .lp-offers{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+  #landing .lp-offer{position:relative;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:#12171C;border:1px solid #232C35;
+    opacity:0;transform:translateX(40px);animation:lpofr 9s calc(var(--d)*.9s + .4s) infinite}
+  #landing .lp-offer div{flex:1;display:flex;flex-direction:column}#landing .lp-offer div b{color:#EEF3F6;font-size:15.5px}#landing .lp-offer div span{color:#8593A0;font-size:13px}
+  #landing .lp-av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#1C232A;color:var(--g);font-weight:800;font-size:13.5px;border:1.5px solid rgba(232,185,35,.5)}
+  #landing .lp-vid{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1.5px solid rgba(232,185,35,.6)}#landing .lp-vid svg{width:16px;height:16px;fill:var(--g)}
+  #landing .lp-price{font-family:var(--lp-display);font-weight:800;color:var(--g);font-size:19px}#landing .lp-price small{font-family:inherit;font-weight:600;font-size:12px;color:#8593A0}
+  #landing .lp-chosen{position:absolute;right:12px;top:-11px;display:flex;align-items:center;gap:4px;background:var(--g);color:#0B0E11;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px 3px 6px;opacity:0;animation:lpchose 9s .4s infinite}
+  #landing .lp-chosen svg{width:14px;height:14px;fill:none;stroke:#0B0E11;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  #landing .lp-pick{animation:lpofr 9s calc(var(--d)*.9s + .4s) infinite,lppick 9s .4s infinite}
+  @keyframes lpofr{0%{opacity:0;transform:translateX(40px)}8%,90%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+  @keyframes lppick{0%,55%{border-color:#232C35;box-shadow:none}62%,92%{border-color:var(--g);box-shadow:0 0 24px rgba(232,185,35,.4)}100%{border-color:#232C35;box-shadow:none}}
+  @keyframes lpchose{0%,58%{opacity:0;transform:scale(.6)}64%,90%{opacity:1;transform:none}100%{opacity:0}}
+  #landing .lp-eg{font-size:12.5px;color:#6E7B87;margin:12px 0 0;text-align:center}
+  #landing .lp-feat{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;text-align:left;max-width:980px;margin:0 auto}
+  #landing .lp-pay{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center}
+  #landing .lp-ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+  #landing .lp-ticks li{display:flex;gap:12px;align-items:flex-start;color:#C9D3DA;font-size:17px;line-height:1.45}#landing .lp-ticks b{color:#EEF3F6}
+  #landing .lp-ticks svg{flex:0 0 26px;width:26px;height:26px;padding:4px;border-radius:50%;background:rgba(232,185,35,.14);fill:none;stroke:var(--g);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  #landing .lp-week{padding:18px;border-radius:20px;background:#12171C;border:1.5px solid rgba(232,185,35,.55);box-shadow:0 0 26px rgba(232,185,35,.16)}
+  #landing .lp-wk-h{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#8593A0;margin-bottom:8px}#landing .lp-wk-h b{color:#C9D3DA}
+  #landing .lp-wk-r{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #232C35;font-size:14.5px;color:#C9D3DA}
+  #landing .lp-wk-r em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--g)}#landing .lp-wk-r.miss em{color:#8593A0}#landing .lp-wk-r b{color:#EEF3F6}
+  #landing .lp-wk-t{display:flex;justify-content:space-between;padding-top:12px;border-top:1.5px solid rgba(232,185,35,.45);font-weight:700;color:#EEF3F6}#landing .lp-wk-t b{color:var(--g);font-family:var(--lp-display);font-size:22px}
+  @media (max-width:760px){ #landing .lp-pay{grid-template-columns:minmax(0,1fr)} }
+  @media (prefers-reduced-motion:reduce){ #landing .lp-offer,#landing .lp-pick,#landing .lp-chosen{animation:none;opacity:1;transform:none} #landing .lp-pick{border-color:var(--g)} }
   #landing .lp-sec h2{color:var(--g)}
   #landing .lp-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;position:relative}
   #landing .lp-steps::before{content:"";position:absolute;left:16.6%;right:16.6%;top:34px;height:2px;background:linear-gradient(90deg,var(--g3),var(--g),var(--g3));opacity:.8}
@@ -2686,15 +2718,15 @@ T(fade,9000);
         <a href="#lp-how-h" class="lp-navl">How it works</a>
         <a href="#lp-end-h" class="lp-navl">For coaches</a>
         <button type="button" class="lp-signin" data-lp-go="signin">Sign in</button>
-        <button type="button" class="lp-cta lp-cta-sm" data-lp-go="signup">Try Formtrace</button>
+        <button type="button" class="lp-cta lp-cta-sm" data-lp-go="signup">Post your goal</button>
       </nav>
     </header>
     <main>
       <section class="lp-hero" aria-labelledby="lp-h1">
         <div class="lp-copy">
-          <h1 id="lp-h1">A real coach for every rep you record</h1>
-          <p class="lp-lead">Post your goal and coaches pitch you their plan. You record your sets on your phone, Formtrace traces your form in gold, and your coach reviews every session.</p>
-          <button type="button" class="lp-cta lp-pulse" id="lp-main-cta" data-lp-go="signup">Try Formtrace - it's free <span aria-hidden="true">&rarr;</span></button>
+          <h1 id="lp-h1">Coaches compete for you</h1>
+          <p class="lp-lead">Post your goal. Coaches pitch you their plan and price, and you choose. Then record your sets on your phone - Formtrace traces your form in gold and your coach reviews every rep.</p>
+          <button type="button" class="lp-cta lp-pulse" id="lp-main-cta" data-lp-go="signup">Post your goal - free <span aria-hidden="true">&rarr;</span></button>
           <p class="lp-note">You only pay for a goal when you accept a coach's offer.</p>
         </div>
         <div class="lp-show" aria-labelledby="lp-show-h">
@@ -2755,6 +2787,49 @@ T(fade,9000);
           </div>
         </div>
       </section>
+      <!-- JZ (owner 2026-12-12): pitch race - coaches compete for your goal (illustrative example, marked as such) -->
+      <section class="lp-sec lp-race-sec" aria-labelledby="lp-race-h">
+        <h2 id="lp-race-h">Post once. Coaches pitch. You choose.</h2>
+        <p class="lp-sub">Describe your goal in a minute. Coaches send you their plan, a short pitch video and a weekly price - you compare and pick the one that fits.</p>
+        <div class="lp-race" id="lp-race" aria-label="Example: three coaches pitch for one goal and the trainee chooses one">
+          <div class="lp-goal"><span class="lp-tag">Your goal</span><b>Lose 6 kg before summer</b><span>12 weeks · 3 sessions a week · at home</span></div>
+          <ol class="lp-offers">
+            <li class="lp-offer" style="--d:0"><span class="lp-av" aria-hidden="true">AM</span><div><b>Aoife M.</b><span>★ 4.9 · Fat loss</span></div><span class="lp-vid" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z"/></svg></span><span class="lp-price">€24<small>/week</small></span></li>
+            <li class="lp-offer" style="--d:1"><span class="lp-av" aria-hidden="true">DK</span><div><b>Daniel K.</b><span>★ 4.8 · Strength</span></div><span class="lp-vid" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z"/></svg></span><span class="lp-price">€19<small>/week</small></span></li>
+            <li class="lp-offer lp-pick" style="--d:2"><span class="lp-av" aria-hidden="true">SR</span><div><b>Sinéad R.</b><span>★ 5.0 · Home training</span></div><span class="lp-vid" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z"/></svg></span><span class="lp-price">€21<small>/week</small></span><span class="lp-chosen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12l3 3 5-6"/></svg>You chose</span></li>
+          </ol>
+          <p class="lp-eg">Example for illustration - names and prices are not real offers.</p>
+        </div>
+      </section>
+      <!-- JZ: form traced, coach sees it -->
+      <section class="lp-sec lp-feat" aria-labelledby="lp-trace-h">
+        <div class="lp-feat-txt">
+          <h2 id="lp-trace-h">Your form, traced. Your coach sees it.</h2>
+          <ul class="lp-ticks">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12l3 3 5-6"/></svg><span><b>Gold lines follow your movement</b> as you record your set on your phone - at home, outdoors or in the gym.</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12l3 3 5-6"/></svg><span><b>Side by side with your coach's own rep</b>, so you see exactly where your path differs.</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12l3 3 5-6"/></svg><span><b>Your coach pauses, circles and talks you through it</b> - tags, drawings and a voice-over on your actual set.</span></li>
+          </ul>
+        </div>
+      </section>
+      <!-- JZ: pay only for reviewed sessions (rules as in the app: weekly, reviewed sessions, missed = a reduced share, the total is a ceiling) -->
+      <section class="lp-sec lp-feat lp-pay" aria-labelledby="lp-pay-h">
+        <div class="lp-feat-txt">
+          <h2 id="lp-pay-h">Pay only for sessions your coach reviews</h2>
+          <ul class="lp-ticks">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12l3 3 5-6"/></svg><span><b>Weekly, never a lump sum.</b> Each week is charged the week after.</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12l3 3 5-6"/></svg><span><b>A session is paid only once it is reviewed.</b> A missed session costs a smaller share instead.</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12l3 3 5-6"/></svg><span><b>The agreed total is a ceiling</b>, and either side can end the goal at any time.</span></li>
+          </ul>
+        </div>
+        <div class="lp-week" aria-label="Example week: two sessions reviewed, one missed">
+          <div class="lp-wk-h"><span>Example week</span><b>€3 a week · 3 sessions</b></div>
+          <div class="lp-wk-r ok"><span>Mon · Lower body</span><em>Reviewed</em><b>€1.00</b></div>
+          <div class="lp-wk-r ok"><span>Wed · Upper body</span><em>Reviewed</em><b>€1.00</b></div>
+          <div class="lp-wk-r miss"><span>Fri · Full body</span><em>Missed</em><b>€0.50</b></div>
+          <div class="lp-wk-t"><span>You pay this week</span><b>€2.50</b></div>
+        </div>
+      </section>
       <section class="lp-band" aria-labelledby="lp-why-h">
         <h2 id="lp-why-h" class="lp-vh">Why Formtrace is different</h2>
         <ul class="lp-why">
@@ -2775,7 +2850,7 @@ T(fade,9000);
       </section>
       <section class="lp-end" aria-labelledby="lp-end-h">
         <h2 id="lp-end-h">Start with your goal</h2>
-        <button type="button" class="lp-cta lp-pulse" data-lp-go="signup">Try Formtrace <span aria-hidden="true">&rarr;</span></button>
+        <button type="button" class="lp-cta lp-pulse" data-lp-go="signup">Post your goal - free <span aria-hidden="true">&rarr;</span></button>
         <p class="lp-coach">Are you a coach? <button type="button" class="lp-link" data-lp-go="signup">Apply</button> - create an account and apply to coach on Formtrace.</p>
       </section>
     </main>
@@ -2785,7 +2860,7 @@ T(fade,9000);
       <a href="mailto:contact@formtrace.ie">contact@formtrace.ie</a>
     </footer>
   </div>
-  <div class="lp-sticky" id="lp-sticky" aria-hidden="true"><button type="button" class="lp-cta" data-lp-go="signup" tabindex="-1">Try Formtrace <span aria-hidden="true">&rarr;</span></button></div>
+  <div class="lp-sticky" id="lp-sticky" aria-hidden="true"><button type="button" class="lp-cta" data-lp-go="signup" tabindex="-1">Post your goal - free <span aria-hidden="true">&rarr;</span></button></div>
 </div>
 <script>/* EX: the buttons open the app's sign-up (or sign-in) screen; the figure stays still for reduced motion */
 (function(){var R=document.documentElement;function open(m){R.classList.add('lp-off');try{sessionStorage.setItem('ft-lp-off','1');sessionStorage.setItem('ft-lp-mode',m);}catch(e){}
