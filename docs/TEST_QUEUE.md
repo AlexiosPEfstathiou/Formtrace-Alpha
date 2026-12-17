@@ -13,6 +13,7 @@ Tip: allow ~10 minutes after a change for the phone to pick up the new version (
 - [ ] **KD-T1** Mark a goal complete / reopen / send a review: the dialog shows a gold line icon, not an emoji.
 
 ## Landing page (JZ, 2026-12-14)
+- [ ] **JZ-T2** Signed out (private window): the left phone plays "You vs your coach" - the two squats side by side, gold circles on the feet, Heels lift / Heels down.
 - [x] **JZ-T1** (owner 2026-12-14 11:48: looks good) Signed out on formtrace.ie (phone and computer): the middle phone plays the traced push-up and the right phone the coach-feedback loop (pause, circle, coach in the corner); both loop silently and the coach's corner picture is not cut off.
 
 ## Brand icons (EW, 2026-11-23)
