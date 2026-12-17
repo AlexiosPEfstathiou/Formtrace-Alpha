@@ -205,8 +205,8 @@ use) or CC0 libraries (e.g. Kenney UI Audio, Freesound CC0). Until then the app 
 |---|---|---|---|---|
 | **Weight-only log sheet** | Home daily task "Weigh yourself" | L1 | built 2026-11-27 (code, from docs/brand/home/weigh-sheet-sample.png) | one sample; weight field only, brand gold, bottom sheet |
 | **Macros-only sheet (yesterday)** | Home daily task "Log yesterday's macros" | L1 | built 2026-11-27 (code, from docs/brand/home/macros-sheet-sample.png) | one sample; kcal / protein / carbs / fat for yesterday, date shown |
-| **Submitted session detail** | Training -> Calendar -> submitted session (exercises, sets, set graphics) | L1 | to request | one sample; replace the old-colour graphics |
-| **Replay player from session detail** | same section, Replay | L1 | to request | one sample; match the IV camera / IW review style |
+| **Submitted session detail** | Training -> Calendar -> submitted session (exercises, sets, set graphics) | L1 | built 2026-12-17 (KB, docs/brand/session/session-detail-concept.png) | one sample; replace the old-colour graphics |
+| **Replay player from session detail** | same section, Replay | L1 | built 2026-12-17 (KC, docs/brand/session/replay-concept.png) | one sample; match the IV camera / IW review style |
 | **Weight calendar** | Training -> Weight -> log an earlier day | Code | to build | calendar of logged / missing days (no art needed unless the owner asks) |
 | **Post a goal (trainee)** | Goal tab -> + Post a goal (form and flow) | L1 | to request | one sample; brand gold, step-by-step |
 | **Weekly quest complete pop** | Home -> quest claimed | L1 | built 2026-11-27 (code: SVG seal, from docs/brand/home/quest-complete-sample.png) | one sample; replace the plain tick circle; use the IX quest-complete art |
@@ -225,10 +225,11 @@ use) or CC0 libraries (e.g. Kenney UI Audio, Freesound CC0). Until then the app 
 | Coach Library tab icon (JO) | Code | Outline open book, 24-px stroked SVG, currentColor (grey / gold active); concept docs/brand/icons/library-book-concept.png |
 | Confirm dialog + handshake icon (JP) | Code | Gold hairline card, traced handshake (docs/brand/icons/confirm-handshake.svg), check / warning line icons; concept docs/brand/journey/confirm-dialog-concept.png |
 | Counter-offer card + balance-scale icon (JQ) | Code | Gold-bordered floating card, price stepper + slider, chips; concept docs/brand/journey/counter-offer-concept.png |
-| **Confirm dialog line icons (JP follow-up)** | Confirms that still pass an emoji: "Mark this goal complete?" (trainee + coach, 🎯), "Reopen this goal?" (↩), "Send this review to X?" (📝), "Leave a review" (⭐) | L1 | OpenArt shopping list (owner 2026-12-11 16:40) - not generated yet | one sheet of 4 gold traced-line icons in the JP dialog style (docs/brand/journey/confirm-dialog-concept.png): target / goal complete, reopen arrow, review note, star; traced to SVG and added to `CF_IC` |
+| **Confirm dialog line icons (JP follow-up)** | Confirms that still pass an emoji: "Mark this goal complete?" (trainee + coach, 🎯), "Reopen this goal?" (↩), "Send this review to X?" (📝), "Leave a review" (⭐) | L1 | built 2026-12-17 (KD, sheet docs/brand/icons/confirm-icons-sheet.png) | one sheet of 4 gold traced-line icons in the JP dialog style (docs/brand/journey/confirm-dialog-concept.png): target / goal complete, reopen arrow, review note, star; traced to SVG and added to `CF_IC` |
 | Home bento tiles (IA phase 2) | Code | 3 + 3 tiles (Streak, Points, Level / Calories, Weight sparkline, Reviews), New review cards with gold play disc; concept docs/brand/home-concept-b-dark.png, preview docs/brand/home/bento-preview.png |
 | Coach counter panel + arrows-balance icon (JV) | L1 | built 2026-12-11 | traced icon docs/brand/icons/counter-scale.svg; concept docs/brand/journey/coach-counter-concept.png |
 | Coach calendar (JY) | Code | Weeks / Month as on the trainee tab; gold Assign, dashed calorie-goal / call chips; preview docs/brand/journey/coach-calendar-preview.png |
 | Landing loop 1 - home push-up (JZ) | L1 | `img/lp/lp-pushup.mp4` + poster; owner's rep, OpenArt Recreate Video (person only, 480p), lines by our tracer (app drawFigure); 540x960, 4 s, no sound |
 | Landing loop 2 - coach feedback (JZ) | L1 | `img/lp/lp-coach.mp4` + poster; traced RDL + Veo coach clip in gold corner frame, pause + gold circle on hips, "Maximise your squat depth"; 540x960, 7 s, no sound |
 | Landing loop 3 - squat comparison (JZ) | L1 | Pending: owner's two side-on squats -> person-only swaps -> traced, side by side in code |
+| Apply-to-coach card (KA) | Code | Trainee profile, under the level bar: gold whistle line icon in a ring, gold "Apply to coach" pill; pending variant |

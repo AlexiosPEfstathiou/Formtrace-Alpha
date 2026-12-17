@@ -46,6 +46,10 @@ the list below are done, superseded, or parked (bottom).
 **BH** marketplace polish feedback · **CN** remaining test-day findings.
 **After EG (C):** ~~**EK**~~ coach-ends-goal part 1 built 2026-11-02 (credit at checkout = **FC**, before go-live) · ~~**EL**~~ fast-review mark + 7-day release built 2026-11-02.
 **SECURITY (review 2026-11-10) - status 2026-11-11:** ~~GD~~ (lock + backstop) ~~GE~~ (all three webhook functions protected; the old unprotected `push-send` copy `smooth-service` found and deleted) ~~GF~~ ~~GG~~ ~~GH~~ - all built, all SQL run. **Left before live keys (DW): the owner tests GD-T1, GF-T2..T4, GG-T1..T6, GH-T2..T5.** Then GI hardening (~~GI-1 policies~~ run 2026-11-11, GI-2 Stripe events (built 2026-11-11: SQL given, webhook to redeploy, 4 events to add in Stripe), GI-3 library pin (built 2026-11-11) + CSP (next, behind a test switch), GI-4 Edge Function errors / origin), GJ code health.
+**KA (2026-12-17, owner): apply to coach was hard to find - the card now leads the trainee's profile - BUILT.**
+**KB (2026-12-17, owner): session detail redesign (IY 5, OpenArt sample approved) - BUILT.**
+**KC (2026-12-17, owner): replay player redesign (IY 6, OpenArt sample approved) - BUILT.**
+**KD (2026-12-17, owner): line icons for the remaining emoji confirms (sample approved) - BUILT.**
 **JZ (2026-12-12, owner): landing page hero loops + benefits - interview done, plan agreed, OpenArt generation started one by one - IN PROGRESS. 2026-12-14: copy + sections built; loops 1 (push-up) and 2 (coach feedback) built and live; loop 3 waits for the owner's squat clips.**
 **JY (2026-12-11, owner): the coach sees a trainee with the modern Weeks / Month calendar - Assign, calorie goal and call on the week - BUILT.**
 **JX (2026-12-11, owner): coach points are claimed (Claim +N on Home), Calls / Calories tasks open trainees alphabetically and centre on the calls / nutrition goal - BUILT (SQL applied); modern calendar for coaches -> JY.**
@@ -2044,6 +2048,18 @@ updated. No SQL. Process: the anchor counter caught a miscount (7 edits, not 8) 
 duplicates (two wiring copies) and reverted before anything was written.
 
 ---
+## KA. Apply to coach at the top of the profile - BUILT (personal account)
+**Owner 2026-12-17 12:02:** "it's very hard for a user to find where to apply for being a coach. We should add an apply for coach button in the profile section." **Finding:** the card existed but was rendered last, below the Danger zone. **Built:** `applyCoachCardHtml()` - for trainees it now sits right under the level bar: gold whistle line icon, "Are you a coach?", one line on what coaches do, gold "Apply to coach" pill (opens the existing application screen); a declined applicant reads "you can apply again"; a pending application shows "Coach application sent" with the pending badge. The old block at the bottom is removed. Not done: a link from other screens (the landing page already has one).
+
+## KB. Session detail (trainee calendar) - BUILT (personal account)
+**Owner 2026-12-17:** OpenArt sample approved (docs/brand/session/session-detail-concept.png, IY item 5). **Built:** `openSessionDetail(a)` - a full-screen overlay opened from the trainee's calendar for a submitted or reviewed session (was: the locked workout screen / the review screen). Back, gold Replay pill (first set with a video), title, date and "Reviewed by coach" seal (or "Waiting for your coach's review"), three stat tiles (exercises, sets, notes), the coach's summary, then one card per exercise with its muscle-group icon and a chip per set ("10 × 16 kg"; gold = the coach tagged or commented; dashed = skipped). Tapping a chip opens the set: video thumbnail (opens KC), the coach's tags and note. "Open the full review" keeps voice-overs and drawings one tap away. The coach's paths are unchanged. Checked in a harness with sample data (not on a phone).
+
+## KC. Replay player - BUILT (personal account)
+**Owner 2026-12-17:** sample approved (docs/brand/session/replay-concept.png, IY item 6). **Built:** `openReplay(path,title,tags)` - full-screen: close, title, "Traced" badge (the lines are baked into the clip, so it is a label, not a switch - differs from the sample's toggle), filmstrip of 8 frames with a gold playhead (tap or drag to seek), time, speed 1× / 0.5× / 0.25×, one frame back / forward, large gold play / pause, mute, and the coach's tags. Used by KB and by the done set rows on the workout screen. The old player (`playSetVideo`) stays for the coach's reference clips and library thumbnails, where its rotate button is needed.
+
+## KD. Confirm dialog line icons - BUILT (personal account)
+**Owner 2026-12-17:** sheet approved (docs/brand/icons/confirm-icons-sheet.png). **Built:** four 64-px line icons in `CF_IC` - goal (target and arrow), reopen, review (page and pen), star - replacing 🎯 / ↩ / 📝 / ⭐ in Mark complete (trainee and coach), Reopen, Send review and Leave a review. Drawn as clean SVG paths from the sheet rather than potrace (simple geometry).
+
 ## JZ. Landing page: hero loops and benefits - IN PROGRESS (personal account)
 
 **Interview 2026-12-12 16:13-16:57 (owner answers):**
@@ -2072,6 +2088,7 @@ duplicates (two wiring copies) and reverted before anything was written.
 - **2026-12-14 09:10-09:30 - loops 1 and 2 BUILT.** The owner attached the three clips. Tracer: @mediapipe/pose (local models) in headless Chromium, drawing with a verbatim copy of the app's `drawFigure` / `smoothPose` - the lines are the app's own. Mistake on the way: the first run seeked the video element, which this Chromium cannot decode (H.264), so frames froze; fixed by extracting frames with ffmpeg and feeding images. **Loop 1** `img/lp/lp-pushup.mp4` (4 s, traced push-up). **Loop 2** `img/lp/lp-coach.mp4` (7 s): traced RDL, coach clip in a gold rounded corner frame, pause at the bottom ("Paused" chip, picture dimmed), gold circle drawn round the hips. **Owner 09:23: coaching point "Maximize your squat depth", circle on the bottom** - written "Maximise" (British English rule); owner approved 09:28. Corner picture moved inward so the side phone's crop (40% position) keeps it whole. Wired: `LP_VIDEOS=[null, pushup, coach]` with webp posters, `aria-hidden`; slot 1 caption "Your form, traced", slot 2 "Your coach's feedback"; slot 0 keeps the workout still until loop 3. 540x960, 133 KB + 319 KB, lazy (load when on screen). **Not done: loop 3 (squat comparison)** - waits for the owner's two side-on squat clips (same angle), then two person-only swaps at 480p (~345 each, quote first).
 - 2026-12-14 11:48 owner tested the live landing page (private window): "It looks good" - JZ-T1 passed. Mistake: the handover-refresh commit was pushed with the CLAUDE.md anchor missed (the edit script and the git commands were not chained); docs only, fixed in the next commit.
 - 2026-12-17 owner: make sure no value is lost when the OpenArt month ends (about 23 Dec, unconfirmed). OpenArt's help: monthly credits reset and do not roll over; history is kept only with an active subscription. Saved the three approved source clips (push-up and RDL swaps, coach talking) to `docs/brand/landing/src/`. Still only on OpenArt: the four cast stills (needed for loop 3). Balance 3,542.
+- 2026-12-17 11:29 owner: start the three ~40-credit samples (session detail, replay player, confirm icons) - made (120 credits), all approved 12:02 and built as KB-KD. Owner will film the two squat clips for loop 3.
 
 ## JY. Modern calendar on the coach's view of a trainee - BUILT (personal account)
 
