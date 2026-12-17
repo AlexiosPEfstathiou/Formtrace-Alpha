@@ -12,6 +12,11 @@ Tip: allow ~10 minutes after a change for the phone to pick up the new version (
 - [ ] **KC-T1** Tap Replay (or a set video): new player - filmstrip appears, drag to seek, speed, frame back / forward, mute, close.
 - [ ] **KD-T1** Mark a goal complete / reopen / send a review: the dialog shows a gold line icon, not an emoji.
 
+## Split screen and coach labels (KF, 2026-12-17)
+- [ ] **KF-T1** Coach: review a set of an exercise that has your reference video -> Voice-over -> "Compare with your reference" -> Start recording: trainee left, your reference right, moving together. Tap "◎ Label", pick "Heels lift", tap the heel: the video pauses and a gold circle + label appear. Resume, stop, preview: the same in the preview. Save and send the review.
+- [ ] **KF-T2** Trainee: open that review (or session detail -> Open the full review): the voice-over plays in split screen, the label appears at the same moment.
+- [ ] **KF-T3** Trainee: session detail -> a set video -> Compare: You | Coach side by side, in step; play, pause, frame step.
+
 ## Landing page (JZ, 2026-12-14)
 - [ ] **JZ-T2** Signed out (private window): the left phone plays "You vs your coach" - the two squats side by side, gold circles on the feet, Heels lift / Heels down.
 - [x] **JZ-T1** (owner 2026-12-14 11:48: looks good) Signed out on formtrace.ie (phone and computer): the middle phone plays the traced push-up and the right phone the coach-feedback loop (pause, circle, coach in the corner); both loop silently and the coach's corner picture is not cut off.

@@ -1399,6 +1399,19 @@ html[data-theme="light"] .wc-d.ok span,html[data-theme="light"] .wc-d.miss span,
   .sd-note{display:flex;gap:8px;border:1px solid var(--accent-border);background:var(--accent-surface);border-radius:14px;padding:10px;font-size:13px;line-height:1.45;color:var(--ink)}
   .sd-note svg{flex:none;color:var(--lime)}
   .sd-full{margin-top:8px}
+  /* KF: split screen (voice-over box, replay player) */
+  .kf-split .kf-ref{display:block}
+  .kf-ref{display:none;position:absolute;top:0;bottom:0;right:0;width:50%;height:100%;object-fit:contain;background:#000;z-index:1}
+  .kf-split::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:#E8B923;z-index:3;pointer-events:none}
+  .kf-tag{display:none;position:absolute;top:8px;z-index:4;font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;pointer-events:none}
+  .kf-split .kf-tag{display:block}.kf-you{left:8px;background:rgba(0,0,0,.65);color:#fff}.kf-coach{left:calc(50% + 8px);background:#E8B923;color:#111}
+  .kf-splitbtn{margin-top:8px;border-color:#E8B923!important;color:#E8B923!important}.kf-splitbtn.on{background:#E8B923!important;color:#111!important}
+  .kf-labels{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}.kf-labels[hidden]{display:none}
+  .kf-lab{font:inherit;font-size:12.5px;border-radius:999px;padding:6px 11px;border:1.3px solid #E8B923;background:transparent;color:#E8B923;cursor:pointer}
+  .kf-lab.on{background:#E8B923;color:#111;font-weight:700}.kf-lab.kf-type{border-style:dashed}
+  .rp-stage{position:relative}.rp-stage.kf-split video:first-child{width:50%;justify-self:start}
+  .rp-cmp{font:inherit;font-size:12px;border:1px solid rgba(232,185,35,.6);background:transparent;color:#E8B923;border-radius:999px;padding:5px 11px;cursor:pointer}
+  .rp-cmp.on{background:#E8B923;color:#111;font-weight:700}
   /* KC: replay player */
   .rp{position:fixed;inset:0;z-index:260;background:#000;display:none;flex-direction:column;color:#F3EBD3}
   .rp.on{display:flex}
@@ -13053,7 +13066,7 @@ async function openSessionDetail(a){
     const chips=res.map((r,si)=>{ if(!r) return ""; nSets++;
       const e=entry(ii,si,it.name); const tags=e?(Array.isArray(e.labels)?e.labels:(e.label?[e.label]:[])):[];
       if(e&&e.comment) nNotes++;
-      if(r.video_path&&!firstVid) firstVid={path:r.video_path,title:`${it.name} · Set ${si+1}`,tags};
+      if(r.video_path&&!firstVid) firstVid={path:r.video_path,title:`${it.name} · Set ${si+1}`,tags,ref:(snap&&snap.ref_video_path)||((lab(ii,si)||{}).coach_ref_video_path)||null};
       const l=lab(ii,si); const reps=(l&&l.reps_corrected!=null)?l.reps_corrected:(r.reps_label==="incorrect"&&r.reps_corrected!=null?r.reps_corrected:r.reps);
       const kg=r.weight_kg!=null?r.weight_kg:(l&&l.weight_kg!=null?l.weight_kg:null);
       const txt=r.skipped?"Skipped":`${reps!=null?reps:"-"}${kg!=null?` × ${kg} kg`:" reps"}`;
@@ -13073,7 +13086,7 @@ async function openSessionDetail(a){
     ${reviewed?`<button type="button" class="btn sd-full">Open the full review</button>`:""}
   </div>`;
   host.querySelector(".sd-back").onclick=closeSessionDetail;
-  const rp=host.querySelector(".sd-replay"); if(rp) rp.onclick=()=>openReplay(firstVid.path,firstVid.title,firstVid.tags);
+  const rp=host.querySelector(".sd-replay"); if(rp) rp.onclick=()=>openReplay(firstVid.path,firstVid.title,firstVid.tags,firstVid.ref);
   const fb=host.querySelector(".sd-full"); if(fb) fb.onclick=()=>{ closeSessionDetail(); openReview(a.id,true); };
   host.querySelectorAll("[data-sd]").forEach(ch=>ch.addEventListener("click",()=>{
     const [ii,si]=ch.dataset.sd.split("-").map(Number); const it=items[ii]; const r=(it.results||[])[si]; const card=ch.closest(".sd-card"); const box=card.querySelector(".sd-set");
@@ -13084,7 +13097,8 @@ async function openSessionDetail(a){
     const vid=r&&r.video_path?`<button type="button" class="sd-vid" aria-label="Replay set ${si+1}"><div data-video="${escapeHtml(r.video_path)}" style="width:100%;height:100%"></div><span class="sd-pl">${SD_IC.play}</span></button>`:`<div class="sd-vid none">No video</div>`;
     box.innerHTML=`${vid}<div class="sd-side"><div class="sd-sh">Set ${si+1}</div>${tags.length?`<div class="sd-tags">${tags.map(t=>`<span class="sd-tag">${SD_IC.check}${escapeHtml(t)}</span>`).join("")}</div>`:`<div class="sd-none">${reviewed?"No tags on this set":"Not reviewed yet"}</div>`}${e&&e.comment?`<div class="sd-note">${SD_IC.note}<span>${escapeHtml(e.comment)}</span></div>`:""}</div>`;
     box.hidden=false;
-    const v=box.querySelector("button.sd-vid"); if(v) v.onclick=()=>openReplay(r.video_path,`${it.name} · Set ${si+1}`,tags);
+    const kfRefP=((snapItems[ii]||{}).ref_video_path)||((lab(ii,si)||{}).coach_ref_video_path)||null;   /* KF */
+    const v=box.querySelector("button.sd-vid"); if(v) v.onclick=()=>openReplay(r.video_path,`${it.name} · Set ${si+1}`,tags,kfRefP);
     hydrateVideos(box);
   }));
   try{ a11yPass&&a11yPass(host); }catch(e){}
@@ -13103,11 +13117,11 @@ const SD_IC={
    full-bleed video (lines already baked in), close + title + "Traced" badge, filmstrip scrubber with a gold playhead,
    time, speed, frame back / forward, a large gold play button, mute, and the coach's tags under the controls. */
 let rpState=null;
-async function openReplay(path,title,tags){
+async function openReplay(path,title,tags,refPath){
   const url=await playable(path); if(!url){ toast("Video unavailable"); return; }
   let host=document.getElementById("rp"); if(!host){ host=document.createElement("div"); host.id="rp"; host.className="rp"; host.setAttribute("role","dialog"); host.setAttribute("aria-modal","true"); document.body.appendChild(host); }
   const SPEEDS=[1,0.5,0.25];
-  host.innerHTML=`<div class="rp-top"><button type="button" class="rp-x" aria-label="Close">${RP_IC.x}</button><div class="rp-t">${escapeHtml(title||"Your set")}</div><span class="rp-traced">Traced</span></div>
+  host.innerHTML=`<div class="rp-top"><button type="button" class="rp-x" aria-label="Close">${RP_IC.x}</button><div class="rp-t">${escapeHtml(title||"Your set")}</div>${refPath?`<button type="button" class="rp-cmp" aria-pressed="false">Compare</button>`:""}<span class="rp-traced">Traced</span></div>
     <div class="rp-stage"><video playsinline muted loop preload="auto"></video></div>
     <div class="rp-panel"><div class="rp-strip"><div class="rp-frames"></div><div class="rp-head"></div></div>
       <div class="rp-time"><span class="rp-cur">0:00</span> / <span class="rp-dur">0:00</span></div>
@@ -13129,6 +13143,15 @@ async function openReplay(path,title,tags){
   const seek=ev=>{ const r=strip.getBoundingClientRect(); const x=Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width)); if(v.duration) v.currentTime=x*v.duration; sync(); };
   strip.addEventListener("pointerdown",ev=>{ v.pause(); seek(ev); strip.setPointerCapture(ev.pointerId); const mv=e=>seek(e); strip.addEventListener("pointermove",mv); strip.addEventListener("pointerup",()=>strip.removeEventListener("pointermove",mv),{once:true}); });
   host.querySelector(".rp-x").onclick=closeReplay;
+  /* KF: You | Coach split screen, the reference stretched to this set's time */
+  const cmp=host.querySelector(".rp-cmp"); let ref=null;
+  if(cmp) cmp.onclick=async()=>{ const on=cmp.getAttribute("aria-pressed")!=="true"; cmp.setAttribute("aria-pressed",String(on)); cmp.classList.toggle("on",on);
+    const st=host.querySelector(".rp-stage"); st.classList.toggle("kf-split",on);
+    if(on&&!ref){ ref=document.createElement("video"); ref.className="kf-ref"; ref.muted=true; ref.playsInline=true; ref.loop=false; st.appendChild(ref); st.insertAdjacentHTML("beforeend",'<span class="kf-tag kf-you">You</span><span class="kf-tag kf-coach">Coach</span>');
+      const u=await playable(refPath); if(u) ref.src=u; else { toast("Reference unavailable"); } }
+    if(!on&&ref) ref.pause(); };
+  const kfTick=()=>{ if(!host.classList.contains("on")) return; if(ref&&cmp&&cmp.getAttribute("aria-pressed")==="true") kfSyncRef(ref,v.currentTime,v.duration||0,!v.paused); requestAnimationFrame(kfTick); };
+  if(cmp) requestAnimationFrame(kfTick);
 }
 function closeReplay(){ const h=document.getElementById("rp"); if(!h) return; const v=h.querySelector("video"); if(v){ try{ v.pause(); v.removeAttribute("src"); v.load(); }catch(e){} } h.classList.remove("on"); h.innerHTML=""; rpState=null; }
 async function rpFilmstrip(url,el,dur){
@@ -14165,7 +14188,7 @@ function renderAssignedWorkout(){ setTimeout(ensureRestTimer,0);   /* Item EU: a
   wrap.querySelectorAll("[data-play]").forEach(row=>row.addEventListener("click",e=>{
     if(e.target.closest("video"))return;
     const [ii,si]=row.getAttribute("data-play").split("-").map(Number);
-    const r=(localResults[ii]||[])[si]; if(r&&r.video_path) openReplay(r.video_path,`${items[ii].name} · Set ${si+1}`);   /* KC */
+    const r=(localResults[ii]||[])[si]; if(r&&r.video_path) openReplay(r.video_path,`${items[ii].name} · Set ${si+1}`,null,items[ii].ref_video_path||null);   /* KC; KF compare */
   }));
   wrap.querySelectorAll("[data-wild]").forEach(b=>b.addEventListener("click",()=>openWildcardPicker(+b.getAttribute("data-wild"))));
   /* Skip options, per the explicit ask: Submit stays gated on full
@@ -15437,7 +15460,8 @@ async function _openReview(assignedId,readonly=false){
           const hasVo=()=>!!(reviewState.per_set[key]||{}).voiceover_path;
           voBtn.textContent=hasVo()?"✓ Voice-over recorded — re-record":"🎤 Voice-over this video";
           voBtn.addEventListener("click",()=>{
-            openVoiceoverRecorder(item.name,si,r.video_path,key,voBtn);
+            const kfRefPath=(lab&&lab.coach_ref_video_path)||(((assignedRow&&assignedRow.snapshot&&assignedRow.snapshot.items)||[])[ii]||{}).ref_video_path||null;   /* KF */
+            openVoiceoverRecorder(item.name,si,r.video_path,key,voBtn,kfRefPath,(reviewState.per_set[key]||{}).labels||savedTags);
           });
           voRow.appendChild(voBtn);
           div.appendChild(voRow);
@@ -15594,7 +15618,7 @@ function wireRotation(box,vid,path){
   }).catch(e=>console.error("voiceover rotation lookup",e));
 }
 let voState=null;
-async function openVoiceoverRecorder(exName,setIndex,videoPath,key,btnEl){
+async function openVoiceoverRecorder(exName,setIndex,videoPath,key,btnEl,refPath,tagOpts){
   voState=null;
   const body=$("#sheet-body");body.innerHTML=`<div class="empty" style="padding:40px"><div class="spin" style="margin:0 auto"></div></div>`;
   $("#sheet-lib").querySelector("h3").textContent=`Voice-over · ${exName} · Set ${setIndex+1}`;
@@ -15629,9 +15653,12 @@ async function openVoiceoverRecorder(exName,setIndex,videoPath,key,btnEl){
       <div id="vo-tools" style="display:none;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap">
         <button type="button" class="btn sm ghost vo-tool" data-tool="red" style="width:auto;border-color:#FF4D4D;color:#FF4D4D">● Red</button>
         <button type="button" class="btn sm ghost vo-tool" data-tool="green" style="width:auto;border-color:#3DDC84;color:#3DDC84">● Green</button>
+        <button type="button" class="btn sm ghost vo-tool" data-tool="label" style="width:auto;border-color:#E8B923;color:#E8B923">◎ Label</button>
         <button type="button" class="btn sm ghost" id="vo-erase" style="width:auto" title="Clears every drawing on the video in one tap">🧹 Erase all</button>
         <button type="button" class="btn sm" id="vo-pause" style="width:auto">⏸ Pause video</button>
       </div>
+      <div id="vo-labels" class="kf-labels" hidden></div>
+      ${refPath?`<button type="button" class="btn sm ghost kf-splitbtn" id="vo-split" aria-pressed="false">Compare with your reference</button>`:""}
       <div id="vo-seek" style="display:none;align-items:center;gap:8px;margin-top:8px">   <!-- HF: move the clip back or forward while recording -->
         <button type="button" class="btn sm ghost" id="vo-back" style="width:auto;padding-left:10px;padding-right:10px" title="Back 2 seconds">⏪ 2 s</button>
         <input type="range" id="vo-scrub" min="0" max="1000" value="0" step="1" style="flex:1;accent-color:var(--lime)" aria-label="Position in the clip">
@@ -15656,6 +15683,21 @@ async function openVoiceoverRecorder(exName,setIndex,videoPath,key,btnEl){
      recorder.start, as seconds). The overlay canvas draws live; pause freezes
      the video and is itself a mark, so replay freezes it at the same moment. */
   let marks=[], recStart=0, teleColor="red", vidPausedByCoach=false;
+  /* KF: split screen and labels */
+  let kfRef=null, kfSplit=false, kfLabel=null;
+  const kfLabelList=[...new Set([...(tagOpts||[]),...KF_LABELS])];
+  const kfLabBox=$("#vo-labels");
+  const kfRenderLabels=()=>{ kfLabBox.innerHTML=kfLabelList.map(l=>`<button type="button" class="kf-lab${kfLabel===l?" on":""}" data-l="${escapeHtml(l)}">${escapeHtml(l)}</button>`).join("")+`<button type="button" class="kf-lab kf-type">Type…</button>`;
+    kfLabBox.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{ kfLabel=b.getAttribute("data-l"); kfRenderLabels(); status.textContent=`Tap the video where "${kfLabel}" applies.`; });
+    kfLabBox.querySelector(".kf-type").onclick=()=>{ const t=(prompt("Label")||"").trim().slice(0,40); if(t){ kfLabelList.unshift(t); kfLabel=t; kfRenderLabels(); status.textContent=`Tap the video where "${t}" applies.`; } }; };
+  const kfSyncNow=()=>{ if(kfSplit&&kfRef) kfSyncRef(kfRef,vid.currentTime,vid.duration||0,!vid.paused); };
+  vid.addEventListener("timeupdate",kfSyncNow); vid.addEventListener("pause",kfSyncNow); vid.addEventListener("play",kfSyncNow); vid.addEventListener("seeked",kfSyncNow);
+  const kfBtn=$("#vo-split");
+  if(kfBtn) kfBtn.addEventListener("click",async()=>{ if(recorder&&recorder.state==="recording") return;
+    kfSplit=!kfSplit; kfBtn.setAttribute("aria-pressed",String(kfSplit)); kfBtn.classList.toggle("on",kfSplit); kfBtn.textContent=kfSplit?"Split screen on - tap to turn off":"Compare with your reference";
+    if(kfSplit){ if(!kfRef){ kfRef=kfSplitLayout($("#vo-vid-box"),await playable(refPath)); } else { $("#vo-vid-box").classList.add("kf-split"); $("#vo-vid-box .tele-zoom").style.right="50%"; } kfSyncNow(); }
+    else { $("#vo-vid-box").classList.remove("kf-split"); $("#vo-vid-box .tele-zoom").style.right="0"; if(kfRef) kfRef.pause(); }
+    repaint(); });
   const vidBox=$("#vo-vid-box"); vidBox.style.position="relative";
   const tele=teleCanvasOver(vidBox,true); tele.canvas.style.display="none";
   const now=()=>recorder&&recorder.state!=="inactive"?Math.max(0,(performance.now()-recStart)/1000):0;
@@ -15681,6 +15723,12 @@ async function openVoiceoverRecorder(exName,setIndex,videoPath,key,btnEl){
       const [a,b]=[...fingers.values()]; const z=zL.__z||{s:1,tx:0,ty:0};
       pinch={d0:Math.hypot(a.x-b.x,a.y-b.y)||1,m0:{x:(a.x+b.x)/2,y:(a.y+b.y)/2},z0:{...z}}; waitAllUp=true; repaint(); return; }
     if(waitAllUp) return;
+    if(teleColor==="label"){   /* KF: place a label - the video pauses at this moment, as in the landing loop */
+      if(!kfLabel){ status.textContent="Pick a label first, then tap the video."; return; }
+      if(!vidPausedByCoach){ vid.pause(); vidPausedByCoach=true; marks.push({t:now(),kind:"pause"}); $("#vo-pause").textContent="▶ Resume video"; }
+      const pr=telePicRect(vidBox,vid); const r=tele.canvas.getBoundingClientRect(); const x=e.clientX-r.left, y=e.clientY-r.top;
+      const m=pr?{t:now(),kind:"label",f:1,x:Math.round(cl((x-pr.x)/pr.w)*1000)/1000,y:Math.round(cl((y-pr.y)/pr.h)*1000)/1000,text:kfLabel}:{t:now(),kind:"label",x:Math.round(cl(x/r.width)*1000)/1000,y:Math.round(cl(y/r.height)*1000)/1000,text:kfLabel};
+      marks.push(m); fingers.delete(e.pointerId); repaint(); status.textContent="Label placed - keep talking, then resume the video."; return; }
     cur={t:now(),kind:"stroke",color:teleColor,points:[]}; if(telePicRect(vidBox,vid)) cur.f=1; cur.points.push(pt(e)); marks.push(cur); repaint(); });   /* GP: f:1 = picture coordinates */
   tele.canvas.addEventListener("pointermove",e=>{
     if(fingers.has(e.pointerId)) fingers.set(e.pointerId,boxPt(e));
@@ -15697,7 +15745,8 @@ async function openVoiceoverRecorder(exName,setIndex,videoPath,key,btnEl){
     if(!fingers.size) waitAllUp=false;
     if(!pinch) endStroke(); };
   tele.canvas.addEventListener("pointerup",fingerUp); tele.canvas.addEventListener("pointercancel",fingerUp);
-  $$("#vo-tools .vo-tool").forEach(b=>b.addEventListener("click",()=>{ teleColor=b.getAttribute("data-tool"); $$("#vo-tools .vo-tool").forEach(x=>x.classList.toggle("on",x===b)); }));
+  $$("#vo-tools .vo-tool").forEach(b=>b.addEventListener("click",()=>{ teleColor=b.getAttribute("data-tool"); $$("#vo-tools .vo-tool").forEach(x=>x.classList.toggle("on",x===b));
+    kfLabBox.hidden=teleColor!=="label"; if(teleColor==="label"){ kfRenderLabels(); status.textContent=kfLabel?`Tap the video where "${kfLabel}" applies.`:"Pick a label, then tap the video where it applies."; } }));
   $("#vo-erase").addEventListener("click",()=>{ if(!recorder||recorder.state!=="recording") return; if(cur) endStroke(); marks.push({t:now(),kind:"erase"}); repaint(); status.textContent="Cleared - draw again when you're ready."; });
   $("#vo-pause").addEventListener("click",()=>{ if(!recorder||recorder.state!=="recording") return;
     if(!vidPausedByCoach){ vid.pause(); vidPausedByCoach=true; marks.push({t:now(),kind:"pause"}); $("#vo-pause").textContent="▶ Resume video"; status.textContent="Video paused - draw and talk, then resume."; }
@@ -15886,7 +15935,7 @@ async function openVoiceoverRecorder(exName,setIndex,videoPath,key,btnEl){
     // begins is harmless, but starting playback first risks the recorder
     // missing the very first instant of audio.
     recPeak=0;
-    marks=[]; vidPausedByCoach=false; $("#vo-pause").textContent="⏸ Pause video"; $$("#vo-tools .vo-tool").forEach(x=>x.classList.toggle("on",x.getAttribute("data-tool")===teleColor));
+    marks=kfSplit&&refPath?[{t:0,kind:"split",ref:refPath}]:[]; vidPausedByCoach=false; $("#vo-pause").textContent="⏸ Pause video"; if(kfBtn) kfBtn.disabled=true; if(teleColor==="label"){ teleColor="red"; kfLabBox.hidden=true; }   /* KF */ $$("#vo-tools .vo-tool").forEach(x=>x.classList.toggle("on",x.getAttribute("data-tool")===teleColor));
     recorder.start(); recStart=performance.now();
     zoomReset(); fingers.clear(); pinch=null; waitAllUp=false;   /* GT */
     $("#vo-tools").style.display="flex"; $("#vo-seek").style.display="flex"; scrub.value="0"; lastSeekAt=-1; tele.canvas.style.display=""; repaint();
@@ -15896,6 +15945,7 @@ async function openVoiceoverRecorder(exName,setIndex,videoPath,key,btnEl){
     recordBtn.onclick=stopRecording;
   };
   const stopRecording=()=>{
+    if(kfBtn) kfBtn.disabled=false; kfLabBox.hidden=true; if(kfRef) kfRef.pause();   /* KF */
     if(cur) endStroke(); pinch=null; fingers.clear(); waitAllUp=false; zoomReset(); $("#vo-tools").style.display="none"; $("#vo-seek").style.display="none"; tele.canvas.style.display="none";   // Item CL; GT: back to the full picture
     if(recorder&&recorder.state!=="inactive") recorder.stop();
     vid.pause();
@@ -16004,6 +16054,35 @@ function teleZoomSet(L,box,vid,z){
   const tx=W/2-s*(R0.x+z.u*R0.w), ty=H/2-s*(R0.y+z.v*R0.h);
   L.__z={s,tx,ty}; L.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;
 }
+/* KF (owner 2026-12-17): split screen - the trainee's set beside the coach's reference - and labels the coach places during
+   a voice-over ({t,kind:"label",f:1,x,y,text}: gold circle + label, like landing loop 3). A voice-over recorded in split
+   screen starts with {t:0,kind:"split",ref:<path>}. The reference runs on the trainee's clock, stretched so both reps
+   take the same time. */
+const KF_LABELS=["Heels lift","Go deeper","Knees cave in","Back rounds","Keep your chest up","Full range","Good depth"];
+function kfRefTime(vt,td,rd){ return (td>0&&rd>0)?Math.min(rd-0.04,Math.max(0,vt*rd/td)):vt; }
+function kfSyncRef(ref,vt,td,playing){ if(!ref||!ref.duration) return; const rt=kfRefTime(vt,td,ref.duration);
+  if(td>0) { const rate=Math.min(4,Math.max(0.25,ref.duration/td)); if(Math.abs(ref.playbackRate-rate)>0.01) ref.playbackRate=rate; }
+  if(Math.abs(ref.currentTime-rt)>0.2) ref.currentTime=rt;
+  if(playing){ if(ref.paused) ref.play().catch(()=>{}); } else if(!ref.paused) ref.pause(); }
+function kfDrawLabels(ctx,W,H,marks,t,pr,lastErase){
+  const G="#E8B923";
+  for(const m of (marks||[])){ if(m.kind!=="label"||m.t>t||m.t<lastErase) continue;
+    const x=pr?pr.x+m.x*pr.w:m.x*W, y=pr?pr.y+m.y*pr.h:m.y*H, r=Math.max(16,Math.min(W,H)*0.075);
+    ctx.save(); ctx.lineWidth=Math.max(3,W*0.008); ctx.strokeStyle=G; ctx.shadowColor="rgba(232,185,35,.7)"; ctx.shadowBlur=8;
+    ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.stroke(); ctx.shadowBlur=0;
+    const txt=String(m.text||"").slice(0,40); if(txt){ const fs=Math.max(11,Math.round(Math.min(W,H)*0.045)); ctx.font=`700 ${fs}px Inter, system-ui, sans-serif`;
+      const tw=ctx.measureText(txt).width, ph=fs*1.7, pw=tw+fs*1.4; let bx=Math.min(Math.max(4,x-pw/2),W-pw-4), by=y-r-ph-6; if(by<4) by=Math.min(H-ph-4,y+r+6);
+      ctx.fillStyle=G; ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(bx,by,pw,ph,ph/2); else ctx.rect(bx,by,pw,ph); ctx.fill();
+      ctx.fillStyle="#111"; ctx.textBaseline="middle"; ctx.fillText(txt,bx+fs*0.7,by+ph/2); }
+    ctx.restore(); }
+}
+/* split layout inside a voice-over box: the trainee's picture keeps the left half (marks stay relative to it), the reference the right */
+function kfSplitLayout(box,refUrl){
+  box.classList.add("kf-split"); const z=box.querySelector(".tele-zoom"); if(z) z.style.right="50%";
+  const ref=document.createElement("video"); ref.className="kf-ref"; ref.muted=true; ref.playsInline=true; ref.preload="auto"; if(refUrl) ref.src=refUrl;
+  box.appendChild(ref); box.insertAdjacentHTML("beforeend",'<span class="kf-tag kf-you">You</span><span class="kf-tag kf-coach">Coach</span>');
+  return ref;
+}
 function teleDraw(ctx,W,H,marks,t,pr){
   ctx.clearRect(0,0,W,H);
   let lastErase=-1; for(const m of (marks||[])){ if(m.t<=t&&m.kind==="erase") lastErase=m.t; }
@@ -16012,6 +16091,7 @@ function teleDraw(ctx,W,H,marks,t,pr){
     ctx.strokeStyle=TELE_COLORS[m.color]||m.color||TELE_COLORS.red; ctx.beginPath();
     const pic=m.f===1&&pr;   /* GP */
     m.points.forEach((p,i)=>{ const x=pic?pr.x+p[0]*pr.w:p[0]*W, y=pic?pr.y+p[1]*pr.h:p[1]*H; if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y); }); ctx.stroke(); }
+  kfDrawLabels(ctx,W,H,marks,t,pr,lastErase);   /* KF */
 }
 /* transparent canvas that tracks its box; returns {canvas, ctx, fit()} */
 function teleCanvasOver(box,pointer){
@@ -16028,9 +16108,12 @@ function buildSyncPlayer(videoUrl,audioUrl,videoPath,marks){
     <div class="vo-meter-wrap vo-meter-overlay"><div class="vo-meter-lab">Playback level</div>
       <div class="vo-meter-track"><div class="vo-meter-fill"></div></div></div>`;
   const v=box.querySelector("video"), a=box.querySelector("audio"), btn=box.querySelector(".vo-playbtn");
-  v.addEventListener("loadedmetadata",()=>{ if(!box.style.aspectRatio&&v.videoWidth&&v.videoHeight) box.style.aspectRatio=v.videoWidth+" / "+v.videoHeight; });   /* GP-2: unless a rotation already set it */
+  v.addEventListener("loadedmetadata",()=>{ if(!box.style.aspectRatio&&v.videoWidth&&v.videoHeight) box.style.aspectRatio=((box.classList.contains("kf-split")?2:1)*v.videoWidth)+" / "+v.videoHeight; });   /* KF: twice as wide in split screen */   /* GP-2: unless a rotation already set it */
   watchVideoErrors(v,videoPath,videoUrl,"voiceover:"+activeScreenName()); if(a){ a.addEventListener("error",()=>reportError("audio",`voiceover audio: code ${(a.error||{}).code||"?"} · url ${String(audioUrl||"").slice(0,80)}`,null)); }   // CN-16
-  const tele=(marks&&marks.length)?teleCanvasOver(box,false):null; if(tele&&marks.some(m=>m.kind==="stroke")) box.insertAdjacentHTML("beforeend",'<div style="position:absolute;left:8px;top:8px;z-index:3;font-size:10.5px;font-weight:700;color:#fff;background:rgba(0,0,0,.45);border-radius:8px;padding:2px 7px">✎ drawn by your coach</div>');
+  const tele=(marks&&marks.length)?teleCanvasOver(box,false):null;
+  /* KF: a voice-over recorded in split screen replays in split screen */
+  const kfM=(marks||[]).find(m=>m.kind==="split"&&m.ref); let kfRef=null;
+  if(kfM){ kfRef=kfSplitLayout(box,null); playable(kfM.ref).then(u=>{ if(u) kfRef.src=u; }).catch(()=>{}); } if(tele&&marks.some(m=>m.kind==="stroke")) box.insertAdjacentHTML("beforeend",'<div style="position:absolute;left:8px;top:8px;z-index:3;font-size:10.5px;font-weight:700;color:#fff;background:rgba(0,0,0,.45);border-radius:8px;padding:2px 7px">✎ drawn by your coach</div>');
   wireRotation(box,v,videoPath);
   const meterFill=box.querySelector(".vo-meter-fill");
   let syncInt=null, meterCtx=null, meterRAF=null, meterWired=false;
@@ -16082,12 +16165,12 @@ function buildSyncPlayer(videoUrl,audioUrl,videoPath,marks){
   };
   /* GT: drawings and the coach's zoom follow the audio clock every frame while playing */
   const zLayer=box.querySelector(".tele-zoom"); let teleRAF=null;
-  const teleFrame=()=>{ if(!tele) return; teleZoomSet(zLayer,box,v,teleZoomAt(marks,a.currentTime)); tele.fit(); teleDraw(tele.ctx,tele.canvas.width,tele.canvas.height,marks,a.currentTime,telePicRect(box,v)); };
+  const teleFrame=()=>{ if(!tele) return; if(kfRef){ const s=teleVideoTime(marks,a.currentTime); kfSyncRef(kfRef,s.vt,v.duration||0,!a.paused&&!s.frozen&&!videoEnded); } teleZoomSet(zLayer,box,v,teleZoomAt(marks,a.currentTime)); tele.fit(); teleDraw(tele.ctx,tele.canvas.width,tele.canvas.height,marks,a.currentTime,telePicRect(box,v)); };
   const teleSeek=()=>{ if(!tele||v.seeking||!v.duration) return; const s=teleVideoTime(marks,a.currentTime); const vt=Math.min(s.vt,v.duration-0.05);   /* HF: follow the coach's back / forward moves at once */
     if(Math.abs(v.currentTime-vt)>0.5){ v.currentTime=vt; if(videoEnded&&vt<v.duration-0.3){ videoEnded=false; if(!s.frozen) v.play().catch(()=>{}); } } };
   const teleLoop=()=>{ teleSeek(); teleFrame(); teleRAF=(!a.paused&&!a.ended)?requestAnimationFrame(teleLoop):null; };
   a.addEventListener("play",()=>{ if(tele&&!teleRAF) teleRAF=requestAnimationFrame(teleLoop); });
-  const pause=()=>{ v.pause();a.pause();btn.textContent="▶";stopSync(); if(teleRAF){ cancelAnimationFrame(teleRAF); teleRAF=null; } if(meterRAF){cancelAnimationFrame(meterRAF);meterRAF=null;} meterFill.style.width="0%"; };
+  const pause=()=>{ v.pause();a.pause(); if(kfRef) kfRef.pause(); btn.textContent="▶";stopSync(); if(teleRAF){ cancelAnimationFrame(teleRAF); teleRAF=null; } if(meterRAF){cancelAnimationFrame(meterRAF);meterRAF=null;} meterFill.style.width="0%"; };
   btn.addEventListener("click",()=>{ v.paused?play():pause(); });
   a.addEventListener("ended",pause);
   /* Manual-stop recordings (item: extra time to wrap up) mean audio can now
