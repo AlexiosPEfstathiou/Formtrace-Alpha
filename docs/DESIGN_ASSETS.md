@@ -233,4 +233,4 @@ use) or CC0 libraries (e.g. Kenney UI Audio, Freesound CC0). Until then the app 
 | Landing loop 2 - coach feedback (JZ) | L1 | `img/lp/lp-coach.mp4` + poster; traced RDL + Veo coach clip in gold corner frame, pause + gold circle on hips, "Maximise your squat depth"; 540x960, 7 s, no sound |
 | Landing loop 3 - squat comparison (JZ) | L1 | Pending: owner's two side-on squats -> person-only swaps -> traced, side by side in code |
 | Apply-to-coach card (KA) | Code | Trainee profile, under the level bar: gold whistle line icon in a ring, gold "Apply to coach" pill; pending variant |
-| Coach application v2 (KE) | Code | Five gold-bordered sections with traced line icons (pin, rosette, speech bubbles, euro, star), language chips, dashed upload, euro inputs; sample QoiitfD3 on OpenArt, preview docs/brand/coach-apply/apply-v2-preview.png |
+| Coach application v2 (KE) | Code | Five gold-bordered sections with traced line icons (pin, rosette, speech bubbles, euro, star), language chips, dashed upload, euro inputs; restyled 2026-12-17 to the approved sample docs/brand/coach-apply/apply-v2-concept.png (ringed icons, inset labels, progress line) |
