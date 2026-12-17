@@ -1419,6 +1419,25 @@ html[data-theme="light"] .wc-d.ok span,html[data-theme="light"] .wc-d.miss span,
   .rp-pp{width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F6D873,#E8B923 60%,#C99A12)!important;color:#111!important;display:grid;place-items:center;box-shadow:0 0 26px rgba(232,185,35,.45)}
   .rp-tags{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:10px}
   .rp-tag{border:1.5px solid #E8B923;border-radius:999px;padding:6px 14px;font-size:13.5px;color:#F3EBD3}
+  /* KE: coach application v2 */
+  .ke .ke-intro{font-size:13.5px;color:var(--muted);line-height:1.5;margin:0 0 16px}
+  .ke-sec{border:1px solid var(--accent-border);border-radius:20px;padding:14px 14px 4px;margin:0 0 14px;background:var(--panel)}
+  .ke-h{display:flex;align-items:center;gap:9px;font-weight:700;margin-bottom:12px;color:var(--ink)}
+  .ke-ic{width:30px;height:30px;border-radius:50%;border:1px solid var(--accent-border);display:grid;place-items:center;color:var(--lime);flex:none}
+  .ke-ic svg,.ke-up svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .ke-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ke select{width:100%;height:50px;background:var(--panel);border:1px solid var(--line2);border-radius:13px;color:var(--ink);font-size:16px;padding:0 12px;outline:none}
+  .ke-up{display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px dashed var(--lime);border-radius:14px;padding:13px;color:var(--lime);font-size:13.5px;margin:0 0 14px;cursor:pointer}
+  .ke-tip{margin-left:auto;width:22px;height:22px;border-radius:50%;border:1px solid var(--lime);background:none;color:var(--lime);font:700 12px/1 serif;cursor:pointer}
+  .ke-tipbox{font-size:12.5px;color:var(--ink);background:var(--accent-surface);border:1px solid var(--accent-border);border-radius:12px;padding:9px 11px;margin:-4px 0 10px}
+  .ke-chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+  .ke-chip{font:inherit;font-size:13px;border-radius:999px;padding:7px 13px;border:1.5px solid var(--line2);background:transparent;color:var(--ink);cursor:pointer}
+  .ke-chip.on{background:var(--lime);border-color:var(--lime);color:var(--lime-ink);font-weight:700}
+  #ca-lang-other{margin-bottom:12px}
+  .ke-badge{display:inline-block;font-size:12px;font-weight:700;color:var(--lime);border:1px solid var(--lime);border-radius:999px;padding:4px 10px;margin:0 0 12px}
+  .ke-eur{position:relative}.ke-eur span{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--lime);font-weight:700}.ke .ke-eur input{padding-left:30px}
+  .ke-help{font-size:12.5px;color:var(--muted);line-height:1.45;margin:-4px 0 12px}
+  .ke-count{text-align:right;font-size:11.5px;color:var(--faint);margin-top:4px}
   /* KA: apply-to-coach card at the top of the trainee profile */
   .ka-apply{margin-top:14px;display:flex;align-items:center;gap:12px;border-color:var(--accent-border);background:var(--accent-surface);box-shadow:0 0 18px rgba(232,185,35,.12)}
   .ka-apply .ka-ic{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--lime);border:1px solid var(--accent-border)}
@@ -3188,23 +3207,33 @@ T(fade,9000);
 
   <!-- ============ COACH APPLICATION ============ -->
   <section class="screen" id="s-coach-apply">
-    <div class="top"><div class="back" data-go="profile">←</div><div style="flex:1"><h1>Apply for Coach profile</h1></div></div>
-    <div class="body">
-      <p style="font-size:13.5px;color:var(--muted);line-height:1.55;margin-bottom:20px">Tell us about your coaching. An admin reviews every application before your account becomes a coach profile.</p>
-      <div class="field"><label>Full name</label><input id="ca-name" placeholder="Your name" autocomplete="name"></div>
-      <div class="field"><label>Qualifications</label><input id="ca-quals" placeholder="e.g. NASM-CPT, BSc Sport Science"></div>
-      <div class="field"><label>Years of experience</label><input id="ca-exp" placeholder="e.g. 6 years"></div>
-      <div class="field"><label>Specialties</label><input id="ca-spec" placeholder="e.g. Powerlifting, post-injury return"></div>
-      <div class="field"><label>Typical price band</label>
-        <div class="pill-row" id="ca-price-pills">
-          <span class="pill" data-band="£">£</span>
-          <span class="pill" data-band="££">££</span>
-          <span class="pill" data-band="£££">£££</span>
-        </div>
-      </div>
-      <div class="field"><label>Note to reviewer</label><textarea id="ca-note" placeholder="Anything else we should know."></textarea></div>
+    <div class="top"><div class="back" data-go="profile">←</div><div style="flex:1"><h1>Apply to coach</h1></div></div>
+    <div class="body ke">
+      <p class="ke-intro">An admin reviews every application. It takes about three minutes.</p>
+      <div class="field"><label for="ca-name">Full name</label><input id="ca-name" placeholder="Your name" autocomplete="name"></div>
+      <div class="ke-sec"><div class="ke-h"><span class="ke-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span>Tax residence</div>
+        <div class="ke-two"><div class="field"><label for="ca-country">Country</label><select id="ca-country"><option>Ireland</option><option>United Kingdom</option><option>Poland</option><option>Portugal</option><option>Spain</option><option>France</option><option>Italy</option><option>Germany</option><option>Lithuania</option><option>Romania</option><option>Brazil</option><option>Other</option></select></div>
+        <div class="field"><label for="ca-city">City</label><input id="ca-city" placeholder="e.g. Cork" autocomplete="address-level2"></div></div></div>
+      <div class="ke-sec"><div class="ke-h"><span class="ke-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5 7 21l5-2.5 5 2.5-1.5-7.5"/></svg></span>Certification</div>
+        <div class="field"><label for="ca-cert">Main certification</label><input id="ca-cert" list="ca-cert-list" placeholder="e.g. Level 6 Personal Trainer"><datalist id="ca-cert-list"><option value="Level 6 Personal Trainer (QQI)"><option value="ITEC Level 3 Personal Trainer"><option value="REPs Ireland registered PT"><option value="NASM-CPT"><option value="ACE Certified Personal Trainer"><option value="ISSA Certified Personal Trainer"><option value="BSc Sport and Exercise Science"><option value="Strength and conditioning (NSCA-CSCS)"></datalist></div>
+        <div class="ke-two"><div class="field"><label for="ca-certbody">Awarding body</label><input id="ca-certbody" placeholder="e.g. QQI, ITEC, NASM"></div>
+        <div class="field"><label for="ca-certyear">Year</label><input id="ca-certyear" type="number" inputmode="numeric" min="1970" max="2030" placeholder="2021"></div></div>
+        <label class="ke-up" for="ca-certfile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 17v-6M9.5 13.5 12 11l2.5 2.5"/></svg><span id="ca-certname">Upload certificate (PDF or photo)</span></label><input id="ca-certfile" type="file" accept="image/*,.pdf" hidden>
+        <div class="field"><label for="ca-exp">Years of coaching experience</label><input id="ca-exp" type="number" inputmode="numeric" min="0" max="60" placeholder="e.g. 6"></div></div>
+      <div class="ke-sec"><div class="ke-h"><span class="ke-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11v8H9l-3.5 3v-3H4z"/><path d="M15 9h5v8h-1.5v3L15 17h-4v-2"/></svg></span>Languages you coach in<button type="button" class="ke-tip" id="ca-lang-tip" aria-label="Why we ask">i</button></div>
+        <div class="ke-tipbox" id="ca-lang-tipbox" hidden>Coaches who coach in more than one language are prioritised.</div>
+        <div class="ke-chips" id="ca-langs"></div>
+        <input id="ca-lang-other" placeholder="Other languages, separated by commas" hidden>
+        <div class="ke-badge" id="ca-lang-badge" hidden></div></div>
+      <div class="ke-sec"><div class="ke-h"><span class="ke-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5a4.5 4.5 0 1 0 0 7M7 10.5h6M7 13.5h6"/></svg></span>Your price per session</div>
+        <div class="ke-two"><div class="field"><label for="ca-price">Ideal price</label><div class="ke-eur"><span>€</span><input id="ca-price" type="number" inputmode="decimal" min="1" max="1000" step="0.01" placeholder="25.00"></div></div>
+        <div class="field"><label for="ca-pricemin">Minimum price</label><div class="ke-eur"><span>€</span><input id="ca-pricemin" type="number" inputmode="decimal" min="0" max="1000" step="0.01" placeholder="18.00"></div></div></div>
+        <p class="ke-help">What you would like to earn for one reviewed online session, and the least you would accept. This is not a commitment - you set the price of each pitch to fit the trainee's needs.</p></div>
+      <div class="ke-sec"><div class="ke-h"><span class="ke-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span>Your niche</div>
+        <div class="field"><label for="ca-niche">What unique niche can you offer?</label><textarea id="ca-niche" maxlength="300" placeholder="e.g. Strength training for new mothers, coached in English and Portuguese."></textarea><div class="ke-count"><span id="ca-niche-n">0</span>/300</div></div></div>
+      <div class="field"><label for="ca-note">Note to reviewer (optional)</label><textarea id="ca-note" placeholder="Anything else we should know."></textarea></div>
     </div>
-    <div class="fab-row"><button class="btn primary" id="ca-submit">Submit application</button></div>
+    <div class="fab-row"><button class="btn primary" id="ca-submit">Send application</button></div>
   </section>
 
   <!-- ============ ADMIN ============ -->
@@ -17594,16 +17623,39 @@ function refreshChartsIfVisible(){ if($("#s-engagement")?.classList.contains("ac
 // keep 'system' choice in sync with OS changes
 try{ matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{ applyThemeAttrs(); refreshChartsIfVisible(); }); }catch(e){}
 
-let applyBand=null;
-$$("#ca-price-pills .pill").forEach(p=>p.addEventListener("click",()=>{$$("#ca-price-pills .pill").forEach(x=>x.classList.remove("on"));p.classList.add("on");applyBand=p.getAttribute("data-band");}));
+/* KE (owner 2026-12-17): coach application v2 - tax residence, certification, languages (multilingual coaches are
+   prioritised), exact price per session (not a commitment), niche (300 characters). Sent through submit_coach_application. */
+const KE_LANGS=["English","Irish","Polish","Portuguese","Spanish","French","Italian","German","Lithuanian","Romanian","Arabic","Chinese","Other"];
+let keLangs=new Set(["English"]), keCertFile=null;
+function keLangList(){ const other=($("#ca-lang-other").value||"").split(",").map(x=>x.trim()).filter(Boolean); return [...[...keLangs].filter(l=>l!=="Other"),...(keLangs.has("Other")?other:[])]; }
+function keRenderLangs(){ const box=$("#ca-langs"); if(!box) return;
+  box.innerHTML=KE_LANGS.map(l=>`<button type="button" class="ke-chip${keLangs.has(l)?" on":""}" data-l="${l}" aria-pressed="${keLangs.has(l)}">${l==="Other"?"+ Other":l}</button>`).join("");
+  $("#ca-lang-other").hidden=!keLangs.has("Other");
+  const n=keLangList().length, b=$("#ca-lang-badge"); b.hidden=n<2; b.textContent=n>=3?"Trilingual or more - prioritised":"Bilingual - prioritised";
+  box.querySelectorAll("[data-l]").forEach(x=>x.onclick=()=>{ const l=x.dataset.l; keLangs.has(l)?keLangs.delete(l):keLangs.add(l); keRenderLangs(); }); }
+keRenderLangs();
+$("#ca-lang-other").addEventListener("input",keRenderLangs);
+$("#ca-lang-tip").addEventListener("click",()=>{ const t=$("#ca-lang-tipbox"); t.hidden=!t.hidden; });
+$("#ca-niche").addEventListener("input",e=>{ $("#ca-niche-n").textContent=e.target.value.length; });
+$("#ca-certfile").addEventListener("change",e=>{ keCertFile=e.target.files&&e.target.files[0]||null; $("#ca-certname").textContent=keCertFile?keCertFile.name:"Upload certificate (PDF or photo)"; });
 $("#ca-submit").addEventListener("click",async()=>{
-  const full_name=$("#ca-name").value.trim();
+  const v=id=>($(id).value||"").trim();
+  const full_name=v("#ca-name"), city=v("#ca-city"), cert=v("#ca-cert"), price=parseFloat(v("#ca-price")), pmin=v("#ca-pricemin")===""?null:parseFloat(v("#ca-pricemin"));
   if(!full_name){toast("Add your name");return;}
-  const btn=$("#ca-submit");btn.disabled=true;const o=btn.textContent;btn.textContent="Submitting…";
+  if(!city){toast("Add the city where you are tax resident");return;}
+  if(!cert){toast("Add your main certification");return;}
+  if(!keLangList().length){toast("Choose at least one language");return;}
+  if(!(price>0)){toast("Add the price you would like per session");return;}
+  if(pmin!=null&&pmin>price){toast("The lowest price must not be above the price you would like");return;}
+  const btn=$("#ca-submit");btn.disabled=true;const o=btn.textContent;btn.textContent="Sending…";
   try{
-    await store.coachApps.apply({full_name,qualifications:$("#ca-quals").value.trim(),experience:$("#ca-exp").value.trim(),specialties:$("#ca-spec").value.trim(),price_band:applyBand,note:$("#ca-note").value.trim()});
-    toast("Application submitted ✓ An admin will review it.",3600); go("profile");
-  }catch(err){console.error(err);toast(err.message||"Couldn't submit",4000);}
+    let cert_path=null;
+    if(keCertFile){ const ext=((keCertFile.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,""))||"jpg"; cert_path=await store.video.upload(keCertFile,ext); }
+    await store.coachApps.apply({p_full_name:full_name,p_tax_country:$("#ca-country").value,p_tax_city:city,p_cert_title:cert,p_cert_body:v("#ca-certbody")||null,
+      p_cert_year:v("#ca-certyear")?parseInt(v("#ca-certyear"),10):null,p_cert_path:cert_path,p_languages:keLangList(),p_price:Math.round(price*100)/100,
+      p_price_min:pmin==null?null:Math.round(pmin*100)/100,p_experience:v("#ca-exp")?v("#ca-exp")+" years":null,p_niche:v("#ca-niche")||null,p_note:v("#ca-note")||null});
+    toast("Application sent. An admin will review it.",3600); go("profile");
+  }catch(err){console.error(err);toast(err.message||"Couldn't send the application",4000);}
   finally{btn.disabled=false;btn.textContent=o;}
 });
 
@@ -17845,13 +17897,23 @@ async function renderAdmin(){
   await renderAdminFeedback(body); // Item CC
   await renderAdminCoachActivity(body); // Item CD
   if(!apps.length){ body.insertAdjacentHTML("beforeend",`<div class="empty" style="padding:40px 20px"><div class="ic">★</div><p>No pending applications.</p></div>`); return; }
+  /* KE: multilingual applicants first, then by price; the asked prices summarised for launch pricing */
+  apps.sort((x,y)=>((y.languages||[]).length-(x.languages||[]).length)||((x.price_per_session??1e9)-(y.price_per_session??1e9)));
+  { const ps=apps.map(a=>Number(a.price_per_session)).filter(x=>x>0).sort((a,b)=>a-b);
+    if(ps.length){ const med=ps.length%2?ps[(ps.length-1)/2]:(ps[ps.length/2-1]+ps[ps.length/2])/2;
+      body.insertAdjacentHTML("beforeend",`<div class="card" style="margin-bottom:12px"><div style="font-weight:800">Asked price per session</div><div style="font-size:13px;color:var(--muted);margin-top:4px">${ps.length} pending application${ps.length===1?"":"s"}: median €${med.toFixed(2)}, range €${ps[0].toFixed(2)} - €${ps[ps.length-1].toFixed(2)}</div></div>`); } }
   for(const a of apps){
     const prof=a.profiles||{};
     const div=document.createElement("div");div.className="card";
     div.innerHTML=`<div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
         <div class="avatar">${escapeHtml(initials(a.full_name||prof.display_name))}</div>
         <div style="flex:1;min-width:0"><div style="font-weight:800">${escapeHtml(a.full_name||prof.display_name||"—")}</div><div style="font-size:12px;color:var(--muted)">${escapeHtml(prof.city||"")}</div></div>
-        ${a.price_band?`<span class="badge coach">${escapeHtml(a.price_band)}</span>`:""}</div>
+        ${a.price_per_session!=null?`<span class="badge coach">€${Number(a.price_per_session).toFixed(2)}</span>`:(a.price_band?`<span class="badge coach">${escapeHtml(a.price_band)}</span>`:"")}</div>
+      ${a.tax_country?`<div class="kv"><span class="k">Tax residence</span><span class="v">${escapeHtml(a.tax_city||"")}, ${escapeHtml(a.tax_country)}</span></div>`:""}
+      ${(a.languages&&a.languages.length)?`<div class="kv"><span class="k">Languages</span><span class="v">${escapeHtml(a.languages.join(", "))}${a.languages.length>1?` <span class="badge coach">${a.languages.length>=3?"Trilingual+":"Bilingual"}</span>`:""}</span></div>`:""}
+      ${a.price_per_session!=null?`<div class="kv"><span class="k">Price per session</span><span class="v">€${Number(a.price_per_session).toFixed(2)}${a.price_min!=null?` (lowest €${Number(a.price_min).toFixed(2)})`:""}</span></div>`:""}
+      ${a.cert_title?`<div class="kv"><span class="k">Certification</span><span class="v">${escapeHtml(a.cert_title)}${a.cert_body?` · ${escapeHtml(a.cert_body)}`:""}${a.cert_year?` · ${a.cert_year}`:""}${a.cert_path?` · <button type="button" class="lp-link" data-cert="${escapeHtml(a.cert_path)}">View certificate</button>`:" · no file"}</span></div>`:""}
+      ${a.niche?`<div class="kv"><span class="k">Niche</span><span class="v">${escapeHtml(a.niche)}</span></div>`:""}
       <div class="kv"><span class="k">Qualifications</span><span class="v">${escapeHtml(a.qualifications||"—")}</span></div>
       <div class="kv"><span class="k">Experience</span><span class="v">${escapeHtml(a.experience||"—")}</span></div>
       <div class="kv"><span class="k">Specialties</span><span class="v">${escapeHtml(a.specialties||"—")}</span></div>
@@ -17859,6 +17921,7 @@ async function renderAdmin(){
       <div style="display:flex;gap:10px;margin-top:14px"><button class="btn sm" style="flex:1;color:var(--red)" data-rej="${a.id}">Reject</button><button class="btn primary sm" style="flex:1" data-app="${a.id}">Approve</button></div>`;
     body.appendChild(div);
   }
+  body.querySelectorAll("[data-cert]").forEach(b=>b.addEventListener("click",async()=>{ const u=await playable(b.dataset.cert); if(u) window.open(u,"_blank","noopener"); else toast("Certificate unavailable"); }));
   body.querySelectorAll("[data-app]").forEach(b=>b.addEventListener("click",async()=>{
     b.disabled=true;
     try{ await store.coachApps.approve(b.getAttribute("data-app")); toast("Approved — they're now a coach ✓",3200); renderAdmin(); }

@@ -113,10 +113,8 @@
   // COACH APPLICATIONS
   // ==========================================================
   const coachApps = {
-    async apply(form) {
-      const u = await auth.currentUser();
-      return must(await sb.from("coach_applications")
-        .insert({ user_id: u.id, ...form }).select().single());
+    async apply(form) {   // KE: written through submit_coach_application (the client can no longer insert directly)
+      return must(await sb.rpc("submit_coach_application", form));
     },
     async mine() {
       const u = await auth.currentUser();

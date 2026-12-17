@@ -7,6 +7,7 @@ Tip: allow ~10 minutes after a change for the phone to pick up the new version (
 
 ## Profile and calendar (KA-KD, 2026-12-17)
 - [ ] **KA-T1** As a trainee, open Profile: the row "Apply to become a coach" (where "More" was) opens the application.
+- [ ] **KE-T1** As a trainee: Profile -> Apply to become a coach -> fill the new form (country + city, certification + upload, two or three languages - badge shows, price to the cent, niche counter) -> Send. As admin: the application shows tax residence, languages badge, prices, View certificate, niche, and the median price card.
 - [ ] **KB-T1** Training -> Calendar -> tap a reviewed session: the new session detail (Replay, tiles, exercise cards with set chips; gold chips = graded). Tap a chip: video, tags, note. "Open the full review" opens the old review.
 - [ ] **KC-T1** Tap Replay (or a set video): new player - filmstrip appears, drag to seek, speed, frame back / forward, mute, close.
 - [ ] **KD-T1** Mark a goal complete / reopen / send a review: the dialog shows a gold line icon, not an emoji.
