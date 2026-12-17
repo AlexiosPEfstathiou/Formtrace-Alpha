@@ -6,7 +6,7 @@ updates PRODUCT_LOG. Grouped by where you will be in the app. Created 2026-11-05
 Tip: allow ~10 minutes after a change for the phone to pick up the new version (close and reopen the app).
 
 ## Profile and calendar (KA-KD, 2026-12-17)
-- [ ] **KA-T1** As a trainee, open Profile: "Are you a coach?" with Apply to coach is right under your level bar and opens the application.
+- [ ] **KA-T1** As a trainee, open Profile: the row "Apply to become a coach" (where "More" was) opens the application.
 - [ ] **KB-T1** Training -> Calendar -> tap a reviewed session: the new session detail (Replay, tiles, exercise cards with set chips; gold chips = graded). Tap a chip: video, tags, note. "Open the full review" opens the old review.
 - [ ] **KC-T1** Tap Replay (or a set video): new player - filmstrip appears, drag to seek, speed, frame back / forward, mute, close.
 - [ ] **KD-T1** Mark a goal complete / reopen / send a review: the dialog shows a gold line icon, not an emoji.

@@ -6,6 +6,7 @@ Only items not yet done. (O) = owner, (C) = Claude. Codes link to `## XX.` secti
 | Item | What is open | Waiting on |
 |---|---|---|
 | **JG** | Measurements tile reported "below Personal bests" (order unchanged since 25 Nov) | Owner screenshot |
+| **KE** | Coach application redesign (Ireland, certification, languages, exact price per session) | OpenArt sample awaiting owner approval |
 | **JZ** | Landing page: copy, pitch race, benefit sections and loops 1-2 live; **loop 3 (squat comparison) needs the owner's two side-on squat clips** (owner 2026-12-17: will film them; OpenArt month ends ~23 Dec) (then 2 x ~345 credits) | In progress |
 | **FZ** | Sound effects are placeholders (designed files / L2 later) | Later |
 

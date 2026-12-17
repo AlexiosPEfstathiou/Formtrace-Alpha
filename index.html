@@ -16848,6 +16848,10 @@ function styleProfileC(){
         const ac=$("#pf-achievements"); if(ac){ const m=(ac.textContent.match(/(\d+) of (\d+) earned/)||[]); if(m[1]) a.h.querySelector(".pfc-rl").innerHTML=`Achievements <em>${m[1]}/${m[2]}</em>`; } };
       sweep(); try{ new MutationObserver(sweep).observe(n,{childList:true,subtree:true}); }catch(e){}
     }
+    else if(n.classList&&n.classList.contains("ka-apply")){   /* KA-2 (owner 2026-12-17): the apply card had landed in "More" */
+      if(n.id==="apply-card") addRow("badge","Apply to become a coach","",null,()=>go("coach-apply"));
+      else addRow("badge","Coach application","pending",[n]);
+    }
     else addRow("badge","More","",[n]);
   }
   const ICN={"Notifications":"bell","Completed goals":"target","Vacation":"edit","Your trainees":"trophy","Certifications":"badge"};
